@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wubi-explorer-pwa-v5';
+const CACHE_NAME = 'wubi-explorer-pwa-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -26,12 +26,31 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request).then((resp) => {
+  const req = event.request;
+  const url = new URL(req.url);
+  const isHtml = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+
+  // Network-first for HTML/navigation so new deployments appear on the very first refresh while keeping offline support
+  if (isHtml) {
+    event.respondWith(
+      fetch(req).then((resp) => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const copy = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return resp;
+      }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Cache-first with background refresh for static assets (icons, manifest)
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req).then((resp) => {
+        if (resp && resp.status === 200 && resp.type === 'basic') {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }
         return resp;
       }).catch(() => cached);

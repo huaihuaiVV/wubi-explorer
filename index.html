@@ -2043,11 +2043,12 @@
   function recordHistory(rawVal, isAuto = false) {
     const v = (rawVal || '').trim();
     if (!v) return;
-    // Only record meaningful Chinese chars/phrases or 2-4 char Wubi codes (avoid single stray IME keystrokes)
+    // Only record meaningful Chinese chars/phrases or 2-4 char Wubi codes (avoid stray IME keystrokes)
     const isCode = /^[a-yA-Y]{2,4}$/.test(v);
     const chars = extractChars(v);
     if (!isCode && !chars.length) return;
-    const normalized = isCode ? v.toLowerCase() : Array.from(v).slice(0, 24).join('');
+    const normalized = isCode ? v.toLowerCase() : chars.slice(0, 24).join('');
+    if (!normalized) return;
     const now = Date.now();
     // Collapse continuous typing/backspacing on the same query within 20s into one history entry
     if (isAuto && historyList.length > 0) {
@@ -2158,6 +2159,7 @@
   const qInput = document.getElementById('q');
   qInput.addEventListener('compositionstart', () => {
     isComposing = true;
+    clearTimeout(histSaveTimer);
     if (histOpen) setHistOpen(false);
   });
   qInput.addEventListener('compositionend', () => {
@@ -2165,10 +2167,10 @@
     handleInput();
     scheduleRecordHistory(qInput.value);
   });
-  qInput.addEventListener('input', () => {
+  qInput.addEventListener('input', (e) => {
     if (histOpen) setHistOpen(false);
     handleInput();
-    if (!isComposing) scheduleRecordHistory(qInput.value);
+    if (!isComposing && !(e && e.isComposing)) scheduleRecordHistory(qInput.value);
   });
   qInput.addEventListener('keydown', (e) => {
     if (isComposing) return;
