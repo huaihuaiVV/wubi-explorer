@@ -319,6 +319,17 @@
   .root-text-glyph.recog { font-size: 13px; font-weight: 600; text-align: center; padding: 0 4px; font-family: inherit; }
   .root-caption { font-size: 11px; color: var(--text-3); text-align: center; line-height: 1.3; word-break: keep-all; }
   .fallback-note { font-size: 12.5px; color: var(--text-2); background: var(--surface-2); border: 1px dashed var(--border-strong); border-radius: 10px; padding: 10px 12px; margin-top: 6px; }
+  .homocode-strip { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+  .hc-label { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--text-3); padding: 4px 0; white-space: nowrap; flex-shrink: 0; }
+  .hc-label code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); }
+  .hc-label.v98 code { color: var(--accent); border-color: rgba(0, 113, 227, 0.25); background: rgba(0, 113, 227, 0.06); }
+  .hc-list { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex: 1 1 200px; min-width: 0; }
+  .hc-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 16px; font-family: "PingFang SC", "Hiragino Sans GB", "Songti SC", sans-serif; line-height: 1; cursor: pointer; transition: transform .12s, border-color .12s, background .12s; }
+  .hc-chip:hover { transform: translateY(-1px); border-color: var(--accent); background: var(--surface-hover); }
+  .hc-chip.hc-hidden { display: none; }
+  .hc-glyph-svg { width: 18px; height: 18px; display: block; }
+  .hc-more { border: 1px dashed var(--border-strong); background: transparent; color: var(--text-3); border-radius: 8px; height: 30px; padding: 0 9px; font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .hc-more:hover { color: var(--accent); border-color: var(--accent); background: var(--surface-2); }
 
   .z1 { color: var(--z1); background: var(--z1-bg); border-color: var(--z1-bd); }
   .z2 { color: var(--z2); background: var(--z2-bg); border-color: var(--z2-bd); }
@@ -1431,10 +1442,10 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.39';
-  const DATA_URL = './wubi-core.json?v=35';
-  const DATA_BYTES = 914667;
-  const DICT_URL = './wubi-core-dict.json?v=39';
+  const APP_VERSION = 'v1.40';
+  const DATA_URL = './wubi-core.json?v=40';
+  const DATA_BYTES = 921270;
+  const DICT_URL = './wubi-core-dict.json?v=40';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const verEl = document.getElementById('app-ver');
@@ -1731,6 +1742,99 @@
         if (REV86[p].length < 40) REV86[p].push([ch, code]);
       }
     }
+  }
+
+  let EXACT98 = null, EXACT86 = null;
+  function homocodeRank(ch) {
+    const cp = ch.codePointAt(0);
+    const inCore = ch in STROKES ? 0 : 1;
+    if (cp >= 0x4E00 && cp <= 0x9FFF) return inCore * 2;
+    if (cp >= 0x3400 && cp <= 0x4DBF) return 4 + inCore;
+    return 6 + inCore;
+  }
+  function isPublicCjkChar(ch) {
+    const cp = ch.codePointAt(0);
+    return !(cp >= 0xE000 && cp <= 0xF8FF) && !(cp >= 0xF0000);
+  }
+  function ensureExactCodes() {
+    if (EXACT98) return;
+    EXACT98 = Object.create(null);
+    EXACT86 = Object.create(null);
+    for (const [ch, code] of Object.entries(C98)) {
+      if (!code || !isPublicCjkChar(ch)) continue;
+      (EXACT98[code] || (EXACT98[code] = [])).push(ch);
+    }
+    for (const [ch, code] of Object.entries(C86)) {
+      if (!code || !isPublicCjkChar(ch)) continue;
+      (EXACT86[code] || (EXACT86[code] = [])).push(ch);
+    }
+  }
+  function getHomocodes(ver, codeUpper, selfCh) {
+    if (!codeUpper) return [];
+    ensureExactCodes();
+    const map = ver === '98' ? EXACT98 : EXACT86;
+    const list = map[codeUpper.toLowerCase()];
+    if (!list || list.length <= 1) return [];
+    return list
+      .filter(c => c !== selfCh)
+      .sort((a, b) => homocodeRank(a) - homocodeRank(b) || a.codePointAt(0) - b.codePointAt(0));
+  }
+  function renderHomocodeStrip(ver, codeUpper, selfCh) {
+    const list = getHomocodes(ver, codeUpper, selfCh);
+    if (!list.length) return '';
+    const limit = 16;
+    const chips = list.map((c, i) => `<button type="button" class="hc-chip${i >= limit ? ' hc-hidden' : ''}" data-pick-homocode="${esc(c)}" data-glyph-char="${esc(c)}" title="查看「${esc(c)}」拆解（${ver} 版重码 ${esc(codeUpper)}）">${esc(c)}</button>`).join('');
+    const moreBtn = list.length > limit
+      ? `<button type="button" class="hc-more" data-hc-expand="1">展开全部（共 ${list.length} 字）</button>`
+      : '';
+    return `<div class="homocode-strip"><span class="hc-label v${ver}">${ver} 版重码 <code>${esc(codeUpper)}</code>（${list.length} 字）</span><div class="hc-list">${chips}${moreBtn}</div></div>`;
+  }
+  function resolveFallback86Steps(ch, c86, d98) {
+    const len = c86.length;
+    const resolved = new Array(len).fill(null);
+    const ids = CHAR_IDS[ch] || '';
+    const idsChars = ids ? Array.from(ids) : [];
+    if (idsChars.length === 3 && '⿰⿱⿸⿺⿵⿶⿷'.includes(idsChars[0])) {
+      const dLeft = parseD86(idsChars[1]);
+      if (dLeft && dLeft.isVector && dLeft.steps.length) {
+        const lSteps = dLeft.steps.filter(s => !s.isRecog);
+        const maxPrefix = Math.min(len - 1, lSteps.length, 3);
+        let p = 0;
+        while (p < maxPrefix && lSteps[p].key === c86[p]) p++;
+        for (let i = 0; i < p; i++) resolved[i] = { ver: '86', id: lSteps[i].id, isRecog: false };
+      }
+      const dRight = parseD86(idsChars[2]);
+      if (dRight && dRight.isVector && dRight.steps.length) {
+        const rSteps = dRight.steps.filter(s => !s.isRecog);
+        if (rSteps.length && !resolved[len - 1] && rSteps[rSteps.length - 1].key === c86[len - 1]) {
+          resolved[len - 1] = { ver: '86', id: rSteps[rSteps.length - 1].id, isRecog: false };
+        }
+      }
+    }
+    const used98 = new Set();
+    if (d98 && d98.steps.length) {
+      for (let i = 0; i < len; i++) {
+        if (!resolved[i] && d98.steps[i] && d98.steps[i].key === c86[i]) {
+          used98.add(i);
+          const isRec = i === len - 1 && len >= 2 && Boolean(RECOG_RIDS_98[d98.steps[i].id]);
+          resolved[i] = { ver: '98', id: d98.steps[i].id, isRecog: isRec };
+        }
+      }
+      for (let i = 0; i < len; i++) {
+        if (resolved[i]) continue;
+        for (let j = 0; j < d98.steps.length; j++) {
+          if (used98.has(j)) continue;
+          const st = d98.steps[j];
+          const stRec = Boolean(RECOG_RIDS_98[st.id]);
+          if (st.key === c86[i] && (i === len - 1 || !stRec)) {
+            used98.add(j);
+            resolved[i] = { ver: '98', id: st.id, isRecog: i === len - 1 && len >= 2 && stRec };
+            break;
+          }
+        }
+      }
+    }
+    return resolved;
   }
 
   const KEYS_META = {
@@ -2325,7 +2429,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=39`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=40`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -2404,6 +2508,22 @@
     f: ['M44,56 L146,56 Q142,118 134,164 L112,146', '44,56 146,56 138,130 134,164 112,146', '折'],
   };
 
+  const IDS_LU_NARROW_OUTERS = new Set(['辶', '廴', '𠃊', '乚', '㇉', '乛', '乙']);
+  const IDS_THIN_TOP = new Set(['一', '亠', '冖', '宀', '艹', '丷', '八', '䒑', '𠂉']);
+
+  function idsSubtreeLen(toks, start) {
+    let idx = start;
+    function skip() {
+      if (idx >= toks.length) return false;
+      const t = toks[idx++];
+      const r = IDS_NORM_BOXES[t];
+      if (!r) return true;
+      for (let i = 0; i < r.length; i++) if (!skip()) return false;
+      return true;
+    }
+    return skip() ? (idx - start) : 0;
+  }
+
   function parseIDSToLeaves(expr, box) {
     const toks = Array.from(expr || '');
     let pos = 0;
@@ -2411,10 +2531,35 @@
     function walk(curBox) {
       if (pos >= toks.length) return false;
       const t = toks[pos++];
-      const subRatios = IDS_NORM_BOXES[t];
+      let subRatios = IDS_NORM_BOXES[t];
       if (!subRatios) {
         leaves.push({ ch: t, box: curBox });
         return true;
+      }
+      if (t === '⿺') {
+        const firstTok = toks[pos];
+        if (!IDS_LU_NARROW_OUTERS.has(firstTok)) {
+          // Full-body bottom-left surround (毛/走/鬼/風/风/瓦/尢/元/九/是/虎/也 etc.): avoid overlapping inner glyph
+          subRatios = [[0.02, 0.05, 0.49, 0.90], [0.51, 0.05, 0.47, 0.78]];
+        }
+      } else if (t === '⿳') {
+        const l0 = idsSubtreeLen(toks, pos);
+        const l1 = l0 ? idsSubtreeLen(toks, pos + l0) : 0;
+        const l2 = l1 ? idsSubtreeLen(toks, pos + l0 + l1) : 0;
+        if (l0 && l1 && l2) {
+          const c0 = l0 === 1 ? toks[pos] : '';
+          const c2 = l2 === 1 ? toks[pos + l0 + l1] : '';
+          const w0 = c0 === '一' ? 0.16 : (IDS_THIN_TOP.has(c0) ? 0.22 : 0.34);
+          const w2 = c2 === '一' ? 0.16 : 0.34;
+          const w1 = 0.34;
+          const sum = w0 + w1 + w2;
+          const h0 = 0.94 * (w0 / sum), h1 = 0.94 * (w1 / sum), h2 = 0.94 * (w2 / sum);
+          subRatios = [
+            [0.04, 0.01, 0.92, h0],
+            [0.04, 0.01 + h0 + 0.02, 0.92, h1],
+            [0.04, 0.01 + h0 + 0.02 + h1 + 0.02, 0.92, h2],
+          ];
+        }
       }
       const [px, py, pw, ph] = curBox;
       const childBoxes = subRatios.map(([rx, ry, rw, rh]) => [px + rx * pw, py + ry * ph, rw * pw, rh * ph]);
@@ -2957,6 +3102,7 @@
       body98 = '<div class="fallback-note">98 版常规单字码表未收录此字符。</div>';
     }
 
+    const homocodes98Html = renderHomocodeStrip('98', c98, ch);
     card98.innerHTML = `
       <div class="ver-header">
         <div class="ver-title-wrap">
@@ -2971,6 +3117,7 @@
         </div>
       </div>
       ${body98}
+      ${homocodes98Html}
     `;
 
     const card86 = document.getElementById('card-86');
@@ -3007,13 +3154,14 @@
     } else if (c86) {
       const sameCode = Boolean(d98 && d98.steps.length === c86.length && c98 === c86);
       if (sameCode) sub86 = '98 / 86 同码矢量拆解';
+      const fallbackSteps = resolveFallback86Steps(ch, c86, d98);
       body86 = '<div class="steps-flow">' + Array.from(c86).map((k, idx) => {
         const h86 = ROOTS86[k.toLowerCase()]?.hint || '';
         const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
-        const shared98 = d98 && d98.steps[idx] && d98.steps[idx].key === k ? d98.steps[idx] : null;
-        const isLastRecog = Boolean(shared98 && idx === c86.length - 1 && c86.length >= 2 && RECOG_RIDS_98[shared98.id]);
-        const visualHtml = shared98
-          ? `<div class="root-svg-wrap">${svgForRoot98(shared98.id, k)}</div>`
+        const resolved = fallbackSteps[idx];
+        const isLastRecog = Boolean(resolved && resolved.isRecog);
+        const visualHtml = resolved
+          ? `<div class="root-svg-wrap">${resolved.ver === '86' ? svgForRoot86(resolved.id, k) : svgForRoot98(resolved.id, k)}</div>`
           : `<div class="root-text-glyph recog">${k} 键字根<br><span style="font-size:11px;font-weight:400;opacity:.75;">点此展开</span></div>`;
         const caption = isLastRecog ? `末笔识别码（${RECOG_MAP[k] || ''}）` : (h86.slice(0, 12) || '');
         return `${plus}<div class="root-box ${zoneClass(k)}" data-inspect-key="${k}" data-inspect-ver="86" title="点击查看 ${k} 键 86 版口诀">
@@ -3026,6 +3174,7 @@
       body86 = '<div class="fallback-note">86 版码表未收录此字符。</div>';
     }
 
+    const homocodes86Html = renderHomocodeStrip('86', c86, ch);
     card86.innerHTML = `
       <div class="ver-header">
         <div class="ver-title-wrap">
@@ -3040,9 +3189,36 @@
         </div>
       </div>
       ${body86}
+      ${homocodes86Html}
     `;
     upgradeMissingGlyphNodes(card98, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
     upgradeMissingGlyphNodes(card86, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
+    upgradeMissingGlyphNodes(card98, '.hc-chip[data-glyph-char]', 'hc-glyph-svg', UI_FONT_FAM);
+    upgradeMissingGlyphNodes(card86, '.hc-chip[data-glyph-char]', 'hc-glyph-svg', UI_FONT_FAM);
+    [card98, card86].forEach(cardEl => {
+      cardEl.querySelectorAll('.hc-chip[data-pick-homocode]').forEach(btn => {
+        btn.onclick = () => {
+          const picked = btn.dataset.pickHomocode;
+          if (!picked) return;
+          if (state.chars.includes(picked)) {
+            state.selectedChar = picked;
+            renderRibbon();
+            renderDetail(picked);
+          } else {
+            document.getElementById('q').value = picked;
+            state.selectedChar = picked;
+            handleInput();
+          }
+        };
+      });
+      cardEl.querySelectorAll('.hc-more[data-hc-expand]').forEach(btn => {
+        btn.onclick = () => {
+          const listEl = btn.parentElement;
+          if (listEl) listEl.querySelectorAll('.hc-chip.hc-hidden').forEach(el => el.classList.remove('hc-hidden'));
+          btn.remove();
+        };
+      });
+    });
 
     document.querySelectorAll('[data-copy]').forEach(btn => { btn.onclick = () => copyText(btn.dataset.copy); });
     const showPosterBtn = document.getElementById('btn-show-on-poster');
@@ -3387,12 +3563,13 @@
     if (s.mt) mergeKVInto(CHAR_META, s.mt);
     if (s.ids) mergeKVInto(CHAR_IDS, s.ids);
     REV98 = null; REV86 = null;
+    EXACT98 = null; EXACT86 = null;
   }
 
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=39`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=40`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
