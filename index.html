@@ -1593,6 +1593,9 @@
     const tradLabel = tradKey ? (STRUCT_CN[tradKey] || '') : '';
     const tradNorm = tradKey ? (STRUCT_WUBI_NORM[tradKey] || '') : '';
     let structTipHtml = '';
+    if (tradLabel) {
+      badges.push(`<span class="badge" title="传统汉字字形结构">传统：${tradLabel}</span>`);
+    }
     if (wubiShape) {
       badges.push(`<span class="badge" title="按五笔识别码规则判定的字型">五笔：${wubiShape}</span>`);
       if (tradLabel && tradNorm && tradNorm !== wubiShape) {
@@ -1601,8 +1604,6 @@
           : `按字根排布判定为「${wubiShape}」取识别码`;
         structTipHtml = `<div style="width:100%;margin-top:4px;font-size:11.5px;line-height:1.45;color:var(--text-3);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:5px 8px;text-align:left;">注：传统为「${esc(tradLabel)}」，五笔${esc(reason)}。</div>`;
       }
-    } else if (tradLabel) {
-      badges.push(`<span class="badge">${tradLabel}</span>`);
     }
     if (c98 && c86) badges.push(c98 === c86 ? '<span class="badge same">98 / 86 编码一致</span>' : '<span class="badge diff">98 / 86 有差异</span>');
     document.getElementById('hero-badges').innerHTML = badges.join('') + structTipHtml;
