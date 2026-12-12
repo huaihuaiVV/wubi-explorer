@@ -38,6 +38,7 @@
     --same: #059669; --same-bg: rgba(5, 150, 105, 0.12);
     --cat-keyname: #7c3aed; --cat-keyname-bg: rgba(124, 58, 237, 0.11); --cat-keyname-bd: rgba(124, 58, 237, 0.34);
     --cat-root: #0d9488; --cat-root-bg: rgba(13, 148, 136, 0.11); --cat-root-bd: rgba(13, 148, 136, 0.34);
+    --order-diff: #0284c7; --order-diff-bg: rgba(2, 132, 199, 0.11); --order-diff-bd: rgba(2, 132, 199, 0.34);
   }
   [data-theme="dark"] {
     --bg: #111214;
@@ -64,6 +65,7 @@
     --same: #34d399; --same-bg: rgba(52, 211, 153, 0.16);
     --cat-keyname: #a78bfa; --cat-keyname-bg: rgba(167, 139, 250, 0.16); --cat-keyname-bd: rgba(167, 139, 250, 0.42);
     --cat-root: #2dd4bf; --cat-root-bg: rgba(45, 212, 191, 0.15); --cat-root-bd: rgba(45, 212, 191, 0.40);
+    --order-diff: #38bdf8; --order-diff-bg: rgba(56, 189, 248, 0.16); --order-diff-bd: rgba(56, 189, 248, 0.42);
   }
 
   * { box-sizing: border-box; }
@@ -178,6 +180,7 @@
   .char-pill .ch { font-size: 20px; font-weight: 600; line-height: 1.25; }
   .char-pill .cd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: 0.04em; }
   .char-pill .diff-dot { position: absolute; top: 4px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--diff); }
+  .char-pill .order-dot { position: absolute; top: 4px; left: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--order-diff); }
 
   .grid-main { display: grid; grid-template-columns: 230px 1fr; gap: 16px; margin-bottom: 16px; }
   @media (max-width: 780px) { .grid-main { grid-template-columns: 1fr; } }
@@ -202,6 +205,7 @@
   .char-pill.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
   .badge.cat-keyname { background: var(--cat-keyname-bg); color: var(--cat-keyname); border-color: var(--cat-keyname-bd); }
   .badge.cat-root { background: var(--cat-root-bg); color: var(--cat-root); border-color: var(--cat-root-bd); }
+  .badge.order-diff { background: var(--order-diff-bg); color: var(--order-diff); border-color: var(--order-diff-bd); }
   .ki-root-item.cls-keyname { border-color: var(--cat-keyname-bd); background: var(--cat-keyname-bg); }
   .ki-root-item.cls-keyname svg { color: var(--cat-keyname); }
   .ki-root-item.cls-root svg { color: var(--cat-root); }
@@ -212,6 +216,7 @@
   .cat-dot.kn { background: var(--cat-keyname); }
   .cat-dot.rt { background: var(--cat-root); }
   .cat-dot.ot { background: var(--text); opacity: 0.65; }
+  .cat-dot.od { background: var(--order-diff); }
   .pill-glyph-svg { width: 22px; height: 22px; display: block; color: currentColor; }
   .ex-glyph-svg { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; color: currentColor; }
   .def-glyph-svg { width: 13.5px; height: 13.5px; display: inline-block; vertical-align: -2px; color: currentColor; }
@@ -312,8 +317,7 @@
   .kb-key .k-name { font-size: 13px; font-weight: 700; line-height: 1.1; }
   .kb-key .k-bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 2px; margin-top: 3px; }
   .kb-key .k-pos { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; opacity: 0.62; line-height: 1.1; white-space: nowrap; }
-  .kb-key .k-l1 { font-size: 12px; font-weight: 700; line-height: 1.15; padding: 1px 5px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); flex-shrink: 0; }
-  .kb-key.hit .k-l1 { border-color: currentColor; color: currentColor; background: transparent; }
+  .kb-key .k-l1 { font-size: 12px; font-weight: 600; line-height: 1.15; padding: 1px 5px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--text-3); flex-shrink: 0; }
   .kb-key .k-order { position: absolute; top: -7px; right: -6px; background: var(--text); color: var(--surface); font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
   .kb-key.z-key { opacity: 0.65; border-style: dashed; }
   @media (max-width: 640px) {
@@ -1002,7 +1006,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.33</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.34</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1023,7 +1027,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.33</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.34</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1399,9 +1403,9 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.33';
-  const DATA_URL = './wubi-core.json?v=32';
-  const DATA_BYTES = 913927;
+  const APP_VERSION = 'v1.34';
+  const DATA_URL = './wubi-core.json?v=34';
+  const DATA_BYTES = 914241;
   const DICT_URL = './wubi-core-dict.json?v=32';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
@@ -1559,6 +1563,40 @@
       if (typeof s !== 'string') continue;
       for (const ch of s) STRUCT_MAP[ch] = k;
     }
+  }
+  const ORDER_DIFF_MAP = Object.create(null);
+  if (RAW.orderDiff && typeof RAW.orderDiff === 'object') {
+    for (const [k, s] of Object.entries(RAW.orderDiff)) {
+      if (typeof s !== 'string') continue;
+      for (const ch of s) ORDER_DIFF_MAP[ch] = k;
+    }
+  }
+  const ORDER_DIFF_REASON = {
+    w: '实际笔顺最后封底横，五笔为兼顾直观第 1 码先取整框「囗」',
+    k: '实际笔顺先写上横→内部→最后写竖折「∟」，五笔先取整框「匚」',
+    g: '实际笔顺最后写斜钩与点，五笔按取大优先先拆外框「戈/戊」再拆内部',
+    c: '五笔按取大优先 / 兼顾直观拆出整字根，拆码顺序与逐笔书写顺序不同',
+    z: '含「辶/廴」半包围字：五笔识别码规定取被包围部分末笔，与书写末笔（捺）不同'
+  };
+  const RECOG_STROKE_CODE = { G:'h', F:'h', D:'h', H:'v', J:'v', K:'v', T:'l', R:'l', E:'l', Y:'d', U:'d', I:'d', N:'f', B:'f', V:'f' };
+  function getOrderDiffInfo(ch, d98Opt, d86Opt) {
+    if (!ch || ch === ROOT_PH) return null;
+    const cat = ORDER_DIFF_MAP[ch];
+    if (cat && ORDER_DIFF_REASON[cat]) return { cat, reason: ORDER_DIFF_REASON[cat] };
+    // Dynamic check for 辶/廴 semi-enclosure recognition-code last-stroke exception (e.g. 边/过/退/廷/建)
+    const seq = STROKES[ch] || '';
+    if (seq.length >= 4 && seq[seq.length - 1] === 'd' && STRUCT_MAP[ch] === 'se') {
+      const codes = (d98Opt !== undefined || d86Opt !== undefined) ? { d98: d98Opt, d86: d86Opt } : getCodes(ch);
+      const d98 = codes.d98, d86 = codes.d86;
+      const r98 = (d98 && d98.steps.length >= 2 && RECOG_RIDS_98[d98.steps[d98.steps.length - 1].id]) ? d98.steps[d98.steps.length - 1].key : '';
+      const r86 = (d86 && d86.steps.length >= 2 && d86.steps[d86.steps.length - 1].isRecog) ? d86.steps[d86.steps.length - 1].key : '';
+      const hasZou = (d98 && d98.steps.some(st => st.key === 'P')) || (d86 && d86.steps.some(st => st.key === 'P'));
+      const rk = r98 || r86;
+      if (hasZou && rk && RECOG_STROKE_CODE[rk] && RECOG_STROKE_CODE[rk] !== 'd') {
+        return { cat: 'z', reason: ORDER_DIFF_REASON.z };
+      }
+    }
+    return null;
   }
   let PINYIN = Object.create(null);
   let CHAR_DEF = Object.create(null);
@@ -2699,6 +2737,11 @@
         : `按字根排布判定为「${wubiFromRecog}」取识别码`;
       structTipHtml = `<div style="width:100%;margin-top:4px;font-size:11.5px;line-height:1.45;color:var(--text-3);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:5px 8px;text-align:left;">注：传统为「${esc(tradLabel)}」，五笔${esc(reason)}。</div>`;
     }
+    const orderDiff = getOrderDiffInfo(ch, d98, d86);
+    if (orderDiff) {
+      badges.push(`<span class="badge order-diff" title="${esc(orderDiff.reason)}">拆字≠笔顺</span>`);
+      structTipHtml += `<div style="width:100%;margin-top:4px;font-size:11.5px;line-height:1.45;color:var(--order-diff);background:var(--order-diff-bg);border:1px solid var(--order-diff-bd);border-radius:8px;padding:5px 8px;text-align:left;">拆字提示：${esc(orderDiff.reason)}。</div>`;
+    }
     if (c98 && c86) badges.push(c98 === c86 ? '<span class="badge same">98 / 86 编码一致</span>' : '<span class="badge diff">98 / 86 有差异</span>');
     document.getElementById('hero-badges').innerHTML = badges.join('') + structTipHtml;
 
@@ -3086,7 +3129,7 @@
     const summaryTxt = hasPh
       ? `主字根 + ${realCount} 个例字（其中 ${diffCount} 字在 98/86 版有差异，橙点标出）`
       : `共 ${state.chars.length} 字（其中 ${diffCount} 字在 98/86 版有差异，橙点标出）`;
-    document.getElementById('ribbon-summary').innerHTML = `${esc(summaryTxt)} <span class="cat-legend"><span><i class="cat-dot kn"></i>主键键名</span><span><i class="cat-dot rt"></i>非主键字根</span><span><i class="cat-dot ot"></i>键外字</span></span>`;
+    document.getElementById('ribbon-summary').innerHTML = `${esc(summaryTxt)} <span class="cat-legend"><span><i class="cat-dot kn"></i>主键键名</span><span><i class="cat-dot rt"></i>非主键字根</span><span><i class="cat-dot ot"></i>键外字</span><span><i class="cat-dot od"></i>拆字≠笔顺</span></span>`;
 
     const ribbon = document.getElementById('ribbon');
     ribbon.innerHTML = state.chars.map((ch, idx) => {
@@ -3099,11 +3142,16 @@
           <div class="cd">${pr.key} 键根</div>
         </button>`;
       }
-      const { c98, c86 } = getCodes(ch);
+      const { c98, c86, d98, d86 } = getCodes(ch);
       const isDiff = c98 && c86 && c98 !== c86;
+      const orderDiff = getOrderDiffInfo(ch, d98, d86);
       const catCls = charCatClass(ch);
-      const catTip = catCls === 'cls-keyname' ? '主键键名（连击 4 下）' : (catCls === 'cls-root' ? '非主键字根 / 成字字根' : '');
-      return `<button type="button" class="char-pill ${catCls} ${isAct ? 'active' : ''}" data-idx="${idx}" ${catTip ? `title="${catTip}"` : ''}>
+      const catTip = [
+        catCls === 'cls-keyname' ? '主键键名（连击 4 下）' : (catCls === 'cls-root' ? '非主键字根 / 成字字根' : ''),
+        orderDiff ? '拆字≠笔顺：' + orderDiff.reason : ''
+      ].filter(Boolean).join(' · ');
+      return `<button type="button" class="char-pill ${catCls} ${isAct ? 'active' : ''}" data-idx="${idx}" ${catTip ? `title="${esc(catTip)}"` : ''}>
+        ${orderDiff ? `<span class="order-dot" title="拆字≠笔顺：${esc(orderDiff.reason)}"></span>` : ''}
         ${isDiff ? '<span class="diff-dot" title="98/86 编码不同"></span>' : ''}
         <div class="ch" data-glyph-char="${esc(ch)}">${esc(ch)}</div>
         <div class="cd">${esc(c98 || c86 || '----')}</div>
