@@ -990,7 +990,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.30</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.31</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1011,7 +1011,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.30</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.31</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1387,10 +1387,10 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.30';
+  const APP_VERSION = 'v1.31';
   const DATA_URL = './wubi-core.json?v=27';
   const DATA_BYTES = 913927;
-  const DICT_URL = './wubi-core-dict.json?v=24';
+  const DICT_URL = './wubi-core-dict.json?v=31';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const verEl = document.getElementById('app-ver');
@@ -2172,7 +2172,7 @@
     if (cp < 0x2E80) return null;
     const hex = (cp & 63).toString(16).padStart(2, '0');
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=24`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=31`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         return obj;
       });
@@ -2328,18 +2328,20 @@
 
     if (isFiveStrokeDemo) {
       doneGroup.innerHTML = '';
-      const showIdx = (activeIdx >= 0 && activeIdx < strokes.length) ? activeIdx : Math.max(0, Math.min(doneCount - 1, strokes.length - 1));
+      const isDoneState = activeIdx < 0;
+      const showIdx = !isDoneState && activeIdx < strokes.length ? activeIdx : Math.max(0, Math.min(doneCount - 1, strokes.length - 1));
       const d = strokes[showIdx] || '';
       const lbl = strokeLabels[showIdx] || '';
-      const prog = (activeIdx >= 0) ? Math.max(0, Math.min(1, activeProgress)) : 1;
-      activeGroup.innerHTML = `<path d="${d}" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.14"/><path id="sa-brush" d="${d}" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="188" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text-3)">${esc(lbl)}</text>`;
+      const prog = !isDoneState ? Math.max(0, Math.min(1, activeProgress)) : 1;
+      const strokeColor = isDoneState ? 'var(--text)' : 'var(--accent)';
+      activeGroup.innerHTML = `<path d="${d}" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.14"/><path id="sa-brush" d="${d}" fill="none" stroke="${strokeColor}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="188" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-3)">第 ${showIdx + 1} 笔 · ${esc(lbl)}</text>`;
       const brush = activeGroup.querySelector('#sa-brush');
       if (brush && typeof brush.getTotalLength === 'function') {
         const len = Math.max(1, brush.getTotalLength());
         brush.style.strokeDasharray = `${len} ${len}`;
         brush.style.strokeDashoffset = `${len * (1 - prog)}`;
       }
-      highlightStrokeTag(activeIdx >= 0 ? activeIdx : -1);
+      highlightStrokeTag(!isDoneState ? activeIdx : -1);
       return;
     }
 
@@ -2477,6 +2479,7 @@
         <button type="button" class="sa-btn icon" id="sa-next" title="下一笔">›</button>
         <button type="button" class="sa-btn" id="sa-speed" title="切换书写速度">${strokeAnimState.speed}×</button>
       </div>
+      ${isFiveStrokeDemo ? '<div style="font-size:11px;color:var(--text-3);text-align:center;">极生僻构件暂无整字轮廓，按标准笔顺单笔示教</div>' : ''}
     `;
     wrap.classList.remove('hidden');
 
@@ -3128,7 +3131,7 @@
     if (!needed.size) return false;
     const promises = Array.from(needed).map(hex => {
       if (!EXT_SHARDS_PROMISES[hex]) {
-        EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=23`, 3)
+        EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=31`, 3)
           .then(obj => {
             if (obj) {
               mergeExtShardData(obj);
