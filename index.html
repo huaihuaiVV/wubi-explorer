@@ -214,6 +214,7 @@
   .cat-dot.ot { background: var(--text); opacity: 0.65; }
   .pill-glyph-svg { width: 22px; height: 22px; display: block; color: currentColor; }
   .ex-glyph-svg { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; color: currentColor; }
+  .def-glyph-svg { width: 13.5px; height: 13.5px; display: inline-block; vertical-align: -2px; color: currentColor; }
 
   .meta-badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
   .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
@@ -990,7 +991,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.31</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.32</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1011,7 +1012,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.31</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.32</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1387,10 +1388,10 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.31';
-  const DATA_URL = './wubi-core.json?v=27';
+  const APP_VERSION = 'v1.32';
+  const DATA_URL = './wubi-core.json?v=32';
   const DATA_BYTES = 913927;
-  const DICT_URL = './wubi-core-dict.json?v=31';
+  const DICT_URL = './wubi-core-dict.json?v=32';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const verEl = document.getElementById('app-ver');
@@ -1958,6 +1959,19 @@
     return s + '。';
   }
 
+  function escWithRareGlyphSpans(str) {
+    let out = '';
+    for (const c of Array.from(String(str))) {
+      const cp = c.codePointAt(0);
+      if (cp > 0xFFFF || (cp >= 0x3400 && cp <= 0x4DBF && isFontGlyphMissing(c, UI_FONT_FAM))) {
+        out += `<span class="def-rare-ch" data-glyph-char="${esc(c)}">${esc(c)}</span>`;
+      } else {
+        out += esc(c);
+      }
+    }
+    return out;
+  }
+
   function renderDictInfo(ch) {
     const pyEl = document.getElementById('hero-pinyin');
     const defEl = document.getElementById('hero-def');
@@ -1975,11 +1989,13 @@
     }
     if (defEl) {
       if (df) {
-        defEl.innerHTML = `<span class="hero-def-label">简明释义</span>${esc(df)}`;
+        defEl.innerHTML = `<span class="hero-def-label">简明释义</span>${escWithRareGlyphSpans(df)}`;
         defEl.classList.remove('hidden');
+        upgradeMissingGlyphNodes(defEl, '.def-rare-ch[data-glyph-char]', 'def-glyph-svg', UI_FONT_FAM);
       } else if (metaDef) {
-        defEl.innerHTML = `<span class="hero-def-label">字源与构字</span>${esc(metaDef)}`;
+        defEl.innerHTML = `<span class="hero-def-label">字源与构字</span>${escWithRareGlyphSpans(metaDef)}`;
         defEl.classList.remove('hidden');
+        upgradeMissingGlyphNodes(defEl, '.def-rare-ch[data-glyph-char]', 'def-glyph-svg', UI_FONT_FAM);
       } else if (DICT_URL && coreDictStatus === 'loading') {
         defEl.innerHTML = `<span class="hero-def-label">简明释义</span><span style="color:var(--text-3);">正在加载拼音与释义…</span>`;
         defEl.classList.remove('hidden');
@@ -3131,7 +3147,7 @@
     if (!needed.size) return false;
     const promises = Array.from(needed).map(hex => {
       if (!EXT_SHARDS_PROMISES[hex]) {
-        EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=31`, 3)
+        EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=32`, 3)
           .then(obj => {
             if (obj) {
               mergeExtShardData(obj);
