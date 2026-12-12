@@ -84,7 +84,13 @@
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 3px 10px rgba(0, 113, 227, 0.25);
   }
-  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 7px; }
+  .app-ver {
+    font-size: 11px; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 1px 7px; border-radius: 999px;
+    background: var(--surface-2); color: var(--text-3); border: 1px solid var(--border);
+    letter-spacing: 0.01em; line-height: 1.45;
+  }
   .brand .sub { font-size: 12px; color: var(--text-3); }
   .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -188,7 +194,40 @@
   .strokes-box { width: 100%; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; text-align: left; }
   .strokes-title { font-size: 11.5px; color: var(--text-3); margin-bottom: 6px; display: flex; justify-content: space-between; }
   .strokes-list { display: flex; flex-wrap: wrap; gap: 4px; }
-  .stroke-tag { font-size: 12px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); font-weight: 600; cursor: default; }
+  .stroke-tag { font-size: 12px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); font-weight: 600; cursor: default; transition: transform .12s, box-shadow .12s, border-color .12s; }
+  .stroke-tag.sa-clickable { cursor: pointer; }
+  .stroke-tag.sa-active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); transform: translateY(-1px); }
+
+  .stroke-anim-wrap {
+    margin-top: 11px; padding-top: 10px; border-top: 1px dashed var(--border);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .stroke-anim-wrap.hidden { display: none; }
+  .stroke-anim-head {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    font-size: 11.5px; color: var(--text-3);
+  }
+  .stroke-anim-step { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--accent); }
+  .stroke-anim-stage {
+    width: 136px; height: 136px; border-radius: 14px;
+    border: 1.5px solid var(--border-strong); background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; cursor: pointer;
+  }
+  .stroke-anim-stage svg { width: 128px; height: 128px; display: block; color: var(--text); }
+  .stroke-anim-controls {
+    display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
+  }
+  .sa-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+    border-radius: 8px; height: 28px; padding: 0 9px; font: inherit; font-size: 12px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .sa-btn:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
+  .sa-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .sa-btn.primary:hover { filter: brightness(1.07); color: #fff; }
+  .sa-btn.icon { width: 28px; padding: 0; font-size: 14px; }
 
   .compare-stack { display: flex; flex-direction: column; gap: 12px; }
   .ver-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px 18px; box-shadow: var(--shadow-sm); }
@@ -785,7 +824,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手</div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.19</span></div>
         <div class="boot-sub">98 版 99,063 字 · 86 版矢量字根全库</div>
       </div>
     </div>
@@ -806,7 +845,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手</h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.19</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1160,11 +1199,16 @@
 
 <script id="wubi-data" type="application/json"></script>
 <script id="wubi-dict" type="application/json"></script>
+<script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const DATA_URL = './wubi-data.json?v=14';
-  const DATA_BYTES = 6100409;
+  const APP_VERSION = 'v1.19';
+  const DATA_URL = './wubi-data.json?v=16';
+  const DATA_BYTES = 6104907;
   const DICT_URL = './wubi-dict.json?v=15';
+  const STROKE_SHARD_BASE = './strokes/';
+  const verEl = document.getElementById('app-ver');
+  if (verEl) verEl.textContent = APP_VERSION;
 
   const bootEl = document.getElementById('boot-loader');
   const bootFill = document.getElementById('boot-fill');
@@ -1348,6 +1392,8 @@
   })();
   const ROOT_EX_86_RAW = RAW.rootExamples86 || {};
   const ROOT_EX_86_VEC = RAW.rootExamples86Vec || {};
+  const ROOT_MAIN_98 = RAW.rootMain98 || {};
+  const ROOT_MAIN_86 = RAW.rootMain86 || {};
   const SVGS98 = RAW.svgs98;
   const KEY_ROOTS_98 = RAW.keyRoots98;
   const ROOT_EX_98 = RAW.rootExamples98;
@@ -1710,6 +1756,325 @@
     }
   }
 
+  /* =========================================================
+     STROKE-BY-STROKE HANDWRITING ANIMATION ENGINE
+     ========================================================= */
+  const STROKE_ANIM_SHARDS = Object.create(null);
+  let STROKE_ANIM_ALL = null;
+  let STROKE_ANIM_ALL_PROMISE = null;
+  let strokeAnimReqId = 0;
+  let strokeAnimState = {
+    ch: '', strokes: [], medians: [], transforms: [], isComposed: false, idx: 0, playing: false,
+    speed: 1, rafId: 0, timerId: 0
+  };
+  const SA_SPEEDS = [0.6, 1, 1.6];
+
+  function stopStrokeAnim() {
+    if (strokeAnimState.rafId) { cancelAnimationFrame(strokeAnimState.rafId); strokeAnimState.rafId = 0; }
+    if (strokeAnimState.timerId) { clearTimeout(strokeAnimState.timerId); strokeAnimState.timerId = 0; }
+    strokeAnimState.playing = false;
+  }
+
+  async function loadInlineStrokeAnim() {
+    if (STROKE_ANIM_ALL) return STROKE_ANIM_ALL;
+    if (STROKE_ANIM_ALL_PROMISE) return STROKE_ANIM_ALL_PROMISE;
+    const el = document.getElementById('wubi-anim-gz');
+    const b64 = el ? el.textContent.trim() : '';
+    if (!b64) return null;
+    STROKE_ANIM_ALL_PROMISE = (async () => {
+      try {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const ds = new DecompressionStream('gzip');
+        const text = await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text();
+        STROKE_ANIM_ALL = JSON.parse(text);
+        return STROKE_ANIM_ALL;
+      } catch (_) {
+        return null;
+      }
+    })();
+    return STROKE_ANIM_ALL_PROMISE;
+  }
+
+  async function getStrokeAnimRaw(ch) {
+    const inlineEl = document.getElementById('wubi-anim-gz');
+    if (inlineEl && inlineEl.textContent.trim()) {
+      const all = await loadInlineStrokeAnim();
+      return all ? (all[ch] || null) : null;
+    }
+    if (!STROKE_SHARD_BASE) return null;
+    const cp = ch.codePointAt(0);
+    if (cp < 0x2E80) return null;
+    const hex = (cp & 63).toString(16).padStart(2, '0');
+    if (!STROKE_ANIM_SHARDS[hex]) {
+      STROKE_ANIM_SHARDS[hex] = fetch(`${STROKE_SHARD_BASE}${hex}.json`, { cache: 'default' })
+        .then(r => (r.ok ? r.json() : {}))
+        .catch(() => ({}));
+    }
+    const shard = await STROKE_ANIM_SHARDS[hex];
+    return shard ? (shard[ch] || null) : null;
+  }
+
+  const IDS_BOXES = {
+    '⿰': [[6, 8, 92, 184], [100, 8, 94, 184]],
+    '⿲': [[4, 10, 62, 180], [69, 10, 62, 180], [134, 10, 62, 180]],
+    '⿱': [[12, 4, 176, 92], [12, 100, 176, 94]],
+    '⿳': [[12, 4, 176, 62], [12, 69, 176, 62], [12, 134, 176, 62]],
+    '⿴': [[8, 8, 184, 184], [48, 48, 104, 104]],
+    '⿸': [[8, 8, 184, 184], [62, 60, 126, 128]],
+    '⿹': [[8, 8, 184, 184], [16, 60, 126, 128]],
+    '⿺': [[8, 12, 184, 178], [60, 12, 128, 136]],
+    '⿵': [[10, 8, 180, 184], [46, 56, 108, 128]],
+    '⿶': [[10, 12, 180, 178], [46, 14, 108, 126]],
+    '⿷': [[10, 8, 180, 184], [58, 40, 128, 120]],
+    '⿻': [[10, 10, 180, 180], [10, 10, 180, 180]],
+  };
+
+  async function getStrokeAnimData(ch) {
+    const direct = await getStrokeAnimRaw(ch);
+    if (direct && Array.isArray(direct[0]) && direct[0].length) {
+      return { strokes: direct[0], medians: direct[1] || [], transforms: direct[0].map(() => ''), isComposed: false };
+    }
+    const rawMeta = CHAR_META[ch];
+    if (!rawMeta) return null;
+    const [, op, partsStr] = rawMeta.split('|');
+    const boxes = IDS_BOXES[op];
+    if (!boxes || !partsStr) return null;
+    const parts = partsStr.split('+');
+    if (parts.length !== boxes.length) return null;
+    if (!parts.every(p => Array.from(p).length === 1)) return null;
+    const compDatas = await Promise.all(parts.map(p => getStrokeAnimRaw(p)));
+    if (!compDatas.every(d => d && Array.isArray(d[0]) && d[0].length)) return null;
+
+    // Order components (write inner before 辶/廴 for ⿺)
+    const order = parts.map((_, i) => i);
+    if (op === '⿺' && (parts[0] === '辶' || parts[0] === '廴')) {
+      order.reverse();
+    }
+    const strokes = [], medians = [], transforms = [];
+    for (const idx of order) {
+      const [bx, by, bw, bh] = boxes[idx];
+      const sx = (bw / 200).toFixed(4);
+      const sy = (bh / 200).toFixed(4);
+      const tf = `translate(${bx},${by}) scale(${sx},${sy})`;
+      const [cs, cm] = compDatas[idx];
+      for (let j = 0; j < cs.length; j++) {
+        strokes.push(cs[j]);
+        medians.push((cm && cm[j]) || '');
+        transforms.push(tf);
+      }
+    }
+    return { strokes, medians, transforms, isComposed: true };
+  }
+
+  function medianToPathD(medStr) {
+    if (!medStr) return '';
+    const pts = medStr.split(' ');
+    return pts.map((p, i) => (i === 0 ? 'M' : 'L') + p).join('');
+  }
+
+  function highlightStrokeTag(activeIdx) {
+    document.querySelectorAll('#hero-strokes .stroke-tag').forEach((el, i) => {
+      el.classList.toggle('sa-active', i === activeIdx);
+    });
+  }
+
+  function updateStrokeAnimUI() {
+    const stepEl = document.getElementById('sa-step-label');
+    const playBtn = document.getElementById('sa-play');
+    const spdBtn = document.getElementById('sa-speed');
+    const total = strokeAnimState.strokes.length;
+    if (stepEl) {
+      const shown = Math.min(strokeAnimState.idx + 1, total);
+      stepEl.textContent = strokeAnimState.idx >= total ? `已完成（共 ${total} 笔）` : `第 ${shown} / ${total} 笔`;
+    }
+    if (playBtn) {
+      playBtn.textContent = strokeAnimState.playing ? '⏸ 暂停' : (strokeAnimState.idx >= total ? '▶ 重写' : '▶ 书写');
+    }
+    if (spdBtn) {
+      spdBtn.textContent = `${strokeAnimState.speed}×`;
+    }
+  }
+
+  function renderStrokeAnimFrame(doneCount, activeIdx, activeProgress) {
+    const svg = document.getElementById('sa-svg');
+    if (!svg) return;
+    const { strokes, medians, transforms } = strokeAnimState;
+    const doneGroup = svg.querySelector('#sa-done');
+    const activeGroup = svg.querySelector('#sa-active');
+    if (!doneGroup || !activeGroup) return;
+
+    let doneHtml = '';
+    for (let i = 0; i < doneCount && i < strokes.length; i++) {
+      const tf = transforms[i] ? ` transform="${transforms[i]}"` : '';
+      doneHtml += `<path d="${strokes[i]}"${tf} fill="var(--text)"/>`;
+    }
+    doneGroup.innerHTML = doneHtml;
+
+    if (activeIdx >= 0 && activeIdx < strokes.length && activeProgress >= 0) {
+      const medD = medianToPathD(medians[activeIdx] || '');
+      const clipId = `sa-clip-${strokeAnimReqId}-${activeIdx}`;
+      const tf = transforms[activeIdx] ? ` transform="${transforms[activeIdx]}"` : '';
+      activeGroup.innerHTML = `<g${tf}><defs><clipPath id="${clipId}"><path d="${strokes[activeIdx]}"/></clipPath></defs><path id="sa-brush" d="${medD}" clip-path="url(#${clipId})" fill="none" stroke="var(--accent)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+      const brush = activeGroup.querySelector('#sa-brush');
+      if (brush && typeof brush.getTotalLength === 'function') {
+        const len = Math.max(1, brush.getTotalLength());
+        brush.style.strokeDasharray = `${len} ${len}`;
+        brush.style.strokeDashoffset = `${len * (1 - Math.max(0, Math.min(1, activeProgress)))}`;
+      }
+      highlightStrokeTag(activeIdx);
+    } else {
+      activeGroup.innerHTML = '';
+      highlightStrokeTag(-1);
+    }
+  }
+
+  function animateStrokeIndex(idx, autoContinue) {
+    stopStrokeAnim();
+    const total = strokeAnimState.strokes.length;
+    if (idx < 0 || idx >= total) {
+      strokeAnimState.idx = total;
+      renderStrokeAnimFrame(total, -1, 0);
+      updateStrokeAnimUI();
+      return;
+    }
+    strokeAnimState.idx = idx;
+    strokeAnimState.playing = Boolean(autoContinue);
+    updateStrokeAnimUI();
+
+    renderStrokeAnimFrame(idx, idx, 0);
+    const brush = document.getElementById('sa-brush');
+    const len = (brush && typeof brush.getTotalLength === 'function') ? Math.max(16, brush.getTotalLength()) : 80;
+    const baseMs = total > 25 ? Math.max(150, Math.min(420, len * 2.4)) : Math.max(240, Math.min(720, len * 3.8));
+    const duration = baseMs / strokeAnimState.speed;
+    const pauseMs = Math.round((total > 25 ? 70 : 140) / strokeAnimState.speed);
+    const startTs = performance.now();
+
+    function tick(now) {
+      const p = Math.min(1, (now - startTs) / duration);
+      const eased = 1 - Math.pow(1 - p, 2.2);
+      if (brush) {
+        brush.style.strokeDashoffset = `${len * (1 - eased)}`;
+      }
+      if (p < 1) {
+        strokeAnimState.rafId = requestAnimationFrame(tick);
+      } else {
+        strokeAnimState.rafId = 0;
+        renderStrokeAnimFrame(idx + 1, -1, 0);
+        if (strokeAnimState.playing) {
+          if (idx + 1 < total) {
+            strokeAnimState.timerId = setTimeout(() => {
+              if (strokeAnimState.playing) animateStrokeIndex(idx + 1, true);
+            }, pauseMs);
+          } else {
+            strokeAnimState.idx = total;
+            strokeAnimState.playing = false;
+            updateStrokeAnimUI();
+          }
+        } else {
+          strokeAnimState.idx = idx + 1;
+          updateStrokeAnimUI();
+        }
+      }
+    }
+    strokeAnimState.rafId = requestAnimationFrame(tick);
+  }
+
+  async function initStrokeAnimForChar(ch) {
+    stopStrokeAnim();
+    const myReq = ++strokeAnimReqId;
+    const wrap = document.getElementById('stroke-anim-wrap');
+    if (!wrap) return;
+    wrap.classList.add('hidden');
+    wrap.innerHTML = '';
+    strokeAnimState.strokes = [];
+    strokeAnimState.medians = [];
+    strokeAnimState.transforms = [];
+
+    const data = await getStrokeAnimData(ch);
+    if (myReq !== strokeAnimReqId || state.selectedChar !== ch) return;
+    if (!data || !data.strokes || !data.strokes.length) return;
+
+    const { strokes, medians, transforms, isComposed } = data;
+    strokeAnimState.ch = ch;
+    strokeAnimState.strokes = strokes;
+    strokeAnimState.medians = medians;
+    strokeAnimState.transforms = transforms;
+    strokeAnimState.isComposed = Boolean(isComposed);
+    strokeAnimState.idx = 0;
+
+    const ghostHtml = strokes.map((d, i) => {
+      const tf = transforms[i] ? ` transform="${transforms[i]}"` : '';
+      return `<path d="${d}"${tf} fill="currentColor" opacity="0.14"/>`;
+    }).join('');
+    wrap.innerHTML = `
+      <div class="stroke-anim-head">
+        <span>${isComposed ? '笔顺书写动画（部件拼合）' : '笔顺书写动画'}</span>
+        <span id="sa-step-label" class="stroke-anim-step">第 1 / ${strokes.length} 笔</span>
+      </div>
+      <div class="stroke-anim-stage" id="sa-stage" title="点击播放 / 暂停书写动画">
+        <svg id="sa-svg" viewBox="0 0 200 200" aria-label="${esc(ch)} 笔顺书写动画">
+          <g stroke="var(--border-strong)" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.55">
+            <line x1="100" y1="0" x2="100" y2="200"/>
+            <line x1="0" y1="100" x2="200" y2="100"/>
+            <line x1="0" y1="0" x2="200" y2="200" opacity="0.45"/>
+            <line x1="200" y1="0" x2="0" y2="200" opacity="0.45"/>
+          </g>
+          <g id="sa-ghost">${ghostHtml}</g>
+          <g id="sa-done"></g>
+          <g id="sa-active"></g>
+        </svg>
+      </div>
+      <div class="stroke-anim-controls">
+        <button type="button" class="sa-btn primary" id="sa-play">▶ 书写</button>
+        <button type="button" class="sa-btn icon" id="sa-replay" title="从第 1 笔重播">↺</button>
+        <button type="button" class="sa-btn icon" id="sa-prev" title="上一笔">‹</button>
+        <button type="button" class="sa-btn icon" id="sa-next" title="下一笔">›</button>
+        <button type="button" class="sa-btn" id="sa-speed" title="切换书写速度">${strokeAnimState.speed}×</button>
+      </div>
+    `;
+    wrap.classList.remove('hidden');
+
+    // Make stroke tags above clickable to jump directly to that stroke
+    document.querySelectorAll('#hero-strokes .stroke-tag[data-stroke-idx]').forEach(tag => {
+      const sIdx = Number(tag.dataset.strokeIdx);
+      if (sIdx < strokes.length) {
+        tag.classList.add('sa-clickable');
+        tag.onclick = () => animateStrokeIndex(sIdx, false);
+      }
+    });
+
+    const togglePlay = () => {
+      if (strokeAnimState.playing) {
+        stopStrokeAnim();
+        updateStrokeAnimUI();
+      } else {
+        const startAt = strokeAnimState.idx >= strokes.length ? 0 : strokeAnimState.idx;
+        animateStrokeIndex(startAt, true);
+      }
+    };
+    document.getElementById('sa-play').onclick = togglePlay;
+    document.getElementById('sa-stage').onclick = togglePlay;
+    document.getElementById('sa-replay').onclick = () => animateStrokeIndex(0, true);
+    document.getElementById('sa-prev').onclick = () => {
+      const target = Math.max(0, strokeAnimState.idx - 1);
+      animateStrokeIndex(target, false);
+    };
+    document.getElementById('sa-next').onclick = () => {
+      const target = strokeAnimState.idx >= strokes.length ? 0 : strokeAnimState.idx;
+      animateStrokeIndex(target, false);
+    };
+    document.getElementById('sa-speed').onclick = () => {
+      const cur = SA_SPEEDS.indexOf(strokeAnimState.speed);
+      strokeAnimState.speed = SA_SPEEDS[(cur + 1) % SA_SPEEDS.length];
+      updateStrokeAnimUI();
+    };
+
+    // Auto-play smoothly on character load
+    animateStrokeIndex(0, true);
+  }
+
   function renderDetail(ch) {
     state.selectedChar = ch;
     const { c98, c86, d98, d86 } = getCodes(ch);
@@ -1746,13 +2111,14 @@
     if (strokeSeq) {
       const tags = Array.from(strokeSeq).map((s, idx) => {
         const info = STROKE_MAP[s] || [s, s, 0];
-        return `<span class="stroke-tag z${info[2]}" title="第 ${idx+1} 笔：${info[1]}">${info[0]}</span>`;
+        return `<span class="stroke-tag z${info[2]}" data-stroke-idx="${idx}" title="第 ${idx+1} 笔：${info[1]}">${info[0]}</span>`;
       }).join('');
       const lastInfo = STROKE_MAP[strokeSeq[strokeSeq.length - 1]];
-      strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>末笔：${lastInfo ? lastInfo[1] : ''}</span></div><div class="strokes-list">${tags}</div>`;
+      strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>末笔：${lastInfo ? lastInfo[1] : ''}</span></div><div class="strokes-list">${tags}</div><div id="stroke-anim-wrap" class="stroke-anim-wrap hidden"></div>`;
     } else {
-      strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>暂无数据</span></div>`;
+      strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>暂无数据</span></div><div id="stroke-anim-wrap" class="stroke-anim-wrap hidden"></div>`;
     }
+    initStrokeAnimForChar(ch);
 
     const card98 = document.getElementById('card-98');
     let body98 = '';
@@ -1977,10 +2343,18 @@
     let rootsHtml = '';
     let rootCount = 0;
 
-    const renderExSpans = (ex, fallback) => {
+    const buildBatch = (mainCh, ex) => {
+      const arr = [];
+      if (mainCh) arr.push(mainCh);
+      for (const c of Array.from(ex || '')) {
+        if (!arr.includes(c)) arr.push(c);
+      }
+      return arr.join('');
+    };
+    const renderExSpans = (ex, batch, fallback) => {
       const chars = Array.from(ex || '');
       if (!chars.length) return esc(fallback || '');
-      return chars.map(c => `<span class="ki-ex-ch" data-pick-char="${esc(c)}" title="查看「${esc(c)}」拆解">${esc(c)}</span>`).join('');
+      return chars.map(c => `<span class="ki-ex-ch" data-pick-batch="${esc(batch)}" data-pick-char="${esc(c)}" title="查看「${esc(c)}」拆解">${esc(c)}</span>`).join('');
     };
 
     if (is98) {
@@ -1988,10 +2362,11 @@
       rootCount = rids.length;
       rootsHtml = rids.map(rid => {
         const ex = ROOT_EX_98[rid] || '';
-        const firstCh = ex ? Array.from(ex)[0] : '';
-        return `<div class="ki-root-item" ${firstCh ? `data-pick-char="${esc(firstCh)}"` : ''} title="点击查例字：${esc(ex)}">
+        const mainCh = ROOT_MAIN_98[rid] || '';
+        const batch = buildBatch(mainCh, ex);
+        return `<div class="ki-root-item" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} title="点击导入输入框：${esc(batch)}">
           ${svgForRoot98(rid, k)}
-          <div class="ex">${renderExSpans(ex, rid)}</div>
+          <div class="ex">${renderExSpans(ex, batch, rid)}</div>
         </div>`;
       }).join('');
     } else {
@@ -1999,10 +2374,11 @@
       const items86 = KEY_ROOTS_86_VEC[k] || [];
       rootCount = items86.length;
       rootsHtml = items86.map(item => {
-        const firstCh = item.ex ? Array.from(item.ex)[0] : '';
-        return `<div class="ki-root-item" ${firstCh ? `data-pick-char="${esc(firstCh)}"` : ''} title="点击查例字：${esc(item.ex)}">
+        const mainCh = ROOT_MAIN_86[item.rid] || '';
+        const batch = buildBatch(mainCh, item.ex);
+        return `<div class="ki-root-item" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} title="点击导入输入框：${esc(batch)}">
           ${svgForRoot86(item.rid, k)}
-          <div class="ex">${renderExSpans(item.ex, item.rid)}</div>
+          <div class="ex">${renderExSpans(item.ex, batch, item.rid)}</div>
         </div>`;
       }).join('');
     }
@@ -2019,12 +2395,27 @@
       <div class="ki-hint" style="margin-bottom:10px;">
         <strong>${is98 ? '98 版口诀：' : '86 版口诀：'}</strong>${esc(is98 ? m.hint98 : h86)}
       </div>
-      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">${is98 ? '98 版该键全部矢量码元' : '86 版该键全部矢量字根'}（共 ${rootCount} 个，点击字根或任意例字可看拆解）：</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">${is98 ? '98 版该键全部矢量码元' : '86 版该键全部矢量字根'}（共 ${rootCount} 个，点击字根方框可将主字根与全部例字填入输入框）：</div>
       <div class="ki-roots">${rootsHtml}</div>
     `;
     document.getElementById('close-ki').onclick = () => { state.inspectedKey = null; renderKeyboard(); };
-    el.querySelectorAll('[data-pick-char]').forEach(item => {
-      item.onclick = (e) => { e.stopPropagation(); document.getElementById('q').value = item.dataset.pickChar; handleInput(); };
+    el.querySelectorAll('.ki-root-item[data-pick-batch]').forEach(item => {
+      item.onclick = () => {
+        const batch = item.dataset.pickBatch;
+        if (!batch) return;
+        document.getElementById('q').value = batch;
+        state.selectedChar = Array.from(batch)[0] || '';
+        handleInput();
+      };
+    });
+    el.querySelectorAll('.ki-ex-ch[data-pick-char]').forEach(item => {
+      item.onclick = (e) => {
+        e.stopPropagation();
+        const batch = item.dataset.pickBatch || item.dataset.pickChar;
+        document.getElementById('q').value = batch;
+        state.selectedChar = item.dataset.pickChar;
+        handleInput();
+      };
     });
   }
 
@@ -5751,7 +6142,10 @@
         PINYIN = parseKV(d.py);
         CHAR_DEF = parseKV(d.def);
         CHAR_META = parseKV(d.meta);
-        if (state.selectedChar) renderDictInfo(state.selectedChar);
+        if (state.selectedChar) {
+          renderDictInfo(state.selectedChar);
+          if (!strokeAnimState.strokes.length) initStrokeAnimForChar(state.selectedChar);
+        }
       })
       .catch(() => {});
   }
