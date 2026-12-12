@@ -1164,7 +1164,7 @@
 (async () => {
   const DATA_URL = './wubi-data.json?v=14';
   const DATA_BYTES = 6100409;
-  const DICT_URL = './wubi-dict.json?v=13';
+  const DICT_URL = './wubi-dict.json?v=15';
 
   const bootEl = document.getElementById('boot-loader');
   const bootFill = document.getElementById('boot-fill');
@@ -1317,6 +1317,7 @@
   }
   let PINYIN = Object.create(null);
   let CHAR_DEF = Object.create(null);
+  let CHAR_META = Object.create(null);
   (function initInlineDict() {
     const el = document.getElementById('wubi-dict');
     const txt = el ? el.textContent.trim() : '';
@@ -1325,6 +1326,7 @@
         const d = JSON.parse(txt);
         PINYIN = parseKV(d.py);
         CHAR_DEF = parseKV(d.def);
+        CHAR_META = parseKV(d.meta);
       } catch (_) {}
     }
   })();
@@ -1632,11 +1634,59 @@
     }).join('');
   }
 
+  const META_CAT = {
+    V: '越南喃字（Chữ Nôm）',
+    J: '日本汉字 / 和制国字',
+    K: '韩国 / 朝鲜汉字（含吏读字）',
+    Z: '壮族方块壮字（Sawndip）',
+    H: '粤港方言 / 户籍罕用字',
+    T: '台港古籍 / 异体罕用字',
+    G: '汉语古籍 / 方言罕用字',
+    C: '东亚罕用汉字',
+    R: '汉字部首 / 构件符号',
+    S: '汉字基本笔画符号'
+  };
+  const META_OP = {
+    '⿰': '左右构字', '⿲': '左中右构字', '⿱': '上下构字', '⿳': '上中下构字',
+    '⿴': '全包围构字', '⿵': '上三包围构字', '⿶': '下三包围构字', '⿷': '左三包围构字',
+    '⿸': '左上包围构字', '⿹': '右上包围构字', '⿺': '左下包围构字', '⿻': '嵌合构字',
+    '⿼': '包围构字', '⿽': '包围构字', '⿾': '镜像构字', '⿿': '旋转构字'
+  };
+  function unicodeBlockName(cp) {
+    if (cp >= 0x4E00 && cp <= 0x9FFF) return 'Unicode 基本区';
+    if (cp >= 0x3400 && cp <= 0x4DBF) return 'Unicode 扩展 A 区';
+    if (cp >= 0x20000 && cp <= 0x2A6DF) return 'Unicode 扩展 B 区';
+    if (cp >= 0x2A700 && cp <= 0x2B73F) return 'Unicode 扩展 C 区';
+    if (cp >= 0x2B740 && cp <= 0x2B81F) return 'Unicode 扩展 D 区';
+    if (cp >= 0x2B820 && cp <= 0x2CEAF) return 'Unicode 扩展 E 区';
+    if (cp >= 0x2CEB0 && cp <= 0x2EBEF) return 'Unicode 扩展 F 区';
+    if (cp >= 0x30000 && cp <= 0x3134F) return 'Unicode 扩展 G 区';
+    if (cp >= 0x31350 && cp <= 0x323AF) return 'Unicode 扩展 H 区';
+    if (cp >= 0x2E80 && cp <= 0x2FDF) return 'Unicode 部首区';
+    if (cp >= 0x31C0 && cp <= 0x31EF) return 'Unicode 笔画区';
+    if ((cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0x2F800 && cp <= 0x2FA1F)) return 'Unicode 兼容汉字区';
+    return 'Unicode 扩展区';
+  }
+  function formatMetaDef(ch, rawMeta) {
+    if (!rawMeta) return '';
+    const [cat, op, parts, cant] = rawMeta.split('|');
+    const blk = unicodeBlockName(ch.codePointAt(0));
+    const catTxt = META_CAT[cat] || '东亚罕用汉字';
+    let s = `${catTxt} · ${blk}`;
+    if (parts) {
+      const opTxt = META_OP[op] || '构字';
+      s += `；${opTxt}「${parts.split('+').join(' + ')}」`;
+    }
+    if (cant) s += `；粤音：${cant}`;
+    return s + '。';
+  }
+
   function renderDictInfo(ch) {
     const pyEl = document.getElementById('hero-pinyin');
     const defEl = document.getElementById('hero-def');
     const py = PINYIN[ch] || '';
     const df = CHAR_DEF[ch] || '';
+    const metaDef = !df ? formatMetaDef(ch, CHAR_META[ch]) : '';
     if (pyEl) {
       if (py) {
         pyEl.textContent = py;
@@ -1649,6 +1699,9 @@
     if (defEl) {
       if (df) {
         defEl.innerHTML = `<span class="hero-def-label">简明释义</span>${esc(df)}`;
+        defEl.classList.remove('hidden');
+      } else if (metaDef) {
+        defEl.innerHTML = `<span class="hero-def-label">字源与构字</span>${esc(metaDef)}`;
         defEl.classList.remove('hidden');
       } else {
         defEl.innerHTML = '';
@@ -5697,6 +5750,7 @@
         if (!d) return;
         PINYIN = parseKV(d.py);
         CHAR_DEF = parseKV(d.def);
+        CHAR_META = parseKV(d.meta);
         if (state.selectedChar) renderDictInfo(state.selectedChar);
       })
       .catch(() => {});
