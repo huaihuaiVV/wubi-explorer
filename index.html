@@ -236,6 +236,7 @@
   .pill-glyph-svg { width: 22px; height: 22px; display: block; color: currentColor; }
   .ex-glyph-svg { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; color: currentColor; }
   .def-glyph-svg { width: 13.5px; height: 13.5px; display: inline-block; vertical-align: -2px; color: currentColor; }
+  .cap-glyph-svg { width: 11.5px; height: 11.5px; display: inline-block; vertical-align: -1.5px; color: currentColor; }
 
   .meta-badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
   .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
@@ -1430,10 +1431,10 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.38';
+  const APP_VERSION = 'v1.39';
   const DATA_URL = './wubi-core.json?v=35';
   const DATA_BYTES = 914667;
-  const DICT_URL = './wubi-core-dict.json?v=32';
+  const DICT_URL = './wubi-core-dict.json?v=39';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const verEl = document.getElementById('app-ver');
@@ -2062,7 +2063,7 @@
     let out = '';
     for (const c of Array.from(String(str))) {
       const cp = c.codePointAt(0);
-      if (cp > 0xFFFF || (cp >= 0x3400 && cp <= 0x4DBF && isFontGlyphMissing(c, UI_FONT_FAM))) {
+      if (cp > 0xFFFF || (cp >= 0x2E80 && isFontGlyphMissing(c, UI_FONT_FAM))) {
         out += `<span class="def-rare-ch" data-glyph-char="${esc(c)}">${esc(c)}</span>`;
       } else {
         out += esc(c);
@@ -2139,13 +2140,13 @@
   const BLOCK_PROBE_PAIRS = [
     [0x4E00, 0x9FFF, '\u9FFD', '\u9FFE'],
     [0x3400, 0x4DBF, '\u4DBB', '\u4DBC'],
-    [0x20000, 0x2A6DF, '\u{2A6DD}', '\u{2A6DE}'],
-    [0x2A700, 0x2B73F, '\u{2B737}', '\u{2B738}'],
-    [0x2B740, 0x2B81F, '\u{2B81B}', '\u{2B81C}'],
-    [0x2B820, 0x2CEAF, '\u{2CEA0}', '\u{2CEA1}'],
-    [0x2CEB0, 0x2EBEF, '\u{2EBE0}', '\u{2EBE1}'],
-    [0x30000, 0x3134F, '\u{31348}', '\u{31349}'],
-    [0x31350, 0x323AF, '\u{323A8}', '\u{323A9}'],
+    [0x20000, 0x2A6DF, '\u{2A6E0}', '\u{2A6E1}'],
+    [0x2A700, 0x2B73F, '\u{2B73E}', '\u{2B73F}'],
+    [0x2B740, 0x2B81F, '\u{2B81E}', '\u{2B81F}'],
+    [0x2B820, 0x2CEAF, '\u{2CEAE}', '\u{2CEAF}'],
+    [0x2CEB0, 0x2EBEF, '\u{2EBEE}', '\u{2EBEF}'],
+    [0x30000, 0x3134F, '\u{3134E}', '\u{3134F}'],
+    [0x31350, 0x323AF, '\u{323B0}', '\u{323B1}'],
   ];
 
   function getGlyphBitmapSig(ch, fontFam) {
@@ -2236,13 +2237,28 @@
     }
   }
 
+  async function getStrokeAnimDataWithExt(ch, meta) {
+    let data = await getStrokeAnimData(ch, meta);
+    if ((!data || data.isFiveStrokeDemo) && EXT_SHARD_BASE && !(ch in CHAR_IDS)) {
+      const cp = ch.codePointAt(0);
+      if (cp >= 0x2E80) {
+        const hex = (cp & 63).toString(16).padStart(2, '0');
+        if (!EXT_SHARDS_DONE[hex]) {
+          await fetchExtShardPromise(hex);
+          data = await getStrokeAnimData(ch, meta);
+        }
+      }
+    }
+    return data;
+  }
+
   function upgradeMissingGlyphNodes(container, selector, cls, fontFam) {
     if (!container) return;
     const nodes = Array.from(container.querySelectorAll(selector));
     for (const el of nodes) {
       const ch = el.dataset.glyphChar;
       if (!ch || !isFontGlyphMissing(ch, fontFam)) continue;
-      getStrokeAnimData(ch).then(data => {
+      getStrokeAnimDataWithExt(ch).then(data => {
         if (!el.isConnected || el.dataset.glyphChar !== ch) return;
         const svg = buildVectorGlyphSvg(data, cls, ch);
         if (svg) {
@@ -2309,7 +2325,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=31`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=39`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -2625,7 +2641,7 @@
     }
 
     const fetchMeta = { failed: false };
-    const data = await getStrokeAnimData(ch, fetchMeta);
+    const data = await getStrokeAnimDataWithExt(ch, fetchMeta);
     if (myReq !== strokeAnimReqId || state.selectedChar !== ch) return;
     if (!data || !data.strokes || !data.strokes.length) {
       if (fetchMeta.failed) {
@@ -2776,7 +2792,7 @@
         <div class="root-box ${zoneClass(pr.key)}" data-inspect-key="${pr.key}" data-inspect-ver="${pr.ver}">
           <div class="step-idx"><span>主字根</span><span class="key-badge ${zoneClass(pr.key)}">${pr.key}</span></div>
           <div class="root-svg-wrap">${svgHtml}</div>
-          <div class="root-caption">${esc(pr.ex ? '例字：' + Array.from(pr.ex).slice(0, 6).join('') : (m.pos || ''))}</div>
+          <div class="root-caption">${escWithRareGlyphSpans(pr.ex ? '例字：' + Array.from(pr.ex).slice(0, 6).join('') : (m.pos || ''))}</div>
         </div>
       </div>
       <div class="fallback-note">此项为当前选中的矢量主字根（非单独汉字）；上方已列出全部 ${Array.from(pr.ex || '').length} 个包含该字根的例字，点击即可逐个查看拆解。</div>`;
@@ -2794,20 +2810,22 @@
           <div class="ver-title-wrap"><span class="ver-pill v86">86 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">对照视图</span></div>
           <div class="code-keycaps"><span style="color:var(--text-3);font-size:13px;">非独立单字</span></div>
         </div>
-        <div class="fallback-note">请点击上方字条中的具体例字（如「${esc(Array.from(pr.ex || '')[0] || '')}」），查看该字在 98 版与 86 版的完整编码对照。</div>`;
+        <div class="fallback-note">请点击上方字条中的具体例字（如「${escWithRareGlyphSpans(Array.from(pr.ex || '')[0] || '')}」），查看该字在 98 版与 86 版的完整编码对照。</div>`;
     } else {
       card98.innerHTML = `
         <div class="ver-header">
           <div class="ver-title-wrap"><span class="ver-pill v98">98 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">对照视图</span></div>
           <div class="code-keycaps"><span style="color:var(--text-3);font-size:13px;">非独立单字</span></div>
         </div>
-        <div class="fallback-note">当前查看的是 86 版矢量字根；点击上方字条中的具体例字（如「${esc(Array.from(pr.ex || '')[0] || '')}」），即可对比 98 版与 86 版完整拆解。</div>`;
+        <div class="fallback-note">当前查看的是 86 版矢量字根；点击上方字条中的具体例字（如「${escWithRareGlyphSpans(Array.from(pr.ex || '')[0] || '')}」），即可对比 98 版与 86 版完整拆解。</div>`;
       card86.innerHTML = `
         <div class="ver-header">
           <div class="ver-title-wrap"><span class="ver-pill v86">86 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">主字根矢量视图</span></div>
           <div class="code-keycaps">${renderKeycaps(pr.key, '')}</div>
         </div>${rootBoxHtml}`;
     }
+    upgradeMissingGlyphNodes(card98, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
+    upgradeMissingGlyphNodes(card86, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
 
     const posterBtn = document.getElementById('btn-show-root-poster');
     if (posterBtn) {
@@ -2916,12 +2934,13 @@
         const m = KEYS_META[st.key] || {};
         const ex = ROOT_EX_98[st.id] || '';
         const isLastRecog = (idx === d98.steps.length - 1) && d98.steps.length >= 2 && Boolean(RECOG_RIDS_98[st.id]);
-        const caption = isLastRecog ? `末笔识别码（${RECOG_MAP[st.key] || ''}）` : (ex ? `同根：${ex.slice(0, 5)}` : `${m.pos || ''} ${ZONE_NAMES[m.zone] || ''}`);
+        const exPreview = ex ? Array.from(ex).slice(0, 5).join('') : '';
+        const caption = isLastRecog ? `末笔识别码（${RECOG_MAP[st.key] || ''}）` : (exPreview ? `同根：${exPreview}` : `${m.pos || ''} ${ZONE_NAMES[m.zone] || ''}`);
         const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
         return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="98" title="点击查看 ${st.key} 键全部 98 版码元">
           <div class="step-idx"><span>${isLastRecog ? '识别码' : `第 ${idx+1} 码`}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
           <div class="root-svg-wrap">${svgForRoot98(st.id, st.key)}</div>
-          <div class="root-caption">${esc(caption)}</div>
+          <div class="root-caption">${escWithRareGlyphSpans(caption)}</div>
         </div>`;
       }).join('') + '</div>';
     } else if (c98) {
@@ -3022,6 +3041,8 @@
       </div>
       ${body86}
     `;
+    upgradeMissingGlyphNodes(card98, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
+    upgradeMissingGlyphNodes(card86, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
 
     document.querySelectorAll('[data-copy]').forEach(btn => { btn.onclick = () => copyText(btn.dataset.copy); });
     const showPosterBtn = document.getElementById('btn-show-on-poster');
@@ -3368,6 +3389,22 @@
     REV98 = null; REV86 = null;
   }
 
+  function fetchExtShardPromise(hex) {
+    if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
+    if (!EXT_SHARDS_PROMISES[hex]) {
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=39`, 3)
+        .then(obj => {
+          if (obj) {
+            mergeExtShardData(obj);
+            EXT_SHARDS_DONE[hex] = true;
+          } else {
+            delete EXT_SHARDS_PROMISES[hex];
+          }
+        });
+    }
+    return EXT_SHARDS_PROMISES[hex];
+  }
+
   function ensureExtCharsLoaded(chars) {
     if (!EXT_SHARD_BASE || !chars || !chars.length) return false;
     const needed = new Set();
@@ -3379,20 +3416,7 @@
       if (!EXT_SHARDS_DONE[hex]) needed.add(hex);
     }
     if (!needed.size) return false;
-    const promises = Array.from(needed).map(hex => {
-      if (!EXT_SHARDS_PROMISES[hex]) {
-        EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=32`, 3)
-          .then(obj => {
-            if (obj) {
-              mergeExtShardData(obj);
-              EXT_SHARDS_DONE[hex] = true;
-            } else {
-              delete EXT_SHARDS_PROMISES[hex];
-            }
-          });
-      }
-      return EXT_SHARDS_PROMISES[hex];
-    });
+    const promises = Array.from(needed).map(hex => fetchExtShardPromise(hex));
     Promise.all(promises).then(() => {
       if (state.chars.some(c => needed.has((c.codePointAt(0) & 63).toString(16).padStart(2, '0')))) {
         renderRibbon();
@@ -7595,6 +7619,8 @@
       }
       upgradeMissingGlyphNodes(document.getElementById('ribbon'), '.ch[data-glyph-char]', 'pill-glyph-svg', UI_FONT_FAM);
       upgradeMissingGlyphNodes(document.getElementById('key-inspector'), '.ki-ex-ch[data-glyph-char]', 'ex-glyph-svg', UI_FONT_FAM);
+      upgradeMissingGlyphNodes(document.getElementById('card-98'), '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
+      upgradeMissingGlyphNodes(document.getElementById('card-86'), '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
     });
   }
 
