@@ -186,7 +186,9 @@
   .tianzige::after { inset: 0; background: linear-gradient(45deg, transparent calc(50% - 0.5px), var(--border) 50%, transparent calc(50% + 0.5px)), linear-gradient(-45deg, transparent calc(50% - 0.5px), var(--border) 50%, transparent calc(50% + 0.5px)); opacity: 0.45; }
   .tianzige .glyph { position: relative; z-index: 1; font-size: 96px; line-height: 1; font-weight: 400; font-family: "PingFang SC", "Songti SC", "Hiragino Sans GB", serif; user-select: all; display: flex; align-items: center; justify-content: center; }
   .tianzige .glyph .hero-glyph-svg { width: 118px; height: 118px; display: block; color: var(--text); }
+  .tianzige .glyph.is-root-ph svg { width: 108px; height: 108px; display: block; color: var(--text); }
   .char-pill .ch { display: flex; align-items: center; justify-content: center; min-height: 28px; }
+  .char-pill .ch.is-root-ph svg { width: 22px; height: 22px; display: block; color: currentColor; }
   .pill-glyph-svg { width: 22px; height: 22px; display: block; color: currentColor; }
   .ex-glyph-svg { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; color: currentColor; }
 
@@ -946,7 +948,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.25</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.26</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -967,7 +969,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.25</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.26</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1343,7 +1345,7 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.25';
+  const APP_VERSION = 'v1.26';
   const DATA_URL = './wubi-core.json?v=24';
   const DATA_BYTES = 913975;
   const DICT_URL = './wubi-core-dict.json?v=24';
@@ -1660,8 +1662,10 @@
     'enclosed': '杂合型', 'semi-enclosure': '杂合型'
   };
 
+  const ROOT_PH = '❖';
   const state = {
     chars: [], selectedChar: '养', kbVersion: '98', inspectedKey: null,
+    placeholderRoot: null,
     chartVersion: '98', activeTab: 'lookup',
     learnVersion: '98', learnChapter98: 0, learnChapter86: 0,
     posterVersion: '98',
@@ -1827,6 +1831,7 @@
     const out = [];
     for (const ch of Array.from(str)) {
       if (/\s/.test(ch)) continue;
+      if (ch === ROOT_PH && state.placeholderRoot) { out.push(ch); continue; }
       const cp = ch.codePointAt(0);
       if (C98[ch] || C86[ch] || D98_ENC[ch] || D86[ch] || ch === '〇' || (cp >= 0x3400 && cp <= 0x323AF)) out.push(ch);
     }
@@ -2448,13 +2453,107 @@
     animateStrokeIndex(0, true);
   }
 
+  function renderPlaceholderRootDetail(pr) {
+    stopStrokeAnim();
+    const m = KEYS_META[pr.key] || {};
+    const is98 = pr.ver === '98';
+    const h86 = ROOTS86[pr.key.toLowerCase()]?.hint || '';
+    const mnemonic = is98 ? (m.hint98 || '') : h86;
+    const svgHtml = is98 ? svgForRoot98(pr.rid, pr.key) : svgForRoot86(pr.rid, pr.key);
+
+    const heroEl = document.getElementById('hero-glyph');
+    heroEl.classList.add('is-root-ph');
+    heroEl.innerHTML = svgHtml;
+    heroEl.title = `${pr.ver} 版 ${pr.key} 键非独立成字码元`;
+
+    const pyEl = document.getElementById('hero-pinyin');
+    if (pyEl) { pyEl.textContent = ''; pyEl.classList.add('hidden'); }
+    const defEl = document.getElementById('hero-def');
+    if (defEl) {
+      defEl.innerHTML = `<span class="hero-def-label">主字根说明</span>该字根为非独立成字偏旁构件（Unicode 标准无独立单字编码，输入框中以「${ROOT_PH}」占位）。归属 <strong>${pr.ver} 版 ${pr.key} 键</strong>（${esc(m.pos || '')} ${esc(ZONE_NAMES[m.zone] || '')}），口诀：${esc(mnemonic)}。点击上方字条中的任意例字即可查看整字拆解与笔顺动画。`;
+      defEl.classList.remove('hidden');
+    }
+
+    document.getElementById('hero-badges').innerHTML = [
+      `<span class="badge">纯字根构件</span>`,
+      `<span class="badge">${pr.ver} 版 ${pr.key} 键</span>`,
+      `<span class="badge">${esc(m.pos || '')} ${esc(ZONE_NAMES[m.zone] || '')}</span>`,
+      `<span class="badge">无独立 Unicode 码位</span>`
+    ].join('');
+
+    const strokesEl = document.getElementById('hero-strokes');
+    strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>请点击上方例字查看整字笔顺动画</span></div><div id="stroke-anim-wrap" class="stroke-anim-wrap hidden"></div>`;
+
+    const rootBoxHtml = `
+      <div class="steps-flow">
+        <div class="root-box ${zoneClass(pr.key)}" data-inspect-key="${pr.key}" data-inspect-ver="${pr.ver}">
+          <div class="step-idx"><span>主字根</span><span class="key-badge ${zoneClass(pr.key)}">${pr.key}</span></div>
+          <div class="root-svg-wrap">${svgHtml}</div>
+          <div class="root-caption">${esc(pr.ex ? '例字：' + Array.from(pr.ex).slice(0, 6).join('') : (m.pos || ''))}</div>
+        </div>
+      </div>
+      <div class="fallback-note">此项为当前选中的矢量主字根（非单独汉字）；上方已列出全部 ${Array.from(pr.ex || '').length} 个包含该字根的例字，点击即可逐个查看拆解。</div>`;
+
+    const card98 = document.getElementById('card-98');
+    const card86 = document.getElementById('card-86');
+    if (is98) {
+      card98.innerHTML = `
+        <div class="ver-header">
+          <div class="ver-title-wrap"><span class="ver-pill v98">98 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">主码元矢量视图</span></div>
+          <div class="code-keycaps">${renderKeycaps(pr.key, '')}<button class="copy-mini" id="btn-show-root-poster" type="button">在字根图中定位</button></div>
+        </div>${rootBoxHtml}`;
+      card86.innerHTML = `
+        <div class="ver-header">
+          <div class="ver-title-wrap"><span class="ver-pill v86">86 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">对照视图</span></div>
+          <div class="code-keycaps"><span style="color:var(--text-3);font-size:13px;">非独立单字</span></div>
+        </div>
+        <div class="fallback-note">请点击上方字条中的具体例字（如「${esc(Array.from(pr.ex || '')[0] || '')}」），查看该字在 98 版与 86 版的完整编码对照。</div>`;
+    } else {
+      card98.innerHTML = `
+        <div class="ver-header">
+          <div class="ver-title-wrap"><span class="ver-pill v98">98 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">对照视图</span></div>
+          <div class="code-keycaps"><span style="color:var(--text-3);font-size:13px;">非独立单字</span></div>
+        </div>
+        <div class="fallback-note">当前查看的是 86 版矢量字根；点击上方字条中的具体例字（如「${esc(Array.from(pr.ex || '')[0] || '')}」），即可对比 98 版与 86 版完整拆解。</div>`;
+      card86.innerHTML = `
+        <div class="ver-header">
+          <div class="ver-title-wrap"><span class="ver-pill v86">86 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">主字根矢量视图</span></div>
+          <div class="code-keycaps">${renderKeycaps(pr.key, '')}</div>
+        </div>${rootBoxHtml}`;
+    }
+
+    const posterBtn = document.getElementById('btn-show-root-poster');
+    if (posterBtn) {
+      posterBtn.onclick = () => {
+        state.posterVersion = '98';
+        state.posterSelectedRoot = { ver: '98', rid: pr.rid, key: pr.key };
+        switchTab('poster');
+        renderPosterDetailBar();
+      };
+    }
+    document.querySelectorAll('[data-inspect-key]').forEach(box => {
+      box.onclick = () => {
+        state.kbVersion = box.dataset.inspectVer;
+        state.inspectedKey = box.dataset.inspectKey;
+        updateKbToggleUI();
+        renderKeyboard();
+      };
+    });
+    renderKeyboard();
+  }
+
   function renderDetail(ch) {
     state.selectedChar = ch;
+    const heroEl = document.getElementById('hero-glyph');
+    heroEl.classList.remove('is-root-ph');
+    if (ch === ROOT_PH && state.placeholderRoot) {
+      renderPlaceholderRootDetail(state.placeholderRoot);
+      return;
+    }
     const { c98, c86, d98, d86 } = getCodes(ch);
     const cpHex = 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
     const strokeSeq = STROKES[ch] || '';
 
-    const heroEl = document.getElementById('hero-glyph');
     heroEl.textContent = ch;
     heroEl.title = '';
     renderDictInfo(ch);
@@ -2643,8 +2742,13 @@
   }
 
   function renderKeyboard() {
-    const { c98, c86 } = getCodes(state.selectedChar);
-    const activeCode = state.kbVersion === '98' ? c98 : c86;
+    let activeCode = '';
+    if (state.selectedChar === ROOT_PH && state.placeholderRoot) {
+      activeCode = state.placeholderRoot.key || '';
+    } else {
+      const { c98, c86 } = getCodes(state.selectedChar);
+      activeCode = state.kbVersion === '98' ? c98 : c86;
+    }
     const orderByKey = Object.create(null);
     const circled = ['①','②','③','④'];
     for (let i = 0; i < activeCode.length; i++) {
@@ -2720,16 +2824,16 @@
 
     const buildBatch = (mainCh, ex) => {
       const arr = [];
-      if (mainCh) arr.push(mainCh);
+      arr.push(mainCh || ROOT_PH);
       for (const c of Array.from(ex || '')) {
         if (!arr.includes(c)) arr.push(c);
       }
       return arr.join('');
     };
-    const renderExSpans = (ex, batch, fallback) => {
+    const renderExSpans = (ex, batch, metaAttrs, fallback) => {
       const chars = Array.from(ex || '');
       if (!chars.length) return esc(fallback || '');
-      return chars.map(c => `<span class="ki-ex-ch" data-pick-batch="${esc(batch)}" data-pick-char="${esc(c)}" data-glyph-char="${esc(c)}" title="查看「${esc(c)}」拆解">${esc(c)}</span>`).join('');
+      return chars.map(c => `<span class="ki-ex-ch" data-pick-batch="${esc(batch)}" data-pick-char="${esc(c)}" ${metaAttrs} data-glyph-char="${esc(c)}" title="查看「${esc(c)}」拆解">${esc(c)}</span>`).join('');
     };
 
     if (is98) {
@@ -2739,9 +2843,10 @@
         const ex = ROOT_EX_98[rid] || '';
         const mainCh = ROOT_MAIN_98[rid] || '';
         const batch = buildBatch(mainCh, ex);
-        return `<div class="ki-root-item" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} title="点击导入输入框：${esc(batch)}">
+        const metaAttrs = mainCh ? '' : `data-ph-ver="98" data-ph-rid="${esc(rid)}" data-ph-key="${k}" data-ph-ex="${esc(ex)}"`;
+        return `<div class="ki-root-item" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="点击导入输入框：${esc(batch)}">
           ${svgForRoot98(rid, k)}
-          <div class="ex">${renderExSpans(ex, batch, rid)}</div>
+          <div class="ex">${renderExSpans(ex, batch, metaAttrs, rid)}</div>
         </div>`;
       }).join('');
     } else {
@@ -2751,9 +2856,10 @@
       rootsHtml = items86.map(item => {
         const mainCh = ROOT_MAIN_86[item.rid] || '';
         const batch = buildBatch(mainCh, item.ex);
-        return `<div class="ki-root-item" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} title="点击导入输入框：${esc(batch)}">
+        const metaAttrs = mainCh ? '' : `data-ph-ver="86" data-ph-rid="${esc(item.rid)}" data-ph-key="${k}" data-ph-ex="${esc(item.ex)}"`;
+        return `<div class="ki-root-item" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="点击导入输入框：${esc(batch)}">
           ${svgForRoot86(item.rid, k)}
-          <div class="ex">${renderExSpans(item.ex, batch, item.rid)}</div>
+          <div class="ex">${renderExSpans(item.ex, batch, metaAttrs, item.rid)}</div>
         </div>`;
       }).join('');
     }
@@ -2774,10 +2880,23 @@
       <div class="ki-roots">${rootsHtml}</div>
     `;
     document.getElementById('close-ki').onclick = () => { state.inspectedKey = null; renderKeyboard(); };
+    const setPhFromEl = (node) => {
+      if (node.dataset.phRid) {
+        state.placeholderRoot = {
+          ver: node.dataset.phVer || '98',
+          rid: node.dataset.phRid,
+          key: node.dataset.phKey || k,
+          ex: node.dataset.phEx || ''
+        };
+      } else {
+        state.placeholderRoot = null;
+      }
+    };
     el.querySelectorAll('.ki-root-item[data-pick-batch]').forEach(item => {
       item.onclick = () => {
         const batch = item.dataset.pickBatch;
         if (!batch) return;
+        setPhFromEl(item);
         document.getElementById('q').value = batch;
         state.selectedChar = Array.from(batch)[0] || '';
         handleInput();
@@ -2787,6 +2906,7 @@
       item.onclick = (e) => {
         e.stopPropagation();
         const batch = item.dataset.pickBatch || item.dataset.pickChar;
+        setPhFromEl(item);
         document.getElementById('q').value = batch;
         state.selectedChar = item.dataset.pickChar;
         handleInput();
@@ -2829,14 +2949,30 @@
     const wrap = document.getElementById('ribbon-wrap');
     if (state.chars.length <= 1) { wrap.classList.add('hidden'); return; }
     wrap.classList.remove('hidden');
-    const diffCount = state.chars.filter(c => { const { c98, c86 } = getCodes(c); return c98 && c86 && c98 !== c86; }).length;
-    document.getElementById('ribbon-summary').textContent = `共 ${state.chars.length} 字（其中 ${diffCount} 字在 98/86 版有差异，橙点标出）`;
+    const diffCount = state.chars.filter(c => {
+      if (c === ROOT_PH) return false;
+      const { c98, c86 } = getCodes(c);
+      return c98 && c86 && c98 !== c86;
+    }).length;
+    const realCount = state.chars.filter(c => c !== ROOT_PH).length;
+    const hasPh = state.chars.includes(ROOT_PH) && state.placeholderRoot;
+    document.getElementById('ribbon-summary').textContent = hasPh
+      ? `主字根 + ${realCount} 个例字（其中 ${diffCount} 字在 98/86 版有差异，橙点标出）`
+      : `共 ${state.chars.length} 字（其中 ${diffCount} 字在 98/86 版有差异，橙点标出）`;
 
     const ribbon = document.getElementById('ribbon');
     ribbon.innerHTML = state.chars.map((ch, idx) => {
+      const isAct = ch === state.selectedChar;
+      if (ch === ROOT_PH && state.placeholderRoot) {
+        const pr = state.placeholderRoot;
+        const svgHtml = pr.ver === '98' ? svgForRoot98(pr.rid, pr.key) : svgForRoot86(pr.rid, pr.key);
+        return `<button type="button" class="char-pill ${isAct ? 'active' : ''}" data-idx="${idx}" title="${pr.ver} 版 ${pr.key} 键主字根（无独立 Unicode 码位）">
+          <div class="ch is-root-ph">${svgHtml}</div>
+          <div class="cd">${pr.key} 键根</div>
+        </button>`;
+      }
       const { c98, c86 } = getCodes(ch);
       const isDiff = c98 && c86 && c98 !== c86;
-      const isAct = ch === state.selectedChar;
       return `<button type="button" class="char-pill ${isAct ? 'active' : ''}" data-idx="${idx}">
         ${isDiff ? '<span class="diff-dot" title="98/86 编码不同"></span>' : ''}
         <div class="ch" data-glyph-char="${esc(ch)}">${esc(ch)}</div>
@@ -2933,6 +3069,7 @@
 
   function handleInput() {
     const val = document.getElementById('q').value.trim();
+    if (!val.includes(ROOT_PH)) state.placeholderRoot = null;
     if (!val) {
       document.getElementById('reverse-panel').classList.add('hidden');
       document.getElementById('ribbon-wrap').classList.add('hidden');
@@ -3858,7 +3995,7 @@
     if (!v) return;
     // Only record meaningful Chinese chars/phrases or 2-4 char Wubi codes (avoid stray IME keystrokes)
     const isCode = /^[a-yA-Y]{2,4}$/.test(v);
-    const chars = extractChars(v);
+    const chars = extractChars(v).filter(c => c !== ROOT_PH);
     if (!isCode && !chars.length) return;
     const normalized = isCode ? v.toLowerCase() : chars.slice(0, 24).join('');
     if (!normalized) return;
@@ -4081,8 +4218,8 @@
 
   document.getElementById('chart-v98').onclick = () => { state.chartVersion = '98'; document.getElementById('chart-v98').classList.add('active'); document.getElementById('chart-v86').classList.remove('active'); renderChart(); };
   document.getElementById('chart-v86').onclick = () => { state.chartVersion = '86'; document.getElementById('chart-v86').classList.add('active'); document.getElementById('chart-v98').classList.remove('active'); renderChart(); };
-  document.getElementById('copy-all-98').onclick = () => { copyText(state.chars.map(c => `${c}(${getCodes(c).c98 || '-'})`).join(' '), '98 版编码'); };
-  document.getElementById('copy-all-86').onclick = () => { copyText(state.chars.map(c => `${c}(${getCodes(c).c86 || '-'})`).join(' '), '86 版编码'); };
+  document.getElementById('copy-all-98').onclick = () => { copyText(state.chars.filter(c => c !== ROOT_PH).map(c => `${c}(${getCodes(c).c98 || '-'})`).join(' '), '98 版编码'); };
+  document.getElementById('copy-all-86').onclick = () => { copyText(state.chars.filter(c => c !== ROOT_PH).map(c => `${c}(${getCodes(c).c86 || '-'})`).join(' '), '86 版编码'); };
 
   /* =========================================================
      VIEW 4: WUBI COASTAL AA TURRET PRACTICE GAME (游戏练习)
@@ -7117,7 +7254,7 @@
       mergeKVInto(CHAR_DEF, d.def);
       mergeKVInto(CHAR_META, d.meta);
       mergeKVInto(CHAR_IDS, d.ids);
-      if (state.selectedChar) {
+      if (state.selectedChar && state.selectedChar !== ROOT_PH) {
         renderDictInfo(state.selectedChar);
         if (!strokeAnimState.strokes.length || strokeAnimState.isFiveStrokeDemo) initStrokeAnimForChar(state.selectedChar);
       }
