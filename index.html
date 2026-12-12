@@ -207,8 +207,8 @@
   .badge.cat-root { background: var(--cat-root-bg); color: var(--cat-root); border-color: var(--cat-root-bd); }
   .badge.order-diff { background: var(--order-diff-bg); color: var(--order-diff); border-color: var(--order-diff-bd); }
   .ki-root-item.cls-keyname { border-color: var(--cat-keyname-bd); background: var(--cat-keyname-bg); }
-  .ki-root-item.cls-keyname svg { color: var(--cat-keyname); }
-  .ki-root-item.cls-root svg { color: var(--cat-root); }
+  .ki-root-item.cls-keyname > svg { color: var(--cat-keyname); }
+  .ki-root-item.cls-root > svg { color: var(--cat-root); }
   .ki-ex-ch.cls-keyname { color: var(--cat-keyname); font-weight: 700; }
   .ki-ex-ch.cls-root { color: var(--cat-root); font-weight: 600; }
   .cat-legend { display: inline-flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--text-3); flex-wrap: wrap; }
@@ -1006,7 +1006,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.34</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.35</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1027,7 +1027,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.34</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.35</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1403,9 +1403,9 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.34';
-  const DATA_URL = './wubi-core.json?v=34';
-  const DATA_BYTES = 914241;
+  const APP_VERSION = 'v1.35';
+  const DATA_URL = './wubi-core.json?v=35';
+  const DATA_BYTES = 914667;
   const DICT_URL = './wubi-core-dict.json?v=32';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
@@ -1572,9 +1572,9 @@
     }
   }
   const ORDER_DIFF_REASON = {
-    w: '实际笔顺最后封底横，五笔为兼顾直观第 1 码先取整框「囗」',
-    k: '实际笔顺先写上横→内部→最后写竖折「∟」，五笔先取整框「匚」',
-    g: '实际笔顺最后写斜钩与点，五笔按取大优先先拆外框「戈/戊」再拆内部',
+    w: '含全包围「囗」部件：实际笔顺最后才封底横，五笔为兼顾直观先取整框「囗」',
+    k: '含左三包围「匚」部件：实际笔顺先写上横→内部→最后写竖折「∟」，五笔先取整框「匚」',
+    g: '含「戈/戊」包围部件：实际笔顺最后写斜钩与点，五笔按取大优先先拆外框「戈/戊」再拆内部',
     c: '五笔按取大优先 / 兼顾直观拆出整字根，拆码顺序与逐笔书写顺序不同',
     z: '含「辶/廴」半包围字：五笔识别码规定取被包围部分末笔，与书写末笔（捺）不同'
   };
