@@ -816,6 +816,124 @@
     font-size: 11px; font-weight: 700; color: var(--text-3);
     margin-bottom: 3px; display: block;
   }
+
+  /* =========================================================
+     VIEW 4: WUBI KNOWLEDGE LEARNING (五笔知识学习)
+     ========================================================= */
+  .learn-header-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 15px 18px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .learn-header-card h2 { margin: 0 0 3px; font-size: 16.5px; font-weight: 700; }
+  .learn-header-card .sub { font-size: 12.5px; color: var(--text-3); }
+  .learn-layout {
+    display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start;
+  }
+  @media (max-width: 900px) {
+    .learn-layout { grid-template-columns: 1fr; }
+  }
+  .learn-toc {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 10px; box-shadow: var(--shadow-sm); position: sticky; top: 14px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .learn-toc-title {
+    font-size: 11.5px; font-weight: 700; color: var(--text-3);
+    padding: 4px 10px 6px; letter-spacing: 0.02em;
+  }
+  .learn-toc-btn {
+    border: 1px solid transparent; background: transparent; color: var(--text-2);
+    border-radius: 10px; padding: 9px 11px; text-align: left; font: inherit; font-size: 13px;
+    cursor: pointer; display: flex; align-items: flex-start; gap: 8px; line-height: 1.4;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .learn-toc-btn:hover { background: var(--surface-2); color: var(--text); }
+  .learn-toc-btn.active {
+    background: var(--accent-soft); color: var(--accent); border-color: rgba(0, 113, 227, 0.25); font-weight: 600;
+  }
+  .learn-toc-num {
+    flex: none; min-width: 22px; height: 20px; border-radius: 6px;
+    background: var(--surface-2); color: var(--text-3); font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 1px;
+  }
+  .learn-toc-btn.active .learn-toc-num { background: var(--accent); color: #fff; }
+  @media (max-width: 900px) {
+    .learn-toc { position: static; flex-direction: row; overflow-x: auto; padding: 8px; gap: 6px; }
+    .learn-toc-title { display: none; }
+    .learn-toc-btn { flex: none; white-space: nowrap; align-items: center; padding: 7px 11px; }
+  }
+  .learn-article {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px 24px; box-shadow: var(--shadow-sm); min-width: 0;
+  }
+  @media (max-width: 640px) {
+    .learn-article { padding: 16px 15px; }
+  }
+  .learn-ch-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); margin-bottom: 8px;
+  }
+  .learn-ch-title { margin: 0 0 6px; font-size: 20px; font-weight: 700; line-height: 1.35; }
+  .learn-ch-lead { margin: 0 0 18px; font-size: 13.5px; color: var(--text-2); line-height: 1.65; }
+  .learn-sec { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .learn-sec:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+  .learn-sec h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 7px; }
+  .learn-sec p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.72; color: var(--text-2); }
+  .learn-sec ul, .learn-sec ol { margin: 0 0 12px; padding-left: 20px; font-size: 13.5px; line-height: 1.72; color: var(--text-2); }
+  .learn-sec li { margin-bottom: 5px; }
+  .learn-sec strong { color: var(--text); }
+  .learn-tip {
+    background: var(--surface-2); border: 1px solid var(--border); border-left: 3.5px solid var(--accent);
+    border-radius: 10px; padding: 11px 14px; margin: 12px 0; font-size: 13px; line-height: 1.65; color: var(--text-2);
+  }
+  .learn-poem {
+    background: var(--accent-soft); border: 1px solid rgba(0, 113, 227, 0.22);
+    border-radius: 12px; padding: 12px 16px; margin: 12px 0;
+    font-size: 14px; font-weight: 600; line-height: 1.85; color: var(--text); text-align: center;
+  }
+  .learn-table-wrap { width: 100%; overflow-x: auto; margin: 10px 0 14px; }
+  .learn-table {
+    width: 100%; border-collapse: collapse; font-size: 12.8px; line-height: 1.5;
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  .learn-table th, .learn-table td {
+    padding: 8px 10px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+    text-align: left; vertical-align: middle;
+  }
+  .learn-table th { background: var(--surface-2); font-weight: 700; color: var(--text); white-space: nowrap; }
+  .learn-table td:last-child, .learn-table th:last-child { border-right: none; }
+  .learn-table tr:last-child td { border-bottom: none; }
+  .learn-table code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700;
+    font-size: 12px; padding: 1px 5px; border-radius: 5px;
+    background: var(--surface-2); color: var(--accent); border: 1px solid var(--border);
+  }
+  .learn-ex-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+  .learn-ex {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 9px; padding: 4px 9px; font: inherit; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    transition: border-color .12s, background .12s, transform .12s;
+  }
+  .learn-ex:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+  .learn-ex span {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+    font-weight: 700; color: var(--accent);
+  }
+  .learn-footer-nav {
+    margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .learn-nav-btn {
+    border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+    border-radius: 10px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: border-color .12s, background .12s;
+  }
+  .learn-nav-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .learn-nav-btn:disabled { opacity: 0.4; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -824,7 +942,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.20</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.21</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -845,7 +963,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.20</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.21</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -854,6 +972,7 @@
         <button id="tab-lookup" class="active" type="button">拆解查询</button>
         <button id="tab-poster" type="button">高清字根图</button>
         <button id="tab-chart" type="button">98/86 口诀表</button>
+        <button id="tab-learn" type="button">五笔知识学习</button>
         <button id="tab-game" type="button">游戏练习</button>
       </div>
       <button id="theme-btn" class="icon-btn" type="button" title="切换深浅色主题">深色</button>
@@ -1006,7 +1125,25 @@
     <div id="chart-body" class="chart-zones"></div>
   </section>
 
-  <!-- VIEW 4: WUBI COASTAL DEFENSE GAME (游戏练习) -->
+  <!-- VIEW 4: WUBI KNOWLEDGE LEARNING (五笔知识学习) -->
+  <section id="view-learn" class="hidden">
+    <div class="learn-header-card">
+      <div>
+        <h2>五笔知识学习 · 系统章节教程</h2>
+        <div class="sub">整理自《98版五笔字型标准教程》 · 点击任意蓝色例字胶囊可直达「拆解查询」查看实时拆解与笔顺动画</div>
+      </div>
+      <div class="seg" role="tablist" aria-label="教程版本选择">
+        <button id="learn-v98" class="active" type="button" role="tab" aria-selected="true">98 版五笔教程</button>
+        <button id="learn-v86" type="button" role="tab" aria-selected="false">86 版五笔教程</button>
+      </div>
+    </div>
+    <div class="learn-layout">
+      <nav id="learn-toc" class="learn-toc" aria-label="章节目录"></nav>
+      <article id="learn-article" class="learn-article"></article>
+    </div>
+  </section>
+
+  <!-- VIEW 5: WUBI COASTAL DEFENSE GAME (游戏练习) -->
   <section id="view-game" class="hidden">
     <div class="game-toolbar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1202,7 +1339,7 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.20';
+  const APP_VERSION = 'v1.21';
   const DATA_URL = './wubi-core.json?v=20';
   const DATA_BYTES = 913142;
   const DICT_URL = './wubi-core-dict.json?v=20';
@@ -1508,6 +1645,7 @@
   const state = {
     chars: [], selectedChar: '养', kbVersion: '98', inspectedKey: null,
     chartVersion: '98', activeTab: 'lookup',
+    learnVersion: '98', learnChapter98: 0, learnChapter86: 0,
     posterVersion: '98',
     posterZoom: 0.92, posterShowMnemonic: true, posterSoftStyle: false,
     posterSpotQuery: '', posterSelectedRoot: null
@@ -2847,6 +2985,518 @@
     });
   }
 
+  /* =========================================================
+     WUBI KNOWLEDGE LEARNING (五笔知识学习 · 98版 / 86版分章教程)
+     ========================================================= */
+  const exChip = (ch, code) => `<button type="button" class="learn-ex" data-learn-char="${esc(ch)}" title="在「拆解查询」中查看「${esc(ch)}」">${esc(ch)}${code ? ` <span>${esc(code)}</span>` : ''}</button>`;
+  const exRow = (pairs) => `<div class="learn-ex-row">${pairs.map(([c, cd]) => exChip(c, cd)).join('')}</div>`;
+
+  const LEARN_CURRICULUM = {
+    '98': [
+      {
+        num: '第 1 章',
+        short: '基本原理与五种笔画',
+        title: '第 1 章 · 98 版五笔基本原理与汉字三层次',
+        source: '对应《98版五笔字型标准教程》第 4 章 4.1',
+        lead: '五笔字型是一种纯「拼形输入法」：完全依汉字字形编码，不受读音和方言限制、重码率极低。它将汉字分解为固定的基本部件（98 版称为「码元」），按书写顺序通过 25 个英文字母键（A–Y，Z 键为万能学习键）组合输入汉字和词组。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>1.1 汉字的三个层次</h3>
+            <ul>
+              <li><strong>笔画</strong>：书写时不间断一次写成的线条，归为 <strong>横、竖、撇、捺（点）、折</strong> 5 种。</li>
+              <li><strong>码元（字根）</strong>：由若干笔画复合连接或交叉形成的相对不变结构，如同拼装汉字的「积木」。</li>
+              <li><strong>单字</strong>：由 1～4 个码元按平面位置关系拼合构成，最多只需 4 码即可敲出任意汉字。</li>
+            </ul>
+          </div>
+          <div class="learn-sec">
+            <h3>1.2 五种基本笔画与编码（只看运笔方向，不计长短轻重）</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>代号</th><th>笔画名称</th><th>运笔方向</th><th>代表形态与归类要点</th><th>常见例字</th></tr></thead>
+                <tbody>
+                  <tr><td><code>1</code></td><td><strong>横</strong></td><td>左 → 右</td><td>一；<strong>提笔（㇀）均视为横</strong>（从左下到右上）</td><td>丁、二、现、习</td></tr>
+                  <tr><td><code>2</code></td><td><strong>竖</strong></td><td>上 → 下</td><td>丨、亅；<strong>左竖钩（亅）归为竖</strong></td><td>中、吊、利、小</td></tr>
+                  <tr><td><code>3</code></td><td><strong>撇</strong></td><td>右上 → 左下</td><td>丿（注意与「提」区分：提从左到右属横，撇从右上到左下）</td><td>力、九、人、禾</td></tr>
+                  <tr><td><code>4</code></td><td><strong>捺</strong></td><td>左上 → 右下</td><td>㇏、丶；<strong>一切点笔均视为捺</strong>（含宝盖头中的点）</td><td>大、八、户、主</td></tr>
+                  <tr><td><code>5</code></td><td><strong>折</strong></td><td>带转折</td><td>乙、乛、┐、ㄥ、乚、ㄅ、ㄣ等；<strong>除左竖钩外，凡带转折皆为折</strong></td><td>刀、幺、戈、亏、书、万</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="learn-tip"><strong>易错辨析：</strong>① 提笔（如「现」「习」）方向向左→右，归为<strong>横（1）</strong>而非撇；② 左竖钩（如「小」「利」）归为<strong>竖（2）</strong>，而竖弯钩/右竖钩（如「电」「巴」「儿」）带转折归为<strong>折（5）</strong>。</div>
+            ${exRow([['现','GMQN'], ['习','NUD'], ['小','IHTY'], ['利','TJH'], ['万','GQE'], ['书','NNHY']])}
+          </div>
+        `
+      },
+      {
+        num: '第 2 章',
+        short: '98 版码元与三种字型',
+        title: '第 2 章 · 98 版码元体系、字根关系与三种字型',
+        source: '对应《98版五笔字型标准教程》第 4 章 4.2',
+        lead: '98 版五笔在 86 版基础上系统引入「码元」概念：把形态相似或字源相同的笔画结构归为一个编码单元，更符合国家汉字规范，减少反直觉的硬拆。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>2.1 98 版主码元与次码元</h3>
+            <p>除 5 个单笔画外，98 版标准选取 <strong>150 个主码元</strong> 与 <strong>90 个次码元</strong>（本工具内置全套 286 个矢量形态）。主、次码元分为两类关系：</p>
+            <ul>
+              <li><strong>同源码元</strong>：字源相同，如 <code>阝</code>（主）← <code>耳、卩</code>（次）；<code>水</code>（主）← <code>氵、氺、乑</code>（次）。</li>
+              <li><strong>形似码元</strong>：外形相近，如 <code>艹</code>（主）← <code>廿、廾、</code>（次）；<code>又</code>（主）← <code>、ス</code>（次）。</li>
+            </ul>
+          </div>
+          <div class="learn-sec">
+            <h3>2.2 字根间的 5 种结构关系：单、散、连、交、混</h3>
+            <ul>
+              <li><strong>单</strong>：单字根独立成字（键名字、成字字根、5 单笔画），如「王、五、立」，无需判断字型。</li>
+              <li><strong>散</strong>：字根之间有明显间距、不相连也不相交，如「江、汉、字、照」——<strong>只有「散」结构才可能是左右型或上下型</strong>。</li>
+              <li><strong>连</strong>：① 单笔画与某字根相连（如「自、千、尺、生、天」）；② <strong>带点结构</strong>一律视为相连（如「勺、术、主、义、斗、头」）。注意：单笔画与字根有明显间距（如「个、么、旦、旧、乞」）以及「足、充、首、左、页、美、易、麦」属于<strong>散</strong>。</li>
+              <li><strong>交</strong>：字根笔画相互交叉叠加（如「申、里、夷、果、东」），必然属于<strong>杂合型</strong>。</li>
+              <li><strong>混</strong>：既有相连又有相交（如「两、乘」），必然属于<strong>杂合型</strong>。</li>
+            </ul>
+          </div>
+          <div class="learn-sec">
+            <h3>2.3 汉字的 3 种字型（用于末笔识别码判定）</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>代号</th><th>字型名称</th><th>判定特征</th><th>典型例字</th></tr></thead>
+                <tbody>
+                  <tr><td><code>1</code></td><td><strong>左右型</strong></td><td>字根间为「散」，总体呈左右或左中右并列</td><td>利、堆、树、招、勒</td></tr>
+                  <tr><td><code>2</code></td><td><strong>上下型</strong></td><td>字根间为「散」，总体呈上下或上中下排列</td><td>冒、赢、意、华、养、春</td></tr>
+                  <tr><td><code>3</code></td><td><strong>杂合型</strong></td><td>独体、半包围、全包围、连笔/带点/交叉结构，不分左右上下</td><td>国、凶、还、区、夫、万、𰻝</td></tr>
+                </tbody>
+              </table>
+            </div>
+            ${exRow([['利','TJH'], ['养','UGJJ'], ['赢','YEMY'], ['国','LGYI'], ['主','YGGD'], ['义','YRI'], ['美','UGDU']])}
+          </div>
+        `
+      },
+      {
+        num: '第 3 章',
+        short: '键盘布局与字根记忆法',
+        title: '第 3 章 · 98 版键盘区位布局与三大记忆规律',
+        source: '对应《98版五笔字型标准教程》第 5 章',
+        lead: '键盘按首笔划分为 5 个区，每区 5 个键从中央向两端编号为 1～5 位，高频字根集中在中排食指/中指位，兼顾相容性（重码率 <2%）、规律性与双手协调性。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>3.1 五区二十五键区位号</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>分区</th><th>首笔</th><th>键位（1→5 位）</th><th>键名字根</th><th>98 版分区助记词</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1 区</strong></td><td>横（1）</td><td><code>11G 12F 13D 14S 15A</code></td><td>王 土 大 木 工</td><td>王旁青头五夫一 / 土干十寸未甘雨 / 大犬戊其古石厂 / 木丁西甫一四里 / 工戈草头右框七</td></tr>
+                  <tr><td><strong>2 区</strong></td><td>竖（2）</td><td><code>21H 22J 23K 24L 25M</code></td><td>目 日 口 田 山</td><td>目上卜止虎头具 / 日早两竖与虫依 / 口中两川三个竖 / 田甲方框四车里 / 山由贝骨下框集</td></tr>
+                  <tr><td><strong>3 区</strong></td><td>撇（3）</td><td><code>31T 32R 33E 34W 35Q</code></td><td>禾 白 月 人 金</td><td>禾竹反文双人立 / 白斤气丘叉手提 / 月用力豸毛衣臼 / 人八登头单人几 / 金夕鸟儿犭边鱼</td></tr>
+                  <tr><td><strong>4 区</strong></td><td>捺（4）</td><td><code>41Y 42U 43I 44O 45P</code></td><td>言 立 水 火 之</td><td>言文方点谁人去 / 立辛六羊病门里 / 水族三点鳖头小 / 火业广鹿四点米 / 之字宝盖补礻衤</td></tr>
+                  <tr><td><strong>5 区</strong></td><td>折（5）</td><td><code>51N 52B 53V 54C 55X</code></td><td>已 子 女 又 幺</td><td>已类左框心尸羽 / 子耳了也乃框皮 / 女刀九艮山西倒 / 又巴牛厶马矢蹄 / 幺母贯头弓和匕</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="learn-sec">
+            <h3>3.2 不用死记硬背的三大分布规律</h3>
+            <ol>
+              <li><strong>首笔定区号，次笔定位号</strong>：大部分字根直接由前两笔决定键位！例如：<code>厂</code>（横1+撇3 → <strong>13D</strong>）、<code>贝</code>（竖2+折5 → <strong>25M</strong>）、<code>八</code>（撇3+捺4 → <strong>34W</strong>）、<code>文</code>（捺4+横1 → <strong>41Y</strong>）、<code>了</code>（折5+竖2 → <strong>52B</strong>）。</li>
+              <li><strong>单笔画复合数 = 位号</strong>：单笔画 <code>一 丨 丿 丶 乙</code> 都在各区第 <strong>1 位</strong>（G/H/T/Y/N）；两画复合 <code>二 〢 冫 ㄍ</code> 都在第 <strong>2 位</strong>（F/J/U/B）；三画复合 <code>三 川 彡 氵 巛</code> 都在第 <strong>3 位</strong>（D/K/E/I/V）。</li>
+              <li><strong>形似 / 同源归类联想</strong>：如 A 键 <code>艹 廿 廾 </code>、P 键 <code>之 辶 廴</code> 与 <code>宀 冖</code>、B 键 <code>耳 阝 卩</code>、N 键 <code>已 己 巳</code>。</li>
+            </ol>
+            <div class="learn-tip"><strong>98 版三个「补码字根」提示：</strong><code>犭</code>（狗：QTQK）、<code>礻</code>（社：PYFG）、<code>衤</code>（补：PUHY）在 98 版中按双码字根补码编码，既直观又保持与 86 版编码一致。</div>
+            ${exRow([['厂','DGT'], ['贝','MHNY'], ['狗','QTQK'], ['社','PYFG'], ['补','PUHY'], ['高','YMKF']])}
+          </div>
+        `
+      },
+      {
+        num: '第 4 章',
+        short: '拆字原则与单字编码',
+        title: '第 4 章 · 汉字拆分五大原则与单字取码规则',
+        source: '对应《98版五笔字型标准教程》第 6 章 6.1–6.3, 6.5',
+        lead: '把一个汉字拆成字根是五笔编码的核心，只需牢记五大拆分原则和「键面字 / 键外字」两类取码公式。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>4.1 汉字拆分五大原则</h3>
+            <ol>
+              <li><strong>书写顺序</strong>：严格按笔顺「先写先拆，后写后拆」，从左到右、从上到下、从外到内（如「夷」拆 <code>一 弓 人</code> 而非先大后弓）。</li>
+              <li><strong>取大优先</strong>：俗称「尽量向前凑」，每次拆取「再加一笔就不再是字根」的最大字根（如「世」拆 <code>廿 乙</code> 而非 <code>一 凵 乙</code>；「平」拆 <code>一 丷 十</code>）。</li>
+              <li><strong>兼顾直观</strong>：少数情况下为保持字根完整与字源直观，让位于直观性（如「固」拆 <code>囗 古</code> 而非 <code>冂 古 一</code>；「自」拆 <code>丿 目</code> 而非 <code>亻 乙 三</code>）。</li>
+              <li><strong>能散不连</strong>：在「散」与「连」模棱两可时，只要不是单笔画相连，一律按「散」处理（如「占」拆 <code>卜 口</code> 属上下型而非杂合型）。</li>
+              <li><strong>能连不交</strong>：既可拆成相连又可拆成相交时，取相连更直观（如「天」拆 <code>一 大</code> 相连，而非 <code>二 人</code> 相交）。</li>
+            </ol>
+            ${exRow([['夷','GXWI'], ['世','ANV'], ['固','LDD'], ['自','THD'], ['占','HKF'], ['天','GDI']])}
+          </div>
+          <div class="learn-sec">
+            <h3>4.2 键面字输入（字根表上直接有的字）</h3>
+            <ul>
+              <li><strong>25 个键名汉字</strong>（每键首字，如王、土、大、木、工…）：<strong>连击所在键 4 下</strong>（无需空格），如 <code>王 GGGG</code>、<code>目 HHHH</code>、<code>月 EEEE</code>。</li>
+              <li><strong>73 个成字字根</strong>（非键名的单字码元，如五、夫、干、十、古、西、门、羊、心、耳…）：公式为 <strong>报户口（所在键）+ 第一单笔画 + 第二单笔画 + 最后一单笔画</strong>（不足 4 码补空格）。例如：3 画 <code>七 AGN</code>、超过 3 画 <code>五 GGHG</code> / <code>门 UYHN</code> / <code>夫 GGGY</code>、2 画 <code>二 FGG</code> / <code>力 ENT</code>。</li>
+              <li><strong>5 个单笔画</strong>：为把短码让给常用字，尾部补两个 <code>L</code> —— <code>一 GGLL</code>、<code>丨 HHLL</code>、<code>丿 TTLL</code>、<code>丶 YYLL</code>、<code>乙 NNLL</code>。</li>
+            </ul>
+            ${exRow([['王','GGGG'], ['五','GGHG'], ['门','UYHN'], ['夫','GGGY'], ['七','AGN'], ['一','GGLL']])}
+          </div>
+          <div class="learn-sec">
+            <h3>4.3 键外字（合体字）输入与总口诀</h3>
+            <ul>
+              <li><strong>正好 4 个字根</strong>：按笔顺依次击 4 键。</li>
+              <li><strong>超过 4 个字根（「截长」）</strong>：取 <strong>第 1、第 2、第 3 和最末</strong> 四个字根，如 <code>赢 YEMY</code>、<code>𰻝 PWYP</code>。</li>
+              <li><strong>不足 4 个字根（「补短」）</strong>：输完全部字根后，补打 1 个<strong>末笔字型识别码</strong>（仍不足 4 码则补空格），如 <code>位 WUG</code>、<code>音 UJF</code>。</li>
+            </ul>
+            <div class="learn-poem">五笔字型均直观，依照笔顺把码编；<br>键名汉字击四下，成字字根需照搬；<br>一二三末取四码，顺序拆分大优先；<br>不足四码要注意，末笔字型补后边。</div>
+          </div>
+        `
+      },
+      {
+        num: '第 5 章',
+        short: '末笔字型识别码详解',
+        title: '第 5 章 · 末笔字型识别码与特例全解',
+        source: '对应《98版五笔字型标准教程》第 6 章 6.4 & 第 8 章 8.2',
+        lead: '仅用于「不足 4 个字根」的键外字。它把「末笔画（1–5 区）」和「字型（1–3 位）」合二为一，彻底区分同根不同型（如「叭 KW」vs「只 KW」）以及同键同型（如「沐/汀/洒 IS」）的重码字。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>5.1 15 键末笔字型识别码矩阵（1 型打 1 笔、2 型打 2 笔、3 型打 3 笔）</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>字型 \ 末笔</th><th>1 横（一）</th><th>2 竖（丨）</th><th>3 撇（丿）</th><th>4 捺/点（丶）</th><th>5 折（乙）</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1 左右型</strong></td><td><code>11 G</code>（一）</td><td><code>21 H</code>（丨）</td><td><code>31 T</code>（丿）</td><td><code>41 Y</code>（丶）</td><td><code>51 N</code>（乙）</td></tr>
+                  <tr><td><strong>2 上下型</strong></td><td><code>12 F</code>（二）</td><td><code>22 J</code>（〢）</td><td><code>32 R</code>（）</td><td><code>42 U</code>（冫）</td><td><code>52 B</code>（ㄍ）</td></tr>
+                  <tr><td><strong>3 杂合型</strong></td><td><code>13 D</code>（三）</td><td><code>23 K</code>（川）</td><td><code>33 E</code>（彡）</td><td><code>43 I</code>（氵）</td><td><code>53 V</code>（巛）</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="learn-tip"><strong>零记忆速算法：</strong>不用死背字母！看末笔定分区，看字型定该区第 1/2/3 个键（左右打 1 笔、上下打 2 笔、杂合打 3 笔）：如「字」末笔横 + 上下型 → 两横 <strong>F</strong>；「团」末笔撇 + 杂合型 → 三撇 <strong>E</strong>。</div>
+          </div>
+          <div class="learn-sec">
+            <h3>5.2 末笔判定与字型特例（最容易踩坑的 5 条）</h3>
+            <ol>
+              <li><strong>取「末字根」的末笔，不按总笔顺末笔</strong>：如「载」笔顺末笔是点，但最后一个字根是「车」，末笔取<strong>横</strong>（杂合 → <code>D</code>）；「团」最后拆出的字根是「丿」，末笔取<strong>撇</strong>（杂合 → <code>E</code>）。</li>
+              <li><strong>含「辶、廴」的半包围字取被包围部分的末笔</strong>：如「迥、边、过、退、廷、建」取里面部件的末笔，且字型为杂合型；但上下/左右结构含「辶」（如「笾」）按正常顺序取「辶」末笔<strong>捺（点）</strong>。</li>
+              <li><strong>带单独点或单笔画相连一律按杂合型（3 型）</strong>：如「义 YRI」「太 DYI」「勺 QYI」。</li>
+              <li><strong>必背常见杂合型字</strong>：尼、式、司、床、死、疗、压、厅、龙、后、处、办、皮（同类结构皆属杂合型）。</li>
+              <li><strong>必背常见上下型字</strong>：右、左、看、有、者、布、包、友、冬、灰（同类半覆盖结构按上下型取识别码）。</li>
+            </ol>
+            ${exRow([['叭','KWY'], ['只','KWU'], ['沐','ISY'], ['汀','ISH'], ['洒','ISG'], ['载','FALD'], ['团','LFTE'], ['廷','TFPD'], ['还','DHPI'], ['包','QNV']])}
+          </div>
+        `
+      },
+      {
+        num: '第 6 章',
+        short: '简码、词组与 Z 键提速',
+        title: '第 6 章 · 五笔提速秘籍：三级简码、词组与 Z 键',
+        source: '对应《98版五笔字型标准教程》第 7 章 & 第 8 章',
+        lead: '想要打字突破每分钟 100 字，关键不是只打四码单字，而是熟练运用一/二/三级简码与四码词组输入。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>6.1 25 个一级简码（1 键 + 空格，占日常汉字频度极高）</h3>
+            <div class="learn-poem">横区（GFDSA）：一 地 在 要 工<br>竖区（HJKLM）：上 是 中 国 同<br>撇区（TREWQ）：和 的 有 人 我<br>捺区（YUIOP）：主 产 不 为 这<br>折区（NBVCX）：民 了 发 以 经</div>
+            <p><strong>速记练习句</strong>：「我是中国人，我有地产经，我和同一工地上的民工发了，在这有了地产，我主要不为这。」其中只有 <strong>工（A）、人（W）</strong> 既是键名字又是一级简码。</p>
+          </div>
+          <div class="learn-sec">
+            <h3>6.2 二级简码与三级简码</h3>
+            <ul>
+              <li><strong>二级简码（约 600+ 字）</strong>：取全码前 <strong>2 码 + 空格</strong>，如 <code>天 GD</code>、<code>明 JE</code>、<code>全 WG</code>、<code>实 PU</code>、<code>能 CE</code>、<code>年 TG</code>。</li>
+              <li><strong>三级简码（约 4,400 字）</strong>：取全码前 <strong>3 码 + 空格</strong>。虽也击 4 键，但<strong>省去了判断末笔识别码的思考时间</strong>，实战提速显著！如 <code>进 FJP</code>、<code>容 PWW</code>、<code>老 FTX</code>。</li>
+            </ul>
+          </div>
+          <div class="learn-sec">
+            <h3>6.3 词组四码输入规则（不用按空格，重码极少）</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>词组类型</th><th>取码公式</th><th>范例</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>二字词</strong></td><td>第 1 字前两码 + 第 2 字前两码（<code>2+2</code>）</td><td>学习 <code>IPNU</code>、电脑 <code>JNEY</code>、工人 <code>AAWW</code></td></tr>
+                  <tr><td><strong>三字词</strong></td><td>第 1 字首码 + 第 2 字首码 + 第 3 字前两码（<code>1+1+2</code>）</td><td>计算机 <code>YTSW</code>、解放军 <code>QYPL</code></td></tr>
+                  <tr><td><strong>四字词</strong></td><td>每字各取第 1 码（<code>1+1+1+1</code>）</td><td>电子技术 <code>JBRS</code>、耳目一新 <code>BHGU</code></td></tr>
+                  <tr><td><strong>多字词（≥5字）</strong></td><td>第 1、第 2、第 3 字与最末字各取首码（<code>1+1+1+末1</code>）</td><td>中华人民共和国 <code>KWWL</code>、政府工作报告 <code>GOAT</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="learn-tip"><strong>二字词两个必记细节：</strong>① 含<strong>键名字</strong>时把该键连击两下（如「工人」<code>AAWW</code>、「目标」<code>HHSF</code>）；② 含<strong>一级简码</strong>时必须拆出全码前两码，不能只按一码（如「我们」的「我」拆 <code>TR</code> → <code>TRWU</code>，「中国」拆 <code>KHLG</code>）。</div>
+          </div>
+          <div class="learn-sec">
+            <h3>6.4 重码与 &lt;Z&gt; 万能学习键</h3>
+            <p>出现重码时，最高频字排在第 1 位（直接空格或继续输下字即上屏），其余用数字键选择。<strong>&lt;Z&gt; 键</strong>可代替任意不确定的码元或识别码（如不知「燃」中间怎么拆可输 <code>OZZO</code>），输入法还会反显正确编码帮助学习。</p>
+            ${exRow([['经','XCAG'], ['我','TRAY'], ['燃','OQYO'], ['学','IPBF'], ['习','NUD']])}
+          </div>
+        `
+      },
+      {
+        num: '第 7 章',
+        short: '98 版与 86 版差异及过渡',
+        title: '第 7 章 · 98 版 vs 86 版核心区别与快速过渡指南',
+        source: '对应《98版五笔字型标准教程》第 10 章',
+        lead: '98 版完全沿袭 86 版的五区布局、拆字原则、识别码、一级简码与词组规则，主要优化在码元规范化与键位合理调整，86 版老用户只需掌握以下变化即可快速过渡。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>7.1 三大核心升级</h3>
+            <ol>
+              <li><strong>基本单元称谓与理念</strong>：由「130 个基本字根」升级为「150 个主码元 + 90 个次码元」体系。</li>
+              <li><strong>更符合现代规范字形</strong>：删去 86 版中「戋、弋、豕、马（整字）、竹（成字）」等不规范或冗余字根。</li>
+              <li><strong>高频部件整字取码</strong>：新增 <code>夫(G)、甘/未(F)、戊/其头(D)、甫(S)、气/丘(R)、毛/豸(E)、羊(U)、业/广/鹿头(O)、皮(B)、艮(V)、牜(C)、母/贯头/彑(X)</code> 等高频整码元，不再强行肢解。</li>
+            </ol>
+          </div>
+          <div class="learn-sec">
+            <h3>7.2 86 版 → 98 版键位迁移速查表（老用户最需留意的 7 个字根）</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>字根</th><th>86 版键位</th><th>98 版键位</th><th>变化原因与高频例字（点击对比）</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>力</strong></td><td><code>L</code></td><td><code>E</code></td><td>归入撇区，如 历、务、功、男、另、动</td></tr>
+                  <tr><td><strong>几</strong></td><td><code>M</code></td><td><code>W</code></td><td>与「人八」归撇区，如 机、没、船、投、凡</td></tr>
+                  <tr><td><strong>乂</strong></td><td><code>Q</code></td><td><code>R</code></td><td>归入 R 键「叉手提」，如 义、仪、议、区</td></tr>
+                  <tr><td><strong>广</strong></td><td><code>Y</code></td><td><code>O</code></td><td>移至 O 键「火业广鹿」，如 广、庆、度、席、应</td></tr>
+                  <tr><td><strong>臼</strong></td><td><code>V</code></td><td><code>E</code></td><td>归入撇区 E 键，如 臼、陷、貌、舅</td></tr>
+                  <tr><td><strong>乃</strong></td><td><code>E</code></td><td><code>B</code></td><td>折起笔归 5 区 B 键，如 乃、仍、奶、孕</td></tr>
+                  <tr><td><strong>舟</strong></td><td><code>E</code></td><td><code>U</code></td><td>98 版归 U 键（舟 TUI），如 舟、船、般、航</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="learn-sec">
+            <h3>7.3 典型新老版本取码对比（点击立即打开 98 / 86 同屏对比）</h3>
+            ${exRow([['养','UGJJ/UDYJ'], ['万','GQE/DNV'], ['我','TRAY/TRNT'], ['军','PLJ/PLJ'], ['车','LGNH'], ['春','DWJF'], ['年','TGJ/RHFK'], ['羊','UYTH/UDJ'], ['夫','GGGY/FWI'], ['行','TGSH/TFHH'], ['速','SKPD/GKIP'], ['广','OYGT/YYGT'], ['力','ENT/LTN'], ['几','WTN/MTN'], ['母','XNNY/XGUI']])}
+            <div class="learn-tip"><strong>86→98 四步过渡法：</strong>① 先记新增高频整码元（夫、未、甘、羊、气、丘、毛、母、艮）；② 利用形似联想（如 <code>丘</code> 随 <code>斤</code> 在 R、<code>母</code> 随 <code>幺</code> 在 X）；③ 重点练习上述 7 个换键字根；④ 留意少数取码顺序变化字（如 我、行、速、凸）。</div>
+          </div>
+        `
+      }
+    ],
+    '86': [
+      {
+        num: '第 1 章',
+        short: '86 版概述与汉字基础',
+        title: '第 1 章 · 86 版五笔字型概述与汉字基础',
+        source: '对应《98版五笔字型标准教程》第 4 章 & 第 9 章 9.1',
+        lead: '86 版五笔字型是王永民教授历时 5 年研制的首代经典版本，以 130 个基本字根构建编码体系，至今仍是 Windows/macOS/Linux 各大平台兼容度最广、老用户最多的五笔标准。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>1.1 86 版与 98 版的共同底座</h3>
+            <p>教材第 9 章明确指出：<strong>86 版五笔字型的字根拆分原则、单字编码公式、末笔识别码规则、一级简码及词组编码方法与 98 版完全一致</strong>，两大版本的核心差异在于 25 个键位上分配的具体字根不同。</p>
+          </div>
+          <div class="learn-sec">
+            <h3>1.2 五种笔画与汉字三种字型</h3>
+            <ul>
+              <li><strong>五种基本笔画</strong>：<code>1 横（一，含提）</code>、<code>2 竖（丨，含左竖钩）</code>、<code>3 撇（丿）</code>、<code>4 捺（㇏，含点）</code>、<code>5 折（乙，除左竖钩外一切转折）</code>。</li>
+              <li><strong>字根间五种关系</strong>：<code>单</code>（单字根成字）、<code>散</code>（字根有间距）、<code>连</code>（单笔画相连及带点结构）、<code>交</code>（字根交叉）、<code>混</code>（连交兼有）。</li>
+              <li><strong>三种字型</strong>：<code>1 左右型</code>（散结构左右并列）、<code>2 上下型</code>（散结构上下排列）、<code>3 杂合型</code>（独体、全包围、半包围、连/交/混结构）。</li>
+            </ul>
+            ${exRow([['相','SH'], ['江','IAG'], ['字','PBF'], ['国','LGYI'], ['主','YG'], ['义','YQI']])}
+          </div>
+        `
+      },
+      {
+        num: '第 2 章',
+        short: '86 版字根与经典口诀',
+        title: '第 2 章 · 86 版 130 基本字根与经典助记词精讲',
+        source: '对应《98版五笔字型标准教程》第 9 章 9.1.1–9.1.2',
+        lead: '86 版字根口诀流传极广、朗朗上口。记住 25 句口诀及其中几个 86 版特有的「缩略字根」拆法，就掌握了 86 五笔的灵魂。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>2.1 86 版五区二十五键完整助记词</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>分区</th><th>键位</th><th>键名</th><th>86 版经典助记词</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1 横区</strong></td><td><code>G F D S A</code></td><td>王 土 大 木 工</td><td>王旁青头戋(兼)五一 / 土士二干十寸雨 / 大犬三(羊)古石厂 / 木丁西 / 工戈草头右框七</td></tr>
+                  <tr><td><strong>2 竖区</strong></td><td><code>H J K L M</code></td><td>目 日 口 田 山</td><td>目具上止卜虎皮 / 日早两竖与虫依 / 口与川，二三里 / 田甲方框四车力 / 山由贝，下框几</td></tr>
+                  <tr><td><strong>3 撇区</strong></td><td><code>T R E W Q</code></td><td>禾 白 月 人 金</td><td>禾竹一撇双人立，反文条头共三一 / 白手看头三二斤 / 月彡(衫)乃用家衣底 / 人和八，三四里 / 金勺缺点无尾鱼，犬旁留叉儿一点夕，氏无七</td></tr>
+                  <tr><td><strong>4 捺区</strong></td><td><code>Y U I O P</code></td><td>言 立 水 火 之</td><td>言文方广在四一，高头一捺谁人去 / 立辛两点六门疒(病) / 水旁兴头小倒立 / 火业头，四点米 / 之宝盖，摘礻(示)衤(衣)</td></tr>
+                  <tr><td><strong>5 折区</strong></td><td><code>N B V C X</code></td><td>已 子 女 又 幺</td><td>已半巳满不出己，左框折尸心和羽 / 子耳了也框向上 / 女刀九臼山朝西 / 又巴马，县令底 / 慈母无心弓和匕，幼无力</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="learn-sec">
+            <h3>2.2 86 版独有字根口诀难点精解</h3>
+            <ul>
+              <li><strong>D 键「三(羊)」</strong>：86 版没有整字「羊」根，指「羊」的下半截（三+丨），故 <code>羊</code> 拆 <code>丷(U) + 三丨(D) + 识别码 J</code> → <code>UDJ</code>；<code>养</code> 拆 <code>UDYJ</code>。</li>
+              <li><strong>Q 键「金勺缺点无尾鱼，犬旁留叉儿一点夕，氏无七」</strong>：<code>勹</code>（句 QKD）、无尾鱼（鱼 QGF）、<code>乂</code>（义 YQI、猎 QTAJ）、氏无七（氏 QAN）。</li>
+              <li><strong>P 键「摘礻(示)衤(衣)」</strong>：指把 <code>礻/衤</code> 去掉点/撇后的左框架放 P 键，故 <code>社</code> 拆 <code>P + 丶(Y) + 土(F) + G</code>，<code>补</code> 拆 <code>P + 丷(U) + 卜(H) + Y</code>。</li>
+              <li><strong>X 键「慈母无心…幼无力」</strong>：「母」拆 <code>母框(X) + 一(G) + 冫(U) + I</code>；「幼无力」指字根 <code>幺</code>。</li>
+              <li><strong>86 版标志性键位记忆</strong>：<code>力</code> 在 <strong>L</strong>（田甲方框四车力）、<code>几</code> 在 <strong>M</strong>（下框几）、<code>广</code> 在 <strong>Y</strong>（言文方广在四一）、<code>乃/豕</code> 在 <strong>E</strong>、<code>臼</code> 在 <strong>V</strong>、<code>马</code> 在 <strong>C</strong>。</li>
+            </ul>
+            ${exRow([['羊','UDJ'], ['养','UDYJ'], ['鱼','QGF'], ['义','YQI'], ['氏','QAN'], ['社','PYFG'], ['母','XGUI'], ['家','PEU'], ['力','LTN'], ['几','MTN']])}
+          </div>
+        `
+      },
+      {
+        num: '第 3 章',
+        short: '拆字原则与单字编码',
+        title: '第 3 章 · 86 版汉字拆分与单字编码规则',
+        source: '对应《98版五笔字型标准教程》第 6 章 & 第 9 章',
+        lead: '86 版同样遵循「书写顺序、取大优先、兼顾直观、能散不连、能连不交」五大拆分原则，但因部分字根与 98 版不同，一些常用字在 86 版中有独特的经典拆法。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>3.1 键面字输入（86 版注意特有成字字根）</h3>
+            <ul>
+              <li><strong>25 个键名汉字</strong>：所在键连击 4 下（<code>王 GGGG</code>、<code>木 SSSS</code>、<code>水 IIII</code>…）。</li>
+              <li><strong>5 个单笔画</strong>：<code>一 GGLL</code>、<code>丨 HHLL</code>、<code>丿 TTLL</code>、<code>丶 YYLL</code>、<code>乙 NNLL</code>。</li>
+              <li><strong>成字字根</strong>：<code>报户口 + 第一笔 + 第二笔 + 最末笔</code>（不足 4 码补空格）。<strong>86 版特有/键位不同的成字字根</strong>请重点留意：<code>竹 TTGH</code>、<code>力 LTN</code>、<code>几 MTN</code>、<code>马 CNNG</code>、<code>广 YYGT</code>、<code>乃 ETN</code>、<code>臼 VTHG</code>、<code>戋 GGT</code>。</li>
+            </ul>
+            ${exRow([['竹','TTGH'], ['力','LTN'], ['几','MTN'], ['马','CNNG'], ['广','YYGT'], ['乃','ETN'], ['臼','VTHG']])}
+          </div>
+          <div class="learn-sec">
+            <h3>3.2 键外字（合体字）取码公式</h3>
+            <ul>
+              <li><strong>4 根</strong>：顺取 4 码（如 <code>德 TFLN</code>、<code>编 XNMA</code>）。</li>
+              <li><strong>超过 4 根</strong>：取 <strong>第 1、第 2、第 3、最末</strong> 4 码（如 <code>赢 YNKY</code>、<code>𰻝 PWYP</code>）。</li>
+              <li><strong>不足 4 根</strong>：依次输完字根 + <strong>末笔字型识别码</strong>（仍不足 4 码补空格），如 <code>万 DNV</code>（<code>一</code>连<code>勹/𠃌</code> → D + N + 杂合折 V）、<code>夫 FWI</code>（<code>二 + 人 + 捺杂合 I</code>）。</li>
+            </ul>
+            <div class="learn-tip"><strong>86 版经典拆法举例：</strong>「我」拆 <code>丿(T) 扌(R) 乙(N) 丿(T)</code> → <code>TRNT</code>；「年」拆 <code>丿(R) 干(H) ...</code> → <code>RHFK</code>；「未」拆 <code>二(F) 小(I) + I</code> → <code>FII</code>；「甘」拆 <code>廿(A) 一(F) + D</code> → <code>AFD</code>。</div>
+            ${exRow([['我','TRNT'], ['万','DNV'], ['夫','FWI'], ['年','RHFK'], ['未','FII'], ['甘','AFD'], ['行','TFHH'], ['速','GKIP']])}
+          </div>
+        `
+      },
+      {
+        num: '第 4 章',
+        short: '86 版识别码与高频难字',
+        title: '第 4 章 · 86 版末笔字型识别码与高频易错字训练',
+        source: '对应《98版五笔字型标准教程》第 6 章 6.4 & 第 9 章 9.2.3',
+        lead: '教材第 9 章统计常用需加识别码的汉字约 400 余个，掌握 15 键识别码表并重点练熟下表中的 86 版高频识别码字，即可彻底攻克难拆字。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>4.1 86 版 15 键识别码速查</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>字型 \ 末笔</th><th>1 横</th><th>2 竖</th><th>3 撇</th><th>4 捺/点</th><th>5 折</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1 左右型</strong></td><td><code>G</code></td><td><code>H</code></td><td><code>T</code></td><td><code>Y</code></td><td><code>N</code></td></tr>
+                  <tr><td><strong>2 上下型</strong></td><td><code>F</code></td><td><code>J</code></td><td><code>R</code></td><td><code>U</code></td><td><code>B</code></td></tr>
+                  <tr><td><strong>3 杂合型</strong></td><td><code>D</code></td><td><code>K</code></td><td><code>E</code></td><td><code>I</code></td><td><code>V</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>核心特例同样适用</strong>：① 取末字根末笔（如「载」「团」）；② 含 <code>辶/廴</code> 半包围字取被包围部分末笔（如「连 LPK」「边 LPV」「退 VEP」）；③ 带单独点与连/交字一律为杂合型。</p>
+          </div>
+          <div class="learn-sec">
+            <h3>4.2 原书精选 86 版五大区高频识别码字（点击即查拆解）</h3>
+            <p><strong>横区（G / F / D）</strong>：</p>
+            ${exRow([['谁','YWYG'], ['位','WUG'], ['青','GEF'], ['奇','DSKF'], ['正','GHD'], ['固','LDD'], ['句','QKD'], ['庄','YFD']])}
+            <p><strong>竖区（H / J / K）</strong>：</p>
+            ${exRow([['利','TJH'], ['判','UDJH'], ['午','TFJ'], ['单','UJFJ'], ['羊','UDJ'], ['连','LPK'], ['申','JHK'], ['牛','RHK']])}
+            <p><strong>撇区（T / R / E）与捺区（Y / U / I）</strong>：</p>
+            ${exRow([['浅','IGT'], ['场','FNRT'], ['声','FNR'], ['乡','XTE'], ['户','YNE'], ['仅','WCY'], ['走','FHU'], ['美','UGDU'], ['农','PEI'], ['未','FII']])}
+            <p><strong>折区（N / B / V）</strong>：</p>
+            ${exRow([['她','VBN'], ['把','RCN'], ['礼','PYNN'], ['气','RNB'], ['见','MQB'], ['卷','UDBB'], ['亏','FNV'], ['万','DNV']])}
+          </div>
+        `
+      },
+      {
+        num: '第 5 章',
+        short: '86 版简码与词组提速',
+        title: '第 5 章 · 86 版三级简码、词组规则与分类记忆',
+        source: '对应《98版五笔字型标准教程》第 7 章 & 第 9 章 9.2.1–9.2.2',
+        lead: '86 版的一级简码与 98 版完全相同，而部分常用字的二级简码、三级简码因字根归属不同而各具特色，分类练熟后击键效率大幅提升。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>5.1 25 个一级简码（与 98 版完全一致）</h3>
+            <div class="learn-poem">一(G) 地(F) 在(D) 要(S) 工(A) · 上(H) 是(J) 中(K) 国(L) 同(M)<br>和(T) 的(R) 有(E) 人(W) 我(Q) · 主(Y) 产(U) 不(I) 为(O) 这(P)<br>民(N) 了(B) 发(V) 以(C) 经(X)</div>
+          </div>
+          <div class="learn-sec">
+            <h3>5.2 86 版高频特色二级简码（注意与 98 版不同之处）</h3>
+            ${exRow([['不','GI'], ['会','WF'], ['生','TG'], ['年','RH'], ['夫','FW'], ['力','LT'], ['办','LW'], ['风','MQ'], ['广','YY'], ['边','LP'], ['义','YQ'], ['说','YU'], ['高','YM'], ['进','FJ'], ['学','IP'], ['光','IQ']])}
+            <div class="learn-tip"><strong>原书 86 版分类记忆法：</strong>按语义成对记忆二级简码效率极高——如反义词 <code>前(UE)后(RG)、左(DA)右(DK)、南(FM)北(UX)、开(GA)关(UD)、进(FJ)出(BM)、强(XK)弱(XU)、曲(MA)直(FH)、粗(OE)细(XL)</code>；学科 <code>学(IP)科(TU)、地(FB)理(GJ)、物(TR)理(GJ)、化(WX)学(IP)</code>。</div>
+          </div>
+          <div class="learn-sec">
+            <h3>5.3 三级简码与四码词组</h3>
+            <ul>
+              <li><strong>三级简码</strong>：前 3 码 + 空格，最大优势在于<strong>免去判断末笔识别码</strong>（如 <code>英 AMD</code>、<code>语 YGK</code>、<code>老 FTX</code>、<code>师 JGM</code>、<code>环 GGI</code>、<code>境 FUJ</code>、<code>政 GHT</code>、<code>治 ICK</code>）。</li>
+              <li><strong>词组编码（与 98 版相同）</strong>：二字词 <code>2+2</code>、三字词 <code>1+1+2</code>、四字词 <code>1+1+1+1</code>、五字及以上 <code>1+2+3+末字各首码</code>。注意二字词中的一级简码须拆前两码（如「我们」<code>TRWU</code>、「可以」<code>SKNY</code>），键名字连击两下（如「人工」<code>WWAA</code>）。</li>
+              <li><strong>&lt;Z&gt; 万能学习键</strong>：任意忘记的字根或识别码均可暂用 <code>Z</code> 代替并查看提示编码。</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        num: '第 6 章',
+        short: '86 版与 98 版差异速查',
+        title: '第 6 章 · 86 版特点与 98 版核心差异速查',
+        source: '对应《98版五笔字型标准教程》第 10 章',
+        lead: '如果你正在用 86 版，或者在 86 版与 98 版之间犹豫，本章帮你一眼看清两版异同与最常遇到的差异汉字。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>6.1 86 版 vs 98 版怎么选？</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>对比维度</th><th>86 版五笔</th><th>98 版五笔</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>基本单元</strong></td><td>130 个基本字根</td><td>150 个主码元 + 90 个次码元</td></tr>
+                  <tr><td><strong>拆分规范度</strong></td><td>存在少量「借形/拆散」字根（如 羊、未、夫、母、气）</td><td>严格按现代规范字形与笔顺，整字根更多、更直观</td></tr>
+                  <tr><td><strong>生态普及度</strong></td><td>极广，几乎所有操作系统与老设备默认内置</td><td>科学规范、重码略低，现代 Rime/极点/王码均已完善支持</td></tr>
+                  <tr><td><strong>兼容规则</strong></td><td colspan="2">五区布局、5 种笔画、5 大拆字原则、15 键识别码、25 个一级简码、词组规则<strong>完全通用</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="learn-sec">
+            <h3>6.2 最常见的 86 / 98 编码差异字（点击直接同屏对比两版拆法）</h3>
+            <p>以下高频字因字根增删或键位迁移而在 86 与 98 版中编码不同，点击任意一字即可在「拆解查询」中看到橙框标出的差异码位：</p>
+            ${exRow([['养','86:UDYJ'], ['万','86:DNV'], ['我','86:TRNT'], ['年','86:RHFK'], ['夫','86:FWI'], ['羊','86:UDJ'], ['卷','86:UDBB'], ['广','86:YYGT'], ['力','86:LTN'], ['几','86:MTN'], ['义','86:YQI'], ['母','86:XGUI'], ['气','86:RNB'], ['未','86:FII'], ['行','86:TFHH'], ['速','86:GKIP']])}
+            <div class="learn-tip"><strong>小贴士：</strong>本工具已完整内置 <strong>98 版 99,063 字</strong> 与 <strong>86 版 97,046 字</strong> 双全库。学习过程中遇到任何拿不准的字，直接切回「拆解查询」或「游戏练习」切换 86/98 模式实战巩固即可！</div>
+          </div>
+        `
+      }
+    ]
+  };
+
+  function renderLearn() {
+    const ver = state.learnVersion === '86' ? '86' : '98';
+    const chapters = LEARN_CURRICULUM[ver] || [];
+    const idxKey = ver === '86' ? 'learnChapter86' : 'learnChapter98';
+    let idx = state[idxKey] || 0;
+    if (idx < 0 || idx >= chapters.length) { idx = 0; state[idxKey] = 0; }
+
+    const b98 = document.getElementById('learn-v98');
+    const b86 = document.getElementById('learn-v86');
+    if (b98) { b98.classList.toggle('active', ver === '98'); b98.setAttribute('aria-selected', ver === '98' ? 'true' : 'false'); }
+    if (b86) { b86.classList.toggle('active', ver === '86'); b86.setAttribute('aria-selected', ver === '86' ? 'true' : 'false'); }
+
+    const tocEl = document.getElementById('learn-toc');
+    if (tocEl) {
+      tocEl.innerHTML = `<div class="learn-toc-title">${ver} 版教程目录（共 ${chapters.length} 章）</div>` +
+        chapters.map((ch, i) => `
+          <button type="button" class="learn-toc-btn ${i === idx ? 'active' : ''}" data-learn-idx="${i}">
+            <span class="learn-toc-num">${i + 1}</span>
+            <span>${esc(ch.short)}</span>
+          </button>
+        `).join('');
+      tocEl.querySelectorAll('[data-learn-idx]').forEach(btn => {
+        btn.onclick = () => {
+          state[idxKey] = Number(btn.dataset.learnIdx);
+          renderLearn();
+          const art = document.getElementById('learn-article');
+          if (art && window.innerWidth <= 900) art.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      });
+    }
+
+    const ch = chapters[idx];
+    const artEl = document.getElementById('learn-article');
+    if (artEl && ch) {
+      const prevCh = idx > 0 ? chapters[idx - 1] : null;
+      const nextCh = idx + 1 < chapters.length ? chapters[idx + 1] : null;
+      artEl.innerHTML = `
+        <div class="learn-ch-badge">${ver} 版五笔 · ${esc(ch.num)} / 共 ${chapters.length} 章</div>
+        <h2 class="learn-ch-title">${esc(ch.title)}</h2>
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:10px;">${esc(ch.source)}</div>
+        <p class="learn-ch-lead">${esc(ch.lead)}</p>
+        ${ch.html()}
+        <div class="learn-footer-nav">
+          <button type="button" class="learn-nav-btn" id="learn-prev" ${prevCh ? '' : 'disabled'}>← ${prevCh ? esc(prevCh.num + ' ' + prevCh.short) : '已是第一章'}</button>
+          <button type="button" class="learn-nav-btn" id="learn-next" ${nextCh ? '' : 'disabled'}>${nextCh ? esc(nextCh.num + ' ' + nextCh.short) : '已是最后一章'} →</button>
+        </div>
+      `;
+      const prevBtn = document.getElementById('learn-prev');
+      const nextBtn = document.getElementById('learn-next');
+      if (prevBtn && prevCh) prevBtn.onclick = () => { state[idxKey] = idx - 1; renderLearn(); artEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      if (nextBtn && nextCh) nextBtn.onclick = () => { state[idxKey] = idx + 1; renderLearn(); artEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      artEl.querySelectorAll('[data-learn-char]').forEach(btn => {
+        btn.onclick = () => {
+          const targetCh = btn.dataset.learnChar;
+          if (!targetCh) return;
+          switchTab('lookup');
+          document.getElementById('q').value = targetCh;
+          state.selectedChar = Array.from(targetCh)[0] || '';
+          handleInput();
+        };
+      });
+    }
+  }
+
   let posterInited = false;
   let gameInited = false;
   function switchTab(tab) {
@@ -2857,16 +3507,19 @@
     document.getElementById('tab-lookup').classList.toggle('active', tab === 'lookup');
     document.getElementById('tab-poster').classList.toggle('active', tab === 'poster');
     document.getElementById('tab-chart').classList.toggle('active', tab === 'chart');
+    document.getElementById('tab-learn').classList.toggle('active', tab === 'learn');
     document.getElementById('tab-game').classList.toggle('active', tab === 'game');
     document.getElementById('view-lookup').classList.toggle('hidden', tab !== 'lookup');
     document.getElementById('view-poster').classList.toggle('hidden', tab !== 'poster');
     document.getElementById('view-chart').classList.toggle('hidden', tab !== 'chart');
+    document.getElementById('view-learn').classList.toggle('hidden', tab !== 'learn');
     document.getElementById('view-game').classList.toggle('hidden', tab !== 'game');
     if (tab === 'poster') {
       renderPoster();
       if (!posterInited) { posterInited = true; requestAnimationFrame(() => fitPosterToStage()); }
     }
     if (tab === 'chart') renderChart();
+    if (tab === 'learn') renderLearn();
     if (tab === 'game') {
       if (!gameInited) { gameInited = true; initGameTab(); }
       requestAnimationFrame(() => resizeGameCanvas());
@@ -3158,7 +3811,10 @@
   document.getElementById('tab-lookup').onclick = () => switchTab('lookup');
   document.getElementById('tab-poster').onclick = () => switchTab('poster');
   document.getElementById('tab-chart').onclick = () => switchTab('chart');
+  document.getElementById('tab-learn').onclick = () => switchTab('learn');
   document.getElementById('tab-game').onclick = () => switchTab('game');
+  document.getElementById('learn-v98').onclick = () => { state.learnVersion = '98'; renderLearn(); };
+  document.getElementById('learn-v86').onclick = () => { state.learnVersion = '86'; renderLearn(); };
 
   document.getElementById('poster-v98').onclick = () => {
     state.posterVersion = '98';
