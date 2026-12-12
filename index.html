@@ -184,7 +184,11 @@
   .tianzige::before, .tianzige::after { content: ""; position: absolute; pointer-events: none; }
   .tianzige::before { inset: 0; background: linear-gradient(to right, transparent calc(50% - 0.5px), var(--border) 50%, transparent calc(50% + 0.5px)), linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--border) 50%, transparent calc(50% + 0.5px)); }
   .tianzige::after { inset: 0; background: linear-gradient(45deg, transparent calc(50% - 0.5px), var(--border) 50%, transparent calc(50% + 0.5px)), linear-gradient(-45deg, transparent calc(50% - 0.5px), var(--border) 50%, transparent calc(50% + 0.5px)); opacity: 0.45; }
-  .tianzige .glyph { position: relative; z-index: 1; font-size: 96px; line-height: 1; font-weight: 400; font-family: "PingFang SC", "Songti SC", "Hiragino Sans GB", serif; user-select: all; }
+  .tianzige .glyph { position: relative; z-index: 1; font-size: 96px; line-height: 1; font-weight: 400; font-family: "PingFang SC", "Songti SC", "Hiragino Sans GB", serif; user-select: all; display: flex; align-items: center; justify-content: center; }
+  .tianzige .glyph .hero-glyph-svg { width: 118px; height: 118px; display: block; color: var(--text); }
+  .char-pill .ch { display: flex; align-items: center; justify-content: center; min-height: 28px; }
+  .pill-glyph-svg { width: 22px; height: 22px; display: block; color: currentColor; }
+  .ex-glyph-svg { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; color: currentColor; }
 
   .meta-badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
   .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
@@ -942,7 +946,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.23</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.24</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -963,7 +967,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.23</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.24</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1339,10 +1343,10 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.23';
-  const DATA_URL = './wubi-core.json?v=20';
-  const DATA_BYTES = 913142;
-  const DICT_URL = './wubi-core-dict.json?v=23';
+  const APP_VERSION = 'v1.24';
+  const DATA_URL = './wubi-core.json?v=24';
+  const DATA_BYTES = 913975;
+  const DICT_URL = './wubi-core-dict.json?v=24';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const verEl = document.getElementById('app-ver');
@@ -1901,6 +1905,131 @@
   }
 
   /* =========================================================
+     MISSING-GLYPH / LASTRESORT DETECTOR & VECTOR GLYPH FALLBACK
+     ========================================================= */
+  const HERO_FONT_FAM = '"PingFang SC", "Songti SC", "Hiragino Sans GB", serif';
+  const UI_FONT_FAM = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "SF Pro Text", "Microsoft YaHei", sans-serif';
+  let glyphTestCtx = null;
+  const GLYPH_MISSING_CACHE = Object.create(null);
+  const GLYPH_SENTINEL_CACHE = Object.create(null);
+  const BLOCK_PROBE_PAIRS = [
+    [0x4E00, 0x9FFF, '\u9FFD', '\u9FFE'],
+    [0x3400, 0x4DBF, '\u4DBB', '\u4DBC'],
+    [0x20000, 0x2A6DF, '\u{2A6DD}', '\u{2A6DE}'],
+    [0x2A700, 0x2B73F, '\u{2B737}', '\u{2B738}'],
+    [0x2B740, 0x2B81F, '\u{2B81B}', '\u{2B81C}'],
+    [0x2B820, 0x2CEAF, '\u{2CEA0}', '\u{2CEA1}'],
+    [0x2CEB0, 0x2EBEF, '\u{2EBE0}', '\u{2EBE1}'],
+    [0x30000, 0x3134F, '\u{31348}', '\u{31349}'],
+    [0x31350, 0x323AF, '\u{323A8}', '\u{323A9}'],
+  ];
+
+  function getGlyphBitmapSig(ch, fontFam) {
+    if (!glyphTestCtx) {
+      const c = document.createElement('canvas');
+      c.width = 32; c.height = 32;
+      glyphTestCtx = c.getContext('2d', { willReadFrequently: true });
+    }
+    if (!glyphTestCtx) return 'ok';
+    const ctx = glyphTestCtx;
+    ctx.clearRect(0, 0, 32, 32);
+    ctx.fillStyle = '#000';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.font = `24px ${fontFam}`;
+    ctx.fillText(ch, 16, 17);
+    const data = ctx.getImageData(0, 0, 32, 32).data;
+    let sig = '';
+    let inked = 0;
+    for (let i = 3; i < data.length; i += 16) {
+      let nibble = 0;
+      for (let b = 0; b < 4; b++) {
+        if (data[i + b * 4] >= 40) { nibble |= (1 << b); inked++; }
+      }
+      sig += nibble.toString(16);
+    }
+    return inked < 4 ? '' : sig;
+  }
+
+  function getBlockFallbackSigs(cp, fontFam) {
+    let blockKey = 'global';
+    let pair = null;
+    for (const [lo, hi, p1, p2] of BLOCK_PROBE_PAIRS) {
+      if (cp >= lo && cp <= hi) { blockKey = `${lo.toString(16)}`; pair = [p1, p2]; break; }
+    }
+    const cacheKey = `${fontFam}|${blockKey}`;
+    if (GLYPH_SENTINEL_CACHE[cacheKey]) return GLYPH_SENTINEL_CACHE[cacheKey];
+    const sigs = new Set();
+    const g1 = getGlyphBitmapSig('\u0378', fontFam);
+    const g2 = getGlyphBitmapSig('\u{10FFFD}', fontFam);
+    if (g1) sigs.add(g1);
+    if (g2) sigs.add(g2);
+    if (pair) {
+      const s1 = getGlyphBitmapSig(pair[0], fontFam);
+      const s2 = getGlyphBitmapSig(pair[1], fontFam);
+      // Mathematically proven block-specific LastResort / tofu glyph when two distinct CJK chars render pixel-identical
+      if (s1 && s1 === s2) sigs.add(s1);
+    }
+    GLYPH_SENTINEL_CACHE[cacheKey] = sigs;
+    return sigs;
+  }
+
+  function isFontGlyphMissing(ch, fontFam) {
+    if (!ch) return false;
+    const cp = ch.codePointAt(0);
+    if (cp < 0x2E80) return false;
+    const key = `${fontFam}|${ch}`;
+    if (key in GLYPH_MISSING_CACHE) return GLYPH_MISSING_CACHE[key];
+    const sig = getGlyphBitmapSig(ch, fontFam);
+    let missing = false;
+    if (!sig) {
+      missing = true;
+    } else {
+      const fallbacks = getBlockFallbackSigs(cp, fontFam);
+      if (fallbacks.has(sig)) missing = true;
+    }
+    GLYPH_MISSING_CACHE[key] = missing;
+    return missing;
+  }
+
+  function buildVectorGlyphSvg(data, cls, ch) {
+    if (!data || data.isFiveStrokeDemo || !data.strokes || !data.strokes.length) return '';
+    const paths = data.strokes.map((d, i) => {
+      const tf = (data.transforms && data.transforms[i]) ? ` transform="${data.transforms[i]}"` : '';
+      return `<path d="${d}"${tf} fill="currentColor"/>`;
+    }).join('');
+    return `<svg class="${cls}" viewBox="0 0 200 200" role="img" aria-label="${esc(ch)}">${paths}</svg>`;
+  }
+
+  function applyHeroVectorGlyph(ch, data) {
+    const heroEl = document.getElementById('hero-glyph');
+    if (!heroEl || state.selectedChar !== ch) return;
+    if (!isFontGlyphMissing(ch, HERO_FONT_FAM)) return;
+    const svg = buildVectorGlyphSvg(data, 'hero-glyph-svg', ch);
+    if (svg) {
+      heroEl.innerHTML = svg;
+      heroEl.title = `${ch}（当前设备字体缺字，已自动使用矢量字形补全）`;
+    }
+  }
+
+  function upgradeMissingGlyphNodes(container, selector, cls, fontFam) {
+    if (!container) return;
+    const nodes = Array.from(container.querySelectorAll(selector));
+    for (const el of nodes) {
+      const ch = el.dataset.glyphChar;
+      if (!ch || !isFontGlyphMissing(ch, fontFam)) continue;
+      getStrokeAnimData(ch).then(data => {
+        if (!el.isConnected || el.dataset.glyphChar !== ch) return;
+        const svg = buildVectorGlyphSvg(data, cls, ch);
+        if (svg) {
+          el.innerHTML = svg;
+          if (!el.title) el.title = `${ch}（矢量字形补全）`;
+        }
+      });
+    }
+  }
+
+  /* =========================================================
      STROKE-BY-STROKE HANDWRITING ANIMATION ENGINE
      ========================================================= */
   const STROKE_ANIM_SHARDS = Object.create(null);
@@ -1952,7 +2081,7 @@
     if (cp < 0x2E80) return null;
     const hex = (cp & 63).toString(16).padStart(2, '0');
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetch(`${STROKE_SHARD_BASE}${hex}.json?v=22`, { cache: 'default' })
+      STROKE_ANIM_SHARDS[hex] = fetch(`${STROKE_SHARD_BASE}${hex}.json?v=24`, { cache: 'default' })
         .then(r => (r.ok ? r.json() : {}))
         .catch(() => ({}));
     }
@@ -2212,6 +2341,7 @@
     const data = await getStrokeAnimData(ch);
     if (myReq !== strokeAnimReqId || state.selectedChar !== ch) return;
     if (!data || !data.strokes || !data.strokes.length) return;
+    applyHeroVectorGlyph(ch, data);
 
     const { strokes, medians, transforms, isComposed, isFiveStrokeDemo, strokeLabels } = data;
     strokeAnimState.ch = ch;
@@ -2303,7 +2433,9 @@
     const cpHex = 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
     const strokeSeq = STROKES[ch] || '';
 
-    document.getElementById('hero-glyph').textContent = ch;
+    const heroEl = document.getElementById('hero-glyph');
+    heroEl.textContent = ch;
+    heroEl.title = '';
     renderDictInfo(ch);
     const badges = [`<span class="badge">${cpHex}</span>`];
     if (strokeSeq) badges.push(`<span class="badge">${strokeSeq.length} 画</span>`);
@@ -2576,7 +2708,7 @@
     const renderExSpans = (ex, batch, fallback) => {
       const chars = Array.from(ex || '');
       if (!chars.length) return esc(fallback || '');
-      return chars.map(c => `<span class="ki-ex-ch" data-pick-batch="${esc(batch)}" data-pick-char="${esc(c)}" title="查看「${esc(c)}」拆解">${esc(c)}</span>`).join('');
+      return chars.map(c => `<span class="ki-ex-ch" data-pick-batch="${esc(batch)}" data-pick-char="${esc(c)}" data-glyph-char="${esc(c)}" title="查看「${esc(c)}」拆解">${esc(c)}</span>`).join('');
     };
 
     if (is98) {
@@ -2639,6 +2771,7 @@
         handleInput();
       };
     });
+    upgradeMissingGlyphNodes(el, '.ki-ex-ch[data-glyph-char]', 'ex-glyph-svg', UI_FONT_FAM);
   }
 
   function renderReverse(codeRaw) {
@@ -2685,7 +2818,7 @@
       const isAct = ch === state.selectedChar;
       return `<button type="button" class="char-pill ${isAct ? 'active' : ''}" data-idx="${idx}">
         ${isDiff ? '<span class="diff-dot" title="98/86 编码不同"></span>' : ''}
-        <div class="ch">${esc(ch)}</div>
+        <div class="ch" data-glyph-char="${esc(ch)}">${esc(ch)}</div>
         <div class="cd">${esc(c98 || c86 || '----')}</div>
       </button>`;
     }).join('');
@@ -2695,6 +2828,7 @@
         state.selectedChar = ch; renderRibbon(); renderDetail(ch);
       };
     });
+    upgradeMissingGlyphNodes(ribbon, '.ch[data-glyph-char]', 'pill-glyph-svg', UI_FONT_FAM);
   }
 
   const EXT_SHARDS_PROMISES = Object.create(null);
@@ -6965,6 +7099,8 @@
           renderDictInfo(state.selectedChar);
           if (!strokeAnimState.strokes.length || strokeAnimState.isFiveStrokeDemo) initStrokeAnimForChar(state.selectedChar);
         }
+        upgradeMissingGlyphNodes(document.getElementById('ribbon'), '.ch[data-glyph-char]', 'pill-glyph-svg', UI_FONT_FAM);
+        upgradeMissingGlyphNodes(document.getElementById('key-inspector'), '.ki-ex-ch[data-glyph-char]', 'ex-glyph-svg', UI_FONT_FAM);
       })
       .catch(() => {});
   }
