@@ -865,6 +865,17 @@
     font-size: 11px; font-weight: 700; color: var(--text-3);
     margin-bottom: 3px; display: block;
   }
+  .hero-ext-links {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; padding-top: 7px;
+    border-top: 1px dashed var(--border);
+  }
+  .hero-ext-link {
+    display: inline-flex; align-items: center; gap: 2px;
+    font-size: 11px; font-weight: 600; color: var(--accent); text-decoration: none;
+    padding: 2px 7px; border-radius: 6px; background: var(--surface);
+    border: 1px solid var(--border); transition: border-color .12s, background .12s;
+  }
+  .hero-ext-link:hover { border-color: var(--accent); background: var(--accent-soft); }
 
   /* =========================================================
      VIEW 4: WUBI KNOWLEDGE LEARNING (五笔知识学习)
@@ -991,7 +1002,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.32</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.33</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1012,7 +1023,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.32</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.33</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1388,7 +1399,7 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.32';
+  const APP_VERSION = 'v1.33';
   const DATA_URL = './wubi-core.json?v=32';
   const DATA_BYTES = 913927;
   const DICT_URL = './wubi-core-dict.json?v=32';
@@ -1972,12 +1983,27 @@
     return out;
   }
 
+  function renderExtDictLinks(ch) {
+    if (!ch || ch === ROOT_PH) return '';
+    const enc = encodeURIComponent(ch);
+    const items = [
+      ['汉典', `https://www.zdic.net/hans/${enc}`],
+      ['字统网', `https://zi.tools/zi/${enc}`],
+      ['百度汉语', `https://hanyu.baidu.com/s?wd=${enc}`],
+      ['维基词典', `https://zh.wiktionary.org/wiki/${enc}`],
+    ];
+    return `<div class="hero-ext-links">${items.map(([name, url]) =>
+      `<a class="hero-ext-link" href="${url}" target="_blank" rel="noopener noreferrer" title="在${name}查看「${esc(ch)}」详解">${name} ↗</a>`
+    ).join('')}</div>`;
+  }
+
   function renderDictInfo(ch) {
     const pyEl = document.getElementById('hero-pinyin');
     const defEl = document.getElementById('hero-def');
     const py = PINYIN[ch] || '';
     const df = CHAR_DEF[ch] || '';
     const metaDef = !df ? formatMetaDef(ch, CHAR_META[ch]) : '';
+    const extLinksHtml = renderExtDictLinks(ch);
     if (pyEl) {
       if (py) {
         pyEl.textContent = py;
@@ -1989,21 +2015,24 @@
     }
     if (defEl) {
       if (df) {
-        defEl.innerHTML = `<span class="hero-def-label">简明释义</span>${escWithRareGlyphSpans(df)}`;
+        defEl.innerHTML = `<span class="hero-def-label">简明释义</span>${escWithRareGlyphSpans(df)}${extLinksHtml}`;
         defEl.classList.remove('hidden');
         upgradeMissingGlyphNodes(defEl, '.def-rare-ch[data-glyph-char]', 'def-glyph-svg', UI_FONT_FAM);
       } else if (metaDef) {
-        defEl.innerHTML = `<span class="hero-def-label">字源与构字</span>${escWithRareGlyphSpans(metaDef)}`;
+        defEl.innerHTML = `<span class="hero-def-label">字源与构字</span>${escWithRareGlyphSpans(metaDef)}${extLinksHtml}`;
         defEl.classList.remove('hidden');
         upgradeMissingGlyphNodes(defEl, '.def-rare-ch[data-glyph-char]', 'def-glyph-svg', UI_FONT_FAM);
       } else if (DICT_URL && coreDictStatus === 'loading') {
-        defEl.innerHTML = `<span class="hero-def-label">简明释义</span><span style="color:var(--text-3);">正在加载拼音与释义…</span>`;
+        defEl.innerHTML = `<span class="hero-def-label">简明释义</span><span style="color:var(--text-3);">正在加载拼音与释义…</span>${extLinksHtml}`;
         defEl.classList.remove('hidden');
       } else if (DICT_URL && coreDictStatus === 'failed') {
-        defEl.innerHTML = `<span class="hero-def-label">简明释义</span><button type="button" class="copy-mini" id="btn-retry-dict">网络波动，点此重新加载拼音与释义</button>`;
+        defEl.innerHTML = `<span class="hero-def-label">简明释义</span><button type="button" class="copy-mini" id="btn-retry-dict">网络波动，点此重新加载拼音与释义</button>${extLinksHtml}`;
         defEl.classList.remove('hidden');
         const rb = document.getElementById('btn-retry-dict');
         if (rb) rb.onclick = () => loadCoreDict();
+      } else if (extLinksHtml) {
+        defEl.innerHTML = `<span class="hero-def-label">外部详查</span>${extLinksHtml}`;
+        defEl.classList.remove('hidden');
       } else {
         defEl.innerHTML = '';
         defEl.classList.add('hidden');
