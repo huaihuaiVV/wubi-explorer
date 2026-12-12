@@ -1807,37 +1807,79 @@
     renderKeyInspector();
   }
 
+  let KEY_ROOTS_86_VEC = null;
+  function ensureKeyRoots86Vec() {
+    if (KEY_ROOTS_86_VEC) return;
+    KEY_ROOTS_86_VEC = Object.create(null);
+    const byKey = Object.create(null);
+    for (const [ch, vf] of Object.entries(D86_FULL)) {
+      const code = vf.code, enc = vf.enc;
+      if (!code || !enc) continue;
+      for (let i = 0; i < code.length && i * 2 + 1 < enc.length; i++) {
+        const k = code[i].toUpperCase();
+        const rid = RID_LIST_86[parseInt(enc.slice(i * 2, i * 2 + 2), 36)];
+        if (!rid || !SVGS86[rid]) continue;
+        if (!byKey[k]) byKey[k] = Object.create(null);
+        if (!byKey[k][rid]) byKey[k][rid] = { rid, count: 0, ex: [] };
+        byKey[k][rid].count++;
+        if (byKey[k][rid].ex.length < 5 && !byKey[k][rid].ex.includes(ch)) byKey[k][rid].ex.push(ch);
+      }
+    }
+    for (const [k, map] of Object.entries(byKey)) {
+      KEY_ROOTS_86_VEC[k] = Object.values(map)
+        .sort((a, b) => b.count - a.count)
+        .map(item => ({ rid: item.rid, ex: item.ex.join('') }));
+    }
+  }
+
   function renderKeyInspector() {
     const el = document.getElementById('key-inspector');
     const k = state.inspectedKey;
     if (!k || k === 'Z') { el.classList.add('hidden'); return; }
     el.classList.remove('hidden');
     const m = KEYS_META[k];
+    const is98 = state.kbVersion === '98';
     const h86 = ROOTS86[k.toLowerCase()]?.hint || '';
-    const rids = KEY_ROOTS_98[k] || [];
-    const rootsHtml = rids.map(rid => {
-      const ex = ROOT_EX_98[rid] || '';
-      const firstCh = ex ? Array.from(ex)[0] : '';
-      return `<div class="ki-root-item" ${firstCh ? `data-pick-char="${esc(firstCh)}"` : ''} title="点击查例字：${esc(ex)}">
-        ${svgForRoot98(rid)}
-        <div class="ex">${esc(ex || rid)}</div>
-      </div>`;
-    }).join('');
+    let rootsHtml = '';
+    let rootCount = 0;
+
+    if (is98) {
+      const rids = KEY_ROOTS_98[k] || [];
+      rootCount = rids.length;
+      rootsHtml = rids.map(rid => {
+        const ex = ROOT_EX_98[rid] || '';
+        const firstCh = ex ? Array.from(ex)[0] : '';
+        return `<div class="ki-root-item" ${firstCh ? `data-pick-char="${esc(firstCh)}"` : ''} title="点击查例字：${esc(ex)}">
+          ${svgForRoot98(rid, k)}
+          <div class="ex">${esc(ex || rid)}</div>
+        </div>`;
+      }).join('');
+    } else {
+      ensureKeyRoots86Vec();
+      const items86 = KEY_ROOTS_86_VEC[k] || [];
+      rootCount = items86.length;
+      rootsHtml = items86.map(item => {
+        const firstCh = item.ex ? Array.from(item.ex)[0] : '';
+        return `<div class="ki-root-item" ${firstCh ? `data-pick-char="${esc(firstCh)}"` : ''} title="点击查例字：${esc(item.ex)}">
+          ${svgForRoot86(item.rid, k)}
+          <div class="ex">${esc(item.ex || item.rid)}</div>
+        </div>`;
+      }).join('');
+    }
 
     el.innerHTML = `
       <div class="ki-head">
         <div class="ki-title">
           <span class="keycap ${zoneClass(k)}" style="width:28px;height:28px;font-size:14px;">${k}</span>
           <span>${k} 键（${m.pos} ${ZONE_NAMES[m.zone]}）</span>
+          <span class="ver-pill ${is98 ? 'v98' : 'v86'}">${is98 ? '98 版' : '86 版'}</span>
         </div>
         <button class="copy-mini" id="close-ki" type="button">收起</button>
       </div>
       <div class="ki-hint" style="margin-bottom:10px;">
-        <strong>98 版口诀：</strong>${esc(m.hint98)}
-        <span style="margin:0 8px;opacity:.4;">|</span>
-        <strong>86 版口诀：</strong>${esc(h86)}
+        <strong>${is98 ? '98 版口诀：' : '86 版口诀：'}</strong>${esc(is98 ? m.hint98 : h86)}
       </div>
-      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">98 版该键全部矢量码元（共 ${rids.length} 个，点击可看例字拆解）：</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">${is98 ? '98 版该键全部矢量码元' : '86 版该键全部矢量字根'}（共 ${rootCount} 个，点击可看例字拆解）：</div>
       <div class="ki-roots">${rootsHtml}</div>
     `;
     document.getElementById('close-ki').onclick = () => { state.inspectedKey = null; renderKeyboard(); };
