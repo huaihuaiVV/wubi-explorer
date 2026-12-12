@@ -1160,8 +1160,8 @@
 <script id="wubi-dict" type="application/json"></script>
 <script>
 (async () => {
-  const DATA_URL = './wubi-data.json?v=11';
-  const DATA_BYTES = 5712026;
+  const DATA_URL = './wubi-data.json?v=12';
+  const DATA_BYTES = 6079919;
   const DICT_URL = './wubi-dict.json?v=11';
 
   const bootEl = document.getElementById('boot-loader');
@@ -1306,6 +1306,13 @@
   })();
   const C86 = parseKV(RAW.c86);
   const STROKES = parseKV(RAW.strokes);
+  const STRUCT_MAP = Object.create(null);
+  if (RAW.structs && typeof RAW.structs === 'object') {
+    for (const [k, s] of Object.entries(RAW.structs)) {
+      if (typeof s !== 'string') continue;
+      for (const ch of s) STRUCT_MAP[ch] = k;
+    }
+  }
   let PINYIN = Object.create(null);
   let CHAR_DEF = Object.create(null);
   (function initInlineDict() {
@@ -1428,8 +1435,20 @@
   };
 
   const STROKE_MAP = { h: ['一', '横', 1], v: ['丨', '竖', 2], l: ['丿', '撇', 3], d: ['丶', '捺/点', 4], f: ['乛', '折', 5] };
-  const STRUCT_CN = { 'left-right': '左右结构', 'top-bottom': '上下结构', 'mixed': '杂合结构', 'complex': '杂合结构', 'single': '单体/独体', 'enclosed': '包围/杂合' };
-  const STRUCT_WUBI_NORM = { 'left-right': '左右型', 'top-bottom': '上下型', 'mixed': '杂合型', 'complex': '杂合型', 'enclosed': '杂合型', 'single': '单体/独体' };
+  const STRUCT_CN = {
+    lr: '左右结构', lcr: '左中右结构', tb: '上下结构', tmb: '上中下结构',
+    en: '全包围结构', se: '半包围结构', cx: '杂合结构', sg: '独体字',
+    'left-right': '左右结构', 'top-bottom': '上下结构', 'mixed': '杂合结构',
+    'complex': '杂合结构', 'single': '独体字', 'enclosure': '全包围结构',
+    'enclosed': '全包围结构', 'semi-enclosure': '半包围结构'
+  };
+  const STRUCT_WUBI_NORM = {
+    lr: '左右型', lcr: '左右型', tb: '上下型', tmb: '上下型',
+    en: '杂合型', se: '杂合型', cx: '杂合型', sg: '杂合型',
+    'left-right': '左右型', 'top-bottom': '上下型', 'mixed': '杂合型',
+    'complex': '杂合型', 'single': '杂合型', 'enclosure': '杂合型',
+    'enclosed': '杂合型', 'semi-enclosure': '杂合型'
+  };
 
   const state = {
     chars: [], selectedChar: '养', kbVersion: '98', inspectedKey: null,
@@ -1646,26 +1665,23 @@
     const badges = [`<span class="badge">${cpHex}</span>`];
     if (strokeSeq) badges.push(`<span class="badge">${strokeSeq.length} 画</span>`);
 
-    // Prefer exact Wubi recognition-code shape when present, and explain if it differs from traditional structure
+    // Always display both traditional structure and Wubi shape; prefer exact recognition-code shape when present
     const r98Key = (d98 && d98.steps.length >= 2 && RECOG_RIDS_98[d98.steps[d98.steps.length - 1].id]) ? d98.steps[d98.steps.length - 1].key : '';
     const r86Key = (d86 && d86.steps.length >= 2 && d86.steps[d86.steps.length - 1].isRecog) ? d86.steps[d86.steps.length - 1].key : '';
     const rInfo = RECOG_MAP[r98Key || r86Key] || '';
-    const wubiShape = rInfo ? (rInfo.split('·')[1] || '').trim() + '型' : '';
-    const tradKey = (d86 && d86.struct) ? d86.struct : '';
-    const tradLabel = tradKey ? (STRUCT_CN[tradKey] || '') : '';
-    const tradNorm = tradKey ? (STRUCT_WUBI_NORM[tradKey] || '') : '';
+    const wubiFromRecog = rInfo ? (rInfo.split('·')[1] || '').trim() + '型' : '';
+    const tradKey = STRUCT_MAP[ch] || ((d86 && d86.struct) ? d86.struct : '') || 'sg';
+    const tradLabel = STRUCT_CN[tradKey] || '独体字';
+    const tradNorm = STRUCT_WUBI_NORM[tradKey] || '杂合型';
+    const wubiShape = wubiFromRecog || tradNorm;
     let structTipHtml = '';
-    if (tradLabel) {
-      badges.push(`<span class="badge" title="传统汉字字形结构">传统：${tradLabel}</span>`);
-    }
-    if (wubiShape) {
-      badges.push(`<span class="badge" title="按五笔识别码规则判定的字型">五笔：${wubiShape}</span>`);
-      if (tradLabel && tradNorm && tradNorm !== wubiShape) {
-        const reason = wubiShape === '杂合型'
-          ? '因连笔/交叉/包围关系判定为「杂合型」取识别码'
-          : `按字根排布判定为「${wubiShape}」取识别码`;
-        structTipHtml = `<div style="width:100%;margin-top:4px;font-size:11.5px;line-height:1.45;color:var(--text-3);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:5px 8px;text-align:left;">注：传统为「${esc(tradLabel)}」，五笔${esc(reason)}。</div>`;
-      }
+    badges.push(`<span class="badge" title="传统汉字字形结构">传统：${tradLabel}</span>`);
+    badges.push(`<span class="badge" title="${wubiFromRecog ? '按五笔识别码规则判定的字型' : '按五笔三种字型规则（左右/上下/杂合）判定'}">五笔：${wubiShape}</span>`);
+    if (wubiFromRecog && tradLabel && tradNorm && tradNorm !== wubiFromRecog) {
+      const reason = wubiFromRecog === '杂合型'
+        ? '因连笔/交叉/包围关系判定为「杂合型」取识别码'
+        : `按字根排布判定为「${wubiFromRecog}」取识别码`;
+      structTipHtml = `<div style="width:100%;margin-top:4px;font-size:11.5px;line-height:1.45;color:var(--text-3);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:5px 8px;text-align:left;">注：传统为「${esc(tradLabel)}」，五笔${esc(reason)}。</div>`;
     }
     if (c98 && c86) badges.push(c98 === c86 ? '<span class="badge same">98 / 86 编码一致</span>' : '<span class="badge diff">98 / 86 有差异</span>');
     document.getElementById('hero-badges').innerHTML = badges.join('') + structTipHtml;
