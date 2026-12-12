@@ -946,7 +946,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.24</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.25</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -967,7 +967,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.24</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.25</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1343,7 +1343,7 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.24';
+  const APP_VERSION = 'v1.25';
   const DATA_URL = './wubi-core.json?v=24';
   const DATA_BYTES = 913975;
   const DICT_URL = './wubi-core-dict.json?v=24';
@@ -1508,6 +1508,17 @@
   let CHAR_DEF = Object.create(null);
   let CHAR_META = Object.create(null);
   let CHAR_IDS = Object.create(null);
+  let coreDictStatus = 'idle'; // 'idle' | 'loading' | 'loaded' | 'failed'
+  async function fetchJsonRetry(url, tries = 3) {
+    for (let i = 0; i < tries; i++) {
+      try {
+        const r = await fetch(url, { cache: 'default' });
+        if (r && r.ok) return await r.json();
+      } catch (_) {}
+      if (i + 1 < tries) await new Promise(res => setTimeout(res, 600 * (i + 1)));
+    }
+    return null;
+  }
   (function initInlineDict() {
     const el = document.getElementById('wubi-dict');
     const txt = el ? el.textContent.trim() : '';
@@ -1518,6 +1529,7 @@
         CHAR_DEF = parseKV(d.def);
         CHAR_META = parseKV(d.meta);
         CHAR_IDS = parseKV(d.ids);
+        coreDictStatus = 'loaded';
       } catch (_) {}
     }
   })();
@@ -1897,6 +1909,14 @@
       } else if (metaDef) {
         defEl.innerHTML = `<span class="hero-def-label">字源与构字</span>${esc(metaDef)}`;
         defEl.classList.remove('hidden');
+      } else if (DICT_URL && coreDictStatus === 'loading') {
+        defEl.innerHTML = `<span class="hero-def-label">简明释义</span><span style="color:var(--text-3);">正在加载拼音与释义…</span>`;
+        defEl.classList.remove('hidden');
+      } else if (DICT_URL && coreDictStatus === 'failed') {
+        defEl.innerHTML = `<span class="hero-def-label">简明释义</span><button type="button" class="copy-mini" id="btn-retry-dict">网络波动，点此重新加载拼音与释义</button>`;
+        defEl.classList.remove('hidden');
+        const rb = document.getElementById('btn-retry-dict');
+        if (rb) rb.onclick = () => loadCoreDict();
       } else {
         defEl.innerHTML = '';
         defEl.classList.add('hidden');
@@ -2081,9 +2101,10 @@
     if (cp < 0x2E80) return null;
     const hex = (cp & 63).toString(16).padStart(2, '0');
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetch(`${STROKE_SHARD_BASE}${hex}.json?v=24`, { cache: 'default' })
-        .then(r => (r.ok ? r.json() : {}))
-        .catch(() => ({}));
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=24`, 3).then(obj => {
+        if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
+        return obj;
+      });
     }
     const shard = await STROKE_ANIM_SHARDS[hex];
     return shard ? (shard[ch] || null) : null;
@@ -2889,13 +2910,15 @@
     if (!needed.size) return false;
     const promises = Array.from(needed).map(hex => {
       if (!EXT_SHARDS_PROMISES[hex]) {
-        EXT_SHARDS_PROMISES[hex] = fetch(`${EXT_SHARD_BASE}${hex}.json?v=23`, { cache: 'default' })
-          .then(r => (r.ok ? r.json() : null))
+        EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=23`, 3)
           .then(obj => {
-            if (obj) mergeExtShardData(obj);
-            EXT_SHARDS_DONE[hex] = true;
-          })
-          .catch(() => { EXT_SHARDS_DONE[hex] = true; });
+            if (obj) {
+              mergeExtShardData(obj);
+              EXT_SHARDS_DONE[hex] = true;
+            } else {
+              delete EXT_SHARDS_PROMISES[hex];
+            }
+          });
       }
       return EXT_SHARDS_PROMISES[hex];
     });
@@ -7079,30 +7102,39 @@
     resizeGameCanvas();
   }
 
+  function loadCoreDict() {
+    if (!DICT_URL || coreDictStatus === 'loaded') return;
+    coreDictStatus = 'loading';
+    if (state.selectedChar) renderDictInfo(state.selectedChar);
+    fetchJsonRetry(DICT_URL, 3).then(d => {
+      if (!d) {
+        coreDictStatus = 'failed';
+        if (state.selectedChar) renderDictInfo(state.selectedChar);
+        return;
+      }
+      coreDictStatus = 'loaded';
+      mergeKVInto(PINYIN, d.py);
+      mergeKVInto(CHAR_DEF, d.def);
+      mergeKVInto(CHAR_META, d.meta);
+      mergeKVInto(CHAR_IDS, d.ids);
+      if (state.selectedChar) {
+        renderDictInfo(state.selectedChar);
+        if (!strokeAnimState.strokes.length || strokeAnimState.isFiveStrokeDemo) initStrokeAnimForChar(state.selectedChar);
+      }
+      upgradeMissingGlyphNodes(document.getElementById('ribbon'), '.ch[data-glyph-char]', 'pill-glyph-svg', UI_FONT_FAM);
+      upgradeMissingGlyphNodes(document.getElementById('key-inspector'), '.ki-ex-ch[data-glyph-char]', 'ex-glyph-svg', UI_FONT_FAM);
+    });
+  }
+
   handleInput();
   setBootProgress(100, '字库加载完成', '已就绪 · 支持离线使用', '0 秒');
   if (bootEl) {
     bootEl.classList.add('done');
     setTimeout(() => bootEl.remove(), 350);
   }
-  // Background lazy-load core pinyin & definitions in PWA mode (0ms impact on first paint)
-  if (DICT_URL) {
-    fetch(DICT_URL, { cache: 'default' })
-      .then(r => (r.ok ? r.json() : null))
-      .then(d => {
-        if (!d) return;
-        mergeKVInto(PINYIN, d.py);
-        mergeKVInto(CHAR_DEF, d.def);
-        mergeKVInto(CHAR_META, d.meta);
-        mergeKVInto(CHAR_IDS, d.ids);
-        if (state.selectedChar) {
-          renderDictInfo(state.selectedChar);
-          if (!strokeAnimState.strokes.length || strokeAnimState.isFiveStrokeDemo) initStrokeAnimForChar(state.selectedChar);
-        }
-        upgradeMissingGlyphNodes(document.getElementById('ribbon'), '.ch[data-glyph-char]', 'pill-glyph-svg', UI_FONT_FAM);
-        upgradeMissingGlyphNodes(document.getElementById('key-inspector'), '.ki-ex-ch[data-glyph-char]', 'ex-glyph-svg', UI_FONT_FAM);
-      })
-      .catch(() => {});
+  // Background lazy-load core pinyin & definitions in PWA mode (0ms impact on first paint, with auto-retry)
+  if (DICT_URL && coreDictStatus !== 'loaded') {
+    loadCoreDict();
   }
   // Register Service Worker AFTER core boot completes so it never competes with initial download bandwidth
   if (DATA_URL && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
