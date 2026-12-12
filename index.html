@@ -942,7 +942,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.22</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.23</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -963,7 +963,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.22</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.23</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1339,10 +1339,10 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.22';
+  const APP_VERSION = 'v1.23';
   const DATA_URL = './wubi-core.json?v=20';
   const DATA_BYTES = 913142;
-  const DICT_URL = './wubi-core-dict.json?v=20';
+  const DICT_URL = './wubi-core-dict.json?v=23';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const verEl = document.getElementById('app-ver');
@@ -1503,6 +1503,7 @@
   let PINYIN = Object.create(null);
   let CHAR_DEF = Object.create(null);
   let CHAR_META = Object.create(null);
+  let CHAR_IDS = Object.create(null);
   (function initInlineDict() {
     const el = document.getElementById('wubi-dict');
     const txt = el ? el.textContent.trim() : '';
@@ -1512,6 +1513,7 @@
         PINYIN = parseKV(d.py);
         CHAR_DEF = parseKV(d.def);
         CHAR_META = parseKV(d.meta);
+        CHAR_IDS = parseKV(d.ids);
       } catch (_) {}
     }
   })();
@@ -1906,7 +1908,7 @@
   let STROKE_ANIM_ALL_PROMISE = null;
   let strokeAnimReqId = 0;
   let strokeAnimState = {
-    ch: '', strokes: [], medians: [], transforms: [], isComposed: false, idx: 0, playing: false,
+    ch: '', strokes: [], medians: [], transforms: [], isComposed: false, isFiveStrokeDemo: false, strokeLabels: [], idx: 0, playing: false,
     speed: 1, rafId: 0, timerId: 0
   };
   const SA_SPEEDS = [0.6, 1, 1.6];
@@ -1958,56 +1960,112 @@
     return shard ? (shard[ch] || null) : null;
   }
 
-  const IDS_BOXES = {
-    '⿰': [[6, 8, 92, 184], [100, 8, 94, 184]],
-    '⿲': [[4, 10, 62, 180], [69, 10, 62, 180], [134, 10, 62, 180]],
-    '⿱': [[12, 4, 176, 92], [12, 100, 176, 94]],
-    '⿳': [[12, 4, 176, 62], [12, 69, 176, 62], [12, 134, 176, 62]],
-    '⿴': [[8, 8, 184, 184], [48, 48, 104, 104]],
-    '⿸': [[8, 8, 184, 184], [62, 60, 126, 128]],
-    '⿹': [[8, 8, 184, 184], [16, 60, 126, 128]],
-    '⿺': [[8, 12, 184, 178], [60, 12, 128, 136]],
-    '⿵': [[10, 8, 180, 184], [46, 56, 108, 128]],
-    '⿶': [[10, 12, 180, 178], [46, 14, 108, 126]],
-    '⿷': [[10, 8, 180, 184], [58, 40, 128, 120]],
-    '⿻': [[10, 10, 180, 180], [10, 10, 180, 180]],
+  const IDS_NORM_BOXES = {
+    '⿰': [[0.02, 0.03, 0.47, 0.94], [0.51, 0.03, 0.47, 0.94]],
+    '⿲': [[0.01, 0.04, 0.31, 0.92], [0.345, 0.04, 0.31, 0.92], [0.68, 0.04, 0.31, 0.92]],
+    '⿱': [[0.04, 0.02, 0.92, 0.47], [0.04, 0.51, 0.92, 0.47]],
+    '⿳': [[0.04, 0.01, 0.92, 0.31], [0.04, 0.345, 0.92, 0.31], [0.04, 0.68, 0.92, 0.31]],
+    '⿴': [[0.03, 0.03, 0.94, 0.94], [0.24, 0.24, 0.52, 0.52]],
+    '⿸': [[0.03, 0.03, 0.94, 0.94], [0.31, 0.30, 0.63, 0.64]],
+    '⿹': [[0.03, 0.03, 0.94, 0.94], [0.08, 0.30, 0.63, 0.64]],
+    '⿺': [[0.03, 0.05, 0.94, 0.90], [0.30, 0.05, 0.64, 0.68]],
+    '⿵': [[0.04, 0.03, 0.92, 0.94], [0.23, 0.28, 0.54, 0.64]],
+    '⿶': [[0.04, 0.05, 0.92, 0.90], [0.23, 0.06, 0.54, 0.63]],
+    '⿷': [[0.04, 0.03, 0.92, 0.94], [0.29, 0.20, 0.64, 0.60]],
+    '⿻': [[0.04, 0.04, 0.92, 0.92], [0.04, 0.04, 0.92, 0.92]],
   };
 
+  const FIVE_STROKE_PATHS = {
+    h: ['M30,100 Q100,96 170,98', '30,100 100,97 170,98', '横'],
+    v: ['M100,28 L100,172', '100,28 100,100 100,172', '竖'],
+    l: ['M138,34 Q108,108 52,166', '138,34 106,104 52,166', '撇'],
+    d: ['M56,42 Q108,112 162,162', '56,42 108,110 162,162', '捺 / 点'],
+    f: ['M44,56 L146,56 Q142,118 134,164 L112,146', '44,56 146,56 138,130 134,164 112,146', '折'],
+  };
+
+  function parseIDSToLeaves(expr, box) {
+    const toks = Array.from(expr || '');
+    let pos = 0;
+    const leaves = [];
+    function walk(curBox) {
+      if (pos >= toks.length) return false;
+      const t = toks[pos++];
+      const subRatios = IDS_NORM_BOXES[t];
+      if (!subRatios) {
+        leaves.push({ ch: t, box: curBox });
+        return true;
+      }
+      const [px, py, pw, ph] = curBox;
+      const childBoxes = subRatios.map(([rx, ry, rw, rh]) => [px + rx * pw, py + ry * ph, rw * pw, rh * ph]);
+      const childLeafGroups = [];
+      for (let i = 0; i < childBoxes.length; i++) {
+        const before = leaves.length;
+        if (!walk(childBoxes[i])) return false;
+        childLeafGroups.push(leaves.splice(before));
+      }
+      // For ⿺ with 辶/廴 outer surround, write inner part first and 辶/廴 last
+      if (t === '⿺' && childLeafGroups[0].length === 1 && (childLeafGroups[0][0].ch === '辶' || childLeafGroups[0][0].ch === '廴')) {
+        leaves.push(...childLeafGroups[1], ...childLeafGroups[0]);
+      } else {
+        for (const g of childLeafGroups) leaves.push(...g);
+      }
+      return true;
+    }
+    if (!walk(box) || pos !== toks.length || !leaves.length) return null;
+    return leaves;
+  }
+
   async function getStrokeAnimData(ch) {
+    // Tier 1: Direct exact calligraphic vector (9,597 chars incl. all 184 main roots & 𰻝/𰻞/朙/㐂/𡗗)
     const direct = await getStrokeAnimRaw(ch);
     if (direct && Array.isArray(direct[0]) && direct[0].length) {
-      return { strokes: direct[0], medians: direct[1] || [], transforms: direct[0].map(() => ''), isComposed: false };
+      return { strokes: direct[0], medians: direct[1] || [], transforms: direct[0].map(() => ''), isComposed: false, isFiveStrokeDemo: false, strokeLabels: [] };
     }
-    const rawMeta = CHAR_META[ch];
-    if (!rawMeta) return null;
-    const [, op, partsStr] = rawMeta.split('|');
-    const boxes = IDS_BOXES[op];
-    if (!boxes || !partsStr) return null;
-    const parts = partsStr.split('+');
-    if (parts.length !== boxes.length) return null;
-    if (!parts.every(p => Array.from(p).length === 1)) return null;
-    const compDatas = await Promise.all(parts.map(p => getStrokeAnimRaw(p)));
-    if (!compDatas.every(d => d && Array.isArray(d[0]) && d[0].length)) return null;
-
-    // Order components (write inner before 辶/廴 for ⿺)
-    const order = parts.map((_, i) => i);
-    if (op === '⿺' && (parts[0] === '辶' || parts[0] === '廴')) {
-      order.reverse();
-    }
-    const strokes = [], medians = [], transforms = [];
-    for (const idx of order) {
-      const [bx, by, bw, bh] = boxes[idx];
-      const sx = (bw / 200).toFixed(4);
-      const sy = (bh / 200).toFixed(4);
-      const tf = `translate(${bx},${by}) scale(${sx},${sy})`;
-      const [cs, cm] = compDatas[idx];
-      for (let j = 0; j < cs.length; j++) {
-        strokes.push(cs[j]);
-        medians.push((cm && cm[j]) || '');
-        transforms.push(tf);
+    // Tier 2: Recursive IDS tree calligraphic composer (+76,708 Ext A-H chars incl. 𠏎=⿱合⿰口年, 𠺈=⿰口⿱艹年, 𡒛, 𢆡)
+    let idsExpr = CHAR_IDS[ch] || '';
+    if (!idsExpr && CHAR_META[ch]) {
+      const [, op, partsStr] = CHAR_META[ch].split('|');
+      if (op && IDS_NORM_BOXES[op] && partsStr) {
+        const ps = partsStr.split('+');
+        if (ps.length === IDS_NORM_BOXES[op].length && ps.every(p => Array.from(p).length === 1)) {
+          idsExpr = op + ps.join('');
+        }
       }
     }
-    return { strokes, medians, transforms, isComposed: true };
+    if (idsExpr) {
+      const leaves = parseIDSToLeaves(idsExpr, [4, 4, 192, 192]);
+      if (leaves && leaves.length) {
+        const compDatas = await Promise.all(leaves.map(lf => getStrokeAnimRaw(lf.ch)));
+        if (compDatas.every(d => d && Array.isArray(d[0]) && d[0].length)) {
+          const strokes = [], medians = [], transforms = [];
+          for (let i = 0; i < leaves.length; i++) {
+            const [bx, by, bw, bh] = leaves[i].box;
+            const tf = `translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${(bw / 200).toFixed(4)},${(bh / 200).toFixed(4)})`;
+            const [cs, cm] = compDatas[i];
+            for (let j = 0; j < cs.length; j++) {
+              strokes.push(cs[j]);
+              medians.push((cm && cm[j]) || '');
+              transforms.push(tf);
+            }
+          }
+          return { strokes, medians, transforms, isComposed: true, isFiveStrokeDemo: false, strokeLabels: [] };
+        }
+      }
+    }
+    // Tier 3: Universal 5-stroke demonstration fallback for any remaining char that has STROKES[ch]
+    const seq = STROKES[ch] || '';
+    if (seq) {
+      const strokes = [], medians = [], transforms = [], strokeLabels = [];
+      for (const s of Array.from(seq)) {
+        const p = FIVE_STROKE_PATHS[s] || FIVE_STROKE_PATHS.h;
+        strokes.push(p[0]);
+        medians.push(p[1]);
+        transforms.push('');
+        strokeLabels.push(p[2]);
+      }
+      return { strokes, medians, transforms, isComposed: false, isFiveStrokeDemo: true, strokeLabels };
+    }
+    return null;
   }
 
   function medianToPathD(medStr) {
@@ -2042,10 +2100,27 @@
   function renderStrokeAnimFrame(doneCount, activeIdx, activeProgress) {
     const svg = document.getElementById('sa-svg');
     if (!svg) return;
-    const { strokes, medians, transforms } = strokeAnimState;
+    const { strokes, medians, transforms, isFiveStrokeDemo, strokeLabels } = strokeAnimState;
     const doneGroup = svg.querySelector('#sa-done');
     const activeGroup = svg.querySelector('#sa-active');
     if (!doneGroup || !activeGroup) return;
+
+    if (isFiveStrokeDemo) {
+      doneGroup.innerHTML = '';
+      const showIdx = (activeIdx >= 0 && activeIdx < strokes.length) ? activeIdx : Math.max(0, Math.min(doneCount - 1, strokes.length - 1));
+      const d = strokes[showIdx] || '';
+      const lbl = strokeLabels[showIdx] || '';
+      const prog = (activeIdx >= 0) ? Math.max(0, Math.min(1, activeProgress)) : 1;
+      activeGroup.innerHTML = `<path d="${d}" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.14"/><path id="sa-brush" d="${d}" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="188" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text-3)">${esc(lbl)}</text>`;
+      const brush = activeGroup.querySelector('#sa-brush');
+      if (brush && typeof brush.getTotalLength === 'function') {
+        const len = Math.max(1, brush.getTotalLength());
+        brush.style.strokeDasharray = `${len} ${len}`;
+        brush.style.strokeDashoffset = `${len * (1 - prog)}`;
+      }
+      highlightStrokeTag(activeIdx >= 0 ? activeIdx : -1);
+      return;
+    }
 
     let doneHtml = '';
     for (let i = 0; i < doneCount && i < strokes.length; i++) {
@@ -2138,21 +2213,26 @@
     if (myReq !== strokeAnimReqId || state.selectedChar !== ch) return;
     if (!data || !data.strokes || !data.strokes.length) return;
 
-    const { strokes, medians, transforms, isComposed } = data;
+    const { strokes, medians, transforms, isComposed, isFiveStrokeDemo, strokeLabels } = data;
     strokeAnimState.ch = ch;
     strokeAnimState.strokes = strokes;
     strokeAnimState.medians = medians;
     strokeAnimState.transforms = transforms;
     strokeAnimState.isComposed = Boolean(isComposed);
+    strokeAnimState.isFiveStrokeDemo = Boolean(isFiveStrokeDemo);
+    strokeAnimState.strokeLabels = strokeLabels || [];
     strokeAnimState.idx = 0;
 
-    const ghostHtml = strokes.map((d, i) => {
+    const ghostHtml = isFiveStrokeDemo ? '' : strokes.map((d, i) => {
       const tf = transforms[i] ? ` transform="${transforms[i]}"` : '';
       return `<path d="${d}"${tf} fill="currentColor" opacity="0.14"/>`;
     }).join('');
+    const headTitle = isFiveStrokeDemo
+      ? '笔顺演示动画（五笔画示教）'
+      : (isComposed ? '笔顺书写动画（部件拼合）' : '笔顺书写动画');
     wrap.innerHTML = `
       <div class="stroke-anim-head">
-        <span>${isComposed ? '笔顺书写动画（部件拼合）' : '笔顺书写动画'}</span>
+        <span>${headTitle}</span>
         <span id="sa-step-label" class="stroke-anim-step">第 1 / ${strokes.length} 笔</span>
       </div>
       <div class="stroke-anim-stage" id="sa-stage" title="点击播放 / 暂停书写动画">
@@ -2658,6 +2738,7 @@
     if (s.py) mergeKVInto(PINYIN, s.py);
     if (s.df) mergeKVInto(CHAR_DEF, s.df);
     if (s.mt) mergeKVInto(CHAR_META, s.mt);
+    if (s.ids) mergeKVInto(CHAR_IDS, s.ids);
     REV98 = null; REV86 = null;
   }
 
@@ -2674,7 +2755,7 @@
     if (!needed.size) return false;
     const promises = Array.from(needed).map(hex => {
       if (!EXT_SHARDS_PROMISES[hex]) {
-        EXT_SHARDS_PROMISES[hex] = fetch(`${EXT_SHARD_BASE}${hex}.json`, { cache: 'default' })
+        EXT_SHARDS_PROMISES[hex] = fetch(`${EXT_SHARD_BASE}${hex}.json?v=23`, { cache: 'default' })
           .then(r => (r.ok ? r.json() : null))
           .then(obj => {
             if (obj) mergeExtShardData(obj);
@@ -6879,9 +6960,10 @@
         mergeKVInto(PINYIN, d.py);
         mergeKVInto(CHAR_DEF, d.def);
         mergeKVInto(CHAR_META, d.meta);
+        mergeKVInto(CHAR_IDS, d.ids);
         if (state.selectedChar) {
           renderDictInfo(state.selectedChar);
-          if (!strokeAnimState.strokes.length) initStrokeAnimForChar(state.selectedChar);
+          if (!strokeAnimState.strokes.length || strokeAnimState.isFiveStrokeDemo) initStrokeAnimForChar(state.selectedChar);
         }
       })
       .catch(() => {});
