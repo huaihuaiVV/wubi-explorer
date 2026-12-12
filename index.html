@@ -250,10 +250,12 @@
   .ki-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   .ki-hint { font-size: 13px; color: var(--text-2); }
   .ki-roots { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ki-root-item { display: flex; flex-direction: column; align-items: center; padding: 6px 8px; min-width: 64px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; transition: border-color .12s, background .12s; }
+  .ki-root-item { display: flex; flex-direction: column; align-items: center; padding: 7px 8px 6px; min-width: 84px; max-width: 118px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; transition: border-color .12s, background .12s; }
   .ki-root-item:hover { border-color: var(--accent); background: var(--accent-soft); }
   .ki-root-item svg { width: 34px; height: 34px; color: var(--text); }
-  .ki-root-item .ex { font-size: 11px; color: var(--text-3); margin-top: 2px; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ki-root-item .ex { font-size: 11.5px; line-height: 1.45; color: var(--text-2); margin-top: 3px; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px 2px; }
+  .ki-ex-ch { padding: 0 2px; border-radius: 4px; transition: background .1s, color .1s; }
+  .ki-ex-ch:hover { background: var(--accent); color: #fff; }
 
   .rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 720px) { .rev-grid { grid-template-columns: 1fr; } }
@@ -1160,8 +1162,8 @@
 <script id="wubi-dict" type="application/json"></script>
 <script>
 (async () => {
-  const DATA_URL = './wubi-data.json?v=12';
-  const DATA_BYTES = 6079919;
+  const DATA_URL = './wubi-data.json?v=14';
+  const DATA_BYTES = 6100409;
   const DICT_URL = './wubi-dict.json?v=13';
 
   const bootEl = document.getElementById('boot-loader');
@@ -1343,6 +1345,7 @@
     }
   })();
   const ROOT_EX_86_RAW = RAW.rootExamples86 || {};
+  const ROOT_EX_86_VEC = RAW.rootExamples86Vec || {};
   const SVGS98 = RAW.svgs98;
   const KEY_ROOTS_98 = RAW.keyRoots98;
   const ROOT_EX_98 = RAW.rootExamples98;
@@ -1900,13 +1903,13 @@
         if (!byKey[k]) byKey[k] = Object.create(null);
         if (!byKey[k][rid]) byKey[k][rid] = { rid, count: 0, ex: [] };
         byKey[k][rid].count++;
-        if (byKey[k][rid].ex.length < 5 && !byKey[k][rid].ex.includes(ch)) byKey[k][rid].ex.push(ch);
+        if (byKey[k][rid].ex.length < 12 && !byKey[k][rid].ex.includes(ch)) byKey[k][rid].ex.push(ch);
       }
     }
     for (const [k, map] of Object.entries(byKey)) {
       KEY_ROOTS_86_VEC[k] = Object.values(map)
         .sort((a, b) => b.count - a.count)
-        .map(item => ({ rid: item.rid, ex: item.ex.join('') }));
+        .map(item => ({ rid: item.rid, ex: ROOT_EX_86_VEC[item.rid] || item.ex.join('') }));
     }
   }
 
@@ -1921,6 +1924,12 @@
     let rootsHtml = '';
     let rootCount = 0;
 
+    const renderExSpans = (ex, fallback) => {
+      const chars = Array.from(ex || '');
+      if (!chars.length) return esc(fallback || '');
+      return chars.map(c => `<span class="ki-ex-ch" data-pick-char="${esc(c)}" title="查看「${esc(c)}」拆解">${esc(c)}</span>`).join('');
+    };
+
     if (is98) {
       const rids = KEY_ROOTS_98[k] || [];
       rootCount = rids.length;
@@ -1929,7 +1938,7 @@
         const firstCh = ex ? Array.from(ex)[0] : '';
         return `<div class="ki-root-item" ${firstCh ? `data-pick-char="${esc(firstCh)}"` : ''} title="点击查例字：${esc(ex)}">
           ${svgForRoot98(rid, k)}
-          <div class="ex">${esc(ex || rid)}</div>
+          <div class="ex">${renderExSpans(ex, rid)}</div>
         </div>`;
       }).join('');
     } else {
@@ -1940,7 +1949,7 @@
         const firstCh = item.ex ? Array.from(item.ex)[0] : '';
         return `<div class="ki-root-item" ${firstCh ? `data-pick-char="${esc(firstCh)}"` : ''} title="点击查例字：${esc(item.ex)}">
           ${svgForRoot86(item.rid, k)}
-          <div class="ex">${esc(item.ex || item.rid)}</div>
+          <div class="ex">${renderExSpans(item.ex, item.rid)}</div>
         </div>`;
       }).join('');
     }
@@ -1957,12 +1966,12 @@
       <div class="ki-hint" style="margin-bottom:10px;">
         <strong>${is98 ? '98 版口诀：' : '86 版口诀：'}</strong>${esc(is98 ? m.hint98 : h86)}
       </div>
-      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">${is98 ? '98 版该键全部矢量码元' : '86 版该键全部矢量字根'}（共 ${rootCount} 个，点击可看例字拆解）：</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">${is98 ? '98 版该键全部矢量码元' : '86 版该键全部矢量字根'}（共 ${rootCount} 个，点击字根或任意例字可看拆解）：</div>
       <div class="ki-roots">${rootsHtml}</div>
     `;
     document.getElementById('close-ki').onclick = () => { state.inspectedKey = null; renderKeyboard(); };
     el.querySelectorAll('[data-pick-char]').forEach(item => {
-      item.onclick = () => { document.getElementById('q').value = item.dataset.pickChar; handleInput(); };
+      item.onclick = (e) => { e.stopPropagation(); document.getElementById('q').value = item.dataset.pickChar; handleInput(); };
     });
   }
 
