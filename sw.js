@@ -1,8 +1,8 @@
-const CACHE_NAME = 'wubi-explorer-pwa-v9';
+const CACHE_NAME = 'wubi-explorer-pwa-v10';
 const ASSETS = [
   './',
   './index.html',
-  './wubi-data.json?v=8',
+  './wubi-data.json?v=10',
   './wubi-dict.json?v=9',
   './manifest.json',
   './icons/apple-touch-icon.png',
