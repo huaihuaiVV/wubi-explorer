@@ -309,7 +309,10 @@
   .kb-key .k-top { display: flex; justify-content: space-between; align-items: baseline; }
   .kb-key .k-letter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 800; }
   .kb-key .k-name { font-size: 13px; font-weight: 700; }
-  .kb-key .k-pos { font-size: 10px; opacity: 0.72; }
+  .kb-key .k-bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 2px; margin-top: 2px; }
+  .kb-key .k-pos { font-size: 10px; opacity: 0.72; white-space: nowrap; }
+  .kb-key .k-l1 { font-size: 11px; font-weight: 700; line-height: 1.15; padding: 1px 4px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); flex-shrink: 0; }
+  .kb-key.hit .k-l1 { border-color: currentColor; color: currentColor; background: transparent; }
   .kb-key .k-order { position: absolute; top: -7px; right: -6px; background: var(--text); color: var(--surface); font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
   .kb-key.z-key { opacity: 0.65; border-style: dashed; }
 
@@ -414,8 +417,10 @@
   .p-root .spot-num { position: absolute; top: -6px; right: -5px; background: #111; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; padding: 2px 3.5px; border-radius: 999px; }
 
   .p-mnemonic { font-size: 9.5px; line-height: 1.25; text-align: center; margin-top: 3px; padding-top: 3px; border-top: 1px dashed rgba(0,0,0,0.22); opacity: 0.85; }
-  .p-foot { display: flex; align-items: baseline; justify-content: center; gap: 5px; margin-top: 4px; padding-top: 3px; border-top: 1px solid rgba(0, 0, 0, 0.16); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 14px; letter-spacing: 0.02em; }
+  .p-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; margin-top: 4px; padding-top: 3px; border-top: 1px solid rgba(0, 0, 0, 0.16); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 13.5px; letter-spacing: 0.02em; }
   .p-foot .p-kname { font-family: "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; opacity: 0.72; }
+  .p-foot .p-l1 { font-family: "PingFang SC", sans-serif; font-size: 12px; font-weight: 800; padding: 0 4px; border-radius: 4px; background: rgba(0, 0, 0, 0.08); }
+  [data-theme="dark"] .p-foot .p-l1 { background: rgba(255, 255, 255, 0.14); }
   .poster-legend-bar { display: flex; justify-content: center; gap: 16px; margin-top: 14px; font-size: 12px; font-weight: 700; flex-wrap: wrap; }
   .poster-legend-bar span { display: inline-flex; align-items: center; gap: 5px; }
   .poster-legend-bar i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.35); }
@@ -971,7 +976,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.28</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.29</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -992,7 +997,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.28</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.29</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1368,7 +1373,7 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.28';
+  const APP_VERSION = 'v1.29';
   const DATA_URL = './wubi-core.json?v=27';
   const DATA_BYTES = 913927;
   const DICT_URL = './wubi-core-dict.json?v=24';
@@ -1686,6 +1691,13 @@
   };
 
   const ROOT_PH = '❖';
+  const KEY_L1_CHAR = {
+    G: '一', F: '地', D: '在', S: '要', A: '工',
+    H: '上', J: '是', K: '中', L: '国', M: '同',
+    T: '和', R: '的', E: '有', W: '人', Q: '我',
+    Y: '主', U: '产', I: '不', O: '为', P: '这',
+    N: '民', B: '了', V: '发', C: '以', X: '经'
+  };
   const KEYNAME_SET = new Set(Array.from('王土大木工目日口田山禾白月人金言立水火之已子女又幺'));
   const NON_KEYNAME_ROOT_SET = new Set([
     ...Object.values(ROOT_MAIN_98 || {}),
@@ -2811,6 +2823,7 @@
         const isHit = !!ord;
         const isSel = state.inspectedKey === k;
         const keyName = state.kbVersion === '98' ? m.name98 : m.name86;
+        const l1 = KEY_L1_CHAR[k] || '';
         const zc = m.zone ? `z${m.zone}` : 'z-key';
         return `<button type="button" class="kb-key ${isHit ? zc + ' hit' : ''} ${isSel ? 'selected' : ''} ${k === 'Z' ? 'z-key' : ''}" data-key="${k}">
           ${isHit ? `<span class="k-order">${ord}</span>` : ''}
@@ -2818,7 +2831,10 @@
             <span class="k-letter" style="color:${m.zone ? `var(--z${m.zone})` : 'var(--text-3)'}">${k}</span>
             <span class="k-name">${keyName}</span>
           </div>
-          <div class="k-pos">${m.pos} ${ZONE_NAMES[m.zone] || '学习键'}</div>
+          <div class="k-bot">
+            <span class="k-pos">${m.pos} ${ZONE_NAMES[m.zone] || '学习键'}</span>
+            ${l1 ? `<span class="k-l1" title="一级简码：${l1}（按 ${k} + 空格）">${l1}</span>` : ''}
+          </div>
         </button>`;
       }).join('');
       return `<div class="kb-row r${rIdx+1}">${keysHtml}</div>`;
@@ -3261,7 +3277,7 @@
         return `<div class="${tileCls}">
           <div class="p-roots ${colCls}">${rootsHtml}</div>
           ${state.posterShowMnemonic ? `<div class="p-mnemonic">${esc(mnemonic)}</div>` : ''}
-          <div class="p-foot"><span>${m.pos} ${k}</span><span class="p-kname">${keyName}</span></div>
+          <div class="p-foot"><span>${m.pos} ${k} <span class="p-kname">${keyName}</span></span>${KEY_L1_CHAR[k] ? `<span class="p-l1" title="一级简码：${KEY_L1_CHAR[k]}">${KEY_L1_CHAR[k]}</span>` : ''}</div>
         </div>`;
       }).join('');
       return `<div class="poster-row pr${rIdx + 1}">${tilesHtml}</div>`;

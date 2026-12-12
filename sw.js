@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wubi-explorer-pwa-v28';
+const CACHE_NAME = 'wubi-explorer-pwa-v29';
 const ASSETS = [
   './',
   './index.html',
