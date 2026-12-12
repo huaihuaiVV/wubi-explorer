@@ -942,7 +942,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.21</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.22</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -963,7 +963,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.21</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.22</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1339,7 +1339,7 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.21';
+  const APP_VERSION = 'v1.22';
   const DATA_URL = './wubi-core.json?v=20';
   const DATA_BYTES = 913142;
   const DICT_URL = './wubi-core-dict.json?v=20';
@@ -1950,7 +1950,7 @@
     if (cp < 0x2E80) return null;
     const hex = (cp & 63).toString(16).padStart(2, '0');
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetch(`${STROKE_SHARD_BASE}${hex}.json`, { cache: 'default' })
+      STROKE_ANIM_SHARDS[hex] = fetch(`${STROKE_SHARD_BASE}${hex}.json?v=22`, { cache: 'default' })
         .then(r => (r.ok ? r.json() : {}))
         .catch(() => ({}));
     }
