@@ -252,6 +252,17 @@
     position: relative; overflow: hidden; cursor: pointer;
   }
   .stroke-anim-stage svg { width: 128px; height: 128px; display: block; color: var(--text); }
+  .stroke-anim-stage.is-loading {
+    cursor: default; flex-direction: column; gap: 8px; padding: 12px; text-align: center;
+  }
+  .stroke-anim-loading-text {
+    font-size: 12px; line-height: 1.5; color: var(--text-3); font-weight: 500;
+    animation: sa-pulse 1.4s ease-in-out infinite;
+  }
+  .stroke-anim-error-text {
+    font-size: 12px; line-height: 1.45; color: var(--text-3); font-weight: 500;
+  }
+  @keyframes sa-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
   .stroke-anim-controls {
     display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
   }
@@ -1008,7 +1019,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.36</span></div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.37</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1029,7 +1040,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.36</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.37</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1405,7 +1416,7 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.36';
+  const APP_VERSION = 'v1.37';
   const DATA_URL = './wubi-core.json?v=35';
   const DATA_BYTES = 914667;
   const DICT_URL = './wubi-core-dict.json?v=32';
@@ -1583,6 +1594,7 @@
   const RECOG_STROKE_CODE = { G:'h', F:'h', D:'h', H:'v', J:'v', K:'v', T:'l', R:'l', E:'l', Y:'d', U:'d', I:'d', N:'f', B:'f', V:'f' };
   function getOrderDiffInfo(ch, d98Opt, d86Opt) {
     if (!ch || ch === ROOT_PH) return null;
+    if (ch === '万') return { cat: 'c', reason: '86 版先拆「厂（一丿）」再拆「𠃌」，与实际笔顺「一→𠃌→丿」不同（98 版顺笔顺）' };
     const cat = ORDER_DIFF_MAP[ch];
     if (cat && ORDER_DIFF_REASON[cat]) return { cat, reason: ORDER_DIFF_REASON[cat] };
     // Dynamic check for 辶/廴 semi-enclosure recognition-code last-stroke exception (e.g. 边/过/退/廷/建)
@@ -2209,6 +2221,7 @@
      STROKE-BY-STROKE HANDWRITING ANIMATION ENGINE
      ========================================================= */
   const STROKE_ANIM_SHARDS = Object.create(null);
+  const STROKE_ANIM_SHARD_CACHE = Object.create(null);
   let STROKE_ANIM_ALL = null;
   let STROKE_ANIM_ALL_PROMISE = null;
   let strokeAnimReqId = 0;
@@ -2246,7 +2259,7 @@
     return STROKE_ANIM_ALL_PROMISE;
   }
 
-  async function getStrokeAnimRaw(ch) {
+  async function getStrokeAnimRaw(ch, meta) {
     const inlineEl = document.getElementById('wubi-anim-gz');
     if (inlineEl && inlineEl.textContent.trim()) {
       const all = await loadInlineStrokeAnim();
@@ -2256,14 +2269,64 @@
     const cp = ch.codePointAt(0);
     if (cp < 0x2E80) return null;
     const hex = (cp & 63).toString(16).padStart(2, '0');
+    if (STROKE_ANIM_SHARD_CACHE[hex]) {
+      return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
+    }
     if (!STROKE_ANIM_SHARDS[hex]) {
       STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=31`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
+        STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
       });
     }
     const shard = await STROKE_ANIM_SHARDS[hex];
-    return shard ? (shard[ch] || null) : null;
+    if (!shard) {
+      if (meta) meta.failed = true;
+      return null;
+    }
+    return shard[ch] || null;
+  }
+
+  function getIdsExprForChar(ch) {
+    let idsExpr = CHAR_IDS[ch] || '';
+    if (!idsExpr && CHAR_META[ch]) {
+      const [, op, partsStr] = CHAR_META[ch].split('|');
+      if (op && IDS_NORM_BOXES[op] && partsStr) {
+        const ps = partsStr.split('+');
+        if (ps.length === IDS_NORM_BOXES[op].length && ps.every(p => Array.from(p).length === 1)) {
+          idsExpr = op + ps.join('');
+        }
+      }
+    }
+    return idsExpr;
+  }
+
+  function needsStrokeAnimFetch(ch) {
+    const inlineEl = document.getElementById('wubi-anim-gz');
+    if (inlineEl && inlineEl.textContent.trim()) {
+      return !STROKE_ANIM_ALL;
+    }
+    if (!STROKE_SHARD_BASE) return false;
+    const cp = ch.codePointAt(0);
+    if (cp < 0x2E80) return false;
+    const hex = (cp & 63).toString(16).padStart(2, '0');
+    const directShard = STROKE_ANIM_SHARD_CACHE[hex];
+    if (!directShard) return true;
+    const direct = directShard[ch];
+    if (direct && Array.isArray(direct[0]) && direct[0].length) return false;
+    const idsExpr = getIdsExprForChar(ch);
+    if (idsExpr) {
+      const leaves = parseIDSToLeaves(idsExpr, [4, 4, 192, 192]);
+      if (leaves && leaves.length) {
+        for (const lf of leaves) {
+          const lcp = lf.ch.codePointAt(0);
+          if (lcp < 0x2E80) continue;
+          const lhex = (lcp & 63).toString(16).padStart(2, '0');
+          if (!STROKE_ANIM_SHARD_CACHE[lhex]) return true;
+        }
+      }
+    }
+    return false;
   }
 
   const IDS_NORM_BOXES = {
@@ -2321,27 +2384,18 @@
     return leaves;
   }
 
-  async function getStrokeAnimData(ch) {
+  async function getStrokeAnimData(ch, meta) {
     // Tier 1: Direct exact calligraphic vector (9,597 chars incl. all 184 main roots & 𰻝/𰻞/朙/㐂/𡗗)
-    const direct = await getStrokeAnimRaw(ch);
+    const direct = await getStrokeAnimRaw(ch, meta);
     if (direct && Array.isArray(direct[0]) && direct[0].length) {
       return { strokes: direct[0], medians: direct[1] || [], transforms: direct[0].map(() => ''), isComposed: false, isFiveStrokeDemo: false, strokeLabels: [] };
     }
     // Tier 2: Recursive IDS tree calligraphic composer (+76,708 Ext A-H chars incl. 𠏎=⿱合⿰口年, 𠺈=⿰口⿱艹年, 𡒛, 𢆡)
-    let idsExpr = CHAR_IDS[ch] || '';
-    if (!idsExpr && CHAR_META[ch]) {
-      const [, op, partsStr] = CHAR_META[ch].split('|');
-      if (op && IDS_NORM_BOXES[op] && partsStr) {
-        const ps = partsStr.split('+');
-        if (ps.length === IDS_NORM_BOXES[op].length && ps.every(p => Array.from(p).length === 1)) {
-          idsExpr = op + ps.join('');
-        }
-      }
-    }
+    const idsExpr = getIdsExprForChar(ch);
     if (idsExpr) {
       const leaves = parseIDSToLeaves(idsExpr, [4, 4, 192, 192]);
       if (leaves && leaves.length) {
-        const compDatas = await Promise.all(leaves.map(lf => getStrokeAnimRaw(lf.ch)));
+        const compDatas = await Promise.all(leaves.map(lf => getStrokeAnimRaw(lf.ch, meta)));
         if (compDatas.every(d => d && Array.isArray(d[0]) && d[0].length)) {
           const strokes = [], medians = [], transforms = [];
           for (let i = 0; i < leaves.length; i++) {
@@ -2511,15 +2565,53 @@
     const myReq = ++strokeAnimReqId;
     const wrap = document.getElementById('stroke-anim-wrap');
     if (!wrap) return;
-    wrap.classList.add('hidden');
-    wrap.innerHTML = '';
     strokeAnimState.strokes = [];
     strokeAnimState.medians = [];
     strokeAnimState.transforms = [];
 
-    const data = await getStrokeAnimData(ch);
+    if (needsStrokeAnimFetch(ch)) {
+      const isOnlineFetch = Boolean(STROKE_SHARD_BASE && !(document.getElementById('wubi-anim-gz')?.textContent.trim()));
+      const statusTxt = isOnlineFetch ? '正在下载…' : '正在加载…';
+      const detailTxt = isOnlineFetch ? '正在下载笔画渲染数据…' : '正在加载笔画渲染数据…';
+      wrap.innerHTML = `
+        <div class="stroke-anim-head">
+          <span>笔顺书写动画</span>
+          <span class="stroke-anim-step" style="color:var(--text-3);">${statusTxt}</span>
+        </div>
+        <div class="stroke-anim-stage is-loading" role="status" aria-live="polite" aria-busy="true">
+          <div class="stroke-anim-loading-text">${detailTxt}</div>
+        </div>
+      `;
+      wrap.classList.remove('hidden');
+    } else {
+      wrap.classList.add('hidden');
+      wrap.innerHTML = '';
+    }
+
+    const fetchMeta = { failed: false };
+    const data = await getStrokeAnimData(ch, fetchMeta);
     if (myReq !== strokeAnimReqId || state.selectedChar !== ch) return;
-    if (!data || !data.strokes || !data.strokes.length) return;
+    if (!data || !data.strokes || !data.strokes.length) {
+      if (fetchMeta.failed) {
+        wrap.innerHTML = `
+          <div class="stroke-anim-head">
+            <span>笔顺书写动画</span>
+            <span class="stroke-anim-step" style="color:var(--text-3);">下载失败</span>
+          </div>
+          <div class="stroke-anim-stage is-loading" role="status">
+            <div class="stroke-anim-error-text">笔画渲染数据下载失败</div>
+            <button type="button" class="sa-btn" id="sa-retry">点击重试</button>
+          </div>
+        `;
+        wrap.classList.remove('hidden');
+        const retryBtn = document.getElementById('sa-retry');
+        if (retryBtn) retryBtn.onclick = () => initStrokeAnimForChar(ch);
+      } else {
+        wrap.classList.add('hidden');
+        wrap.innerHTML = '';
+      }
+      return;
+    }
     applyHeroVectorGlyph(ch, data);
 
     const { strokes, medians, transforms, isComposed, isFiveStrokeDemo, strokeLabels } = data;
@@ -2564,9 +2656,13 @@
         <button type="button" class="sa-btn icon" id="sa-next" title="下一笔">›</button>
         <button type="button" class="sa-btn" id="sa-speed" title="切换书写速度">${strokeAnimState.speed}×</button>
       </div>
-      ${isFiveStrokeDemo ? '<div style="font-size:11px;color:var(--text-3);text-align:center;">极生僻构件暂无整字轮廓，按标准笔顺单笔示教</div>' : ''}
+      ${isFiveStrokeDemo ? (fetchMeta.failed
+        ? '<div style="font-size:11px;color:var(--text-3);text-align:center;">整字笔画数据下载失败，暂按五笔画示教 <button type="button" class="sa-btn" id="sa-retry" style="height:22px;padding:0 7px;font-size:11px;margin-left:4px;">重试下载</button></div>'
+        : '<div style="font-size:11px;color:var(--text-3);text-align:center;">极生僻构件暂无整字轮廓，按标准笔顺单笔示教</div>') : ''}
     `;
     wrap.classList.remove('hidden');
+    const retryFallbackBtn = document.getElementById('sa-retry');
+    if (retryFallbackBtn) retryFallbackBtn.onclick = () => initStrokeAnimForChar(ch);
 
     // Make stroke tags above clickable to jump directly to that stroke
     document.querySelectorAll('#hero-strokes .stroke-tag[data-stroke-idx]').forEach(tag => {
@@ -2718,6 +2814,7 @@
     const badges = [];
     if (charCat === 'keyname') badges.push('<span class="badge cat-keyname" title="25 个主键键名汉字（连击所在键 4 下）">主键键名</span>');
     else if (charCat === 'root') badges.push('<span class="badge cat-root" title="键面非主键字根 / 成字字根">非主键字根</span>');
+    else badges.push('<span class="badge" title="键面字以外的普通合体字">键外字</span>');
     badges.push(`<span class="badge">${cpHex}</span>`);
     if (strokeSeq) badges.push(`<span class="badge">${strokeSeq.length} 画</span>`);
 
@@ -2756,7 +2853,9 @@
       const lastInfo = STROKE_MAP[strokeSeq[strokeSeq.length - 1]];
       strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>末笔：${lastInfo ? lastInfo[1] : ''}</span></div><div class="strokes-list">${tags}</div><div id="stroke-anim-wrap" class="stroke-anim-wrap hidden"></div>`;
     } else {
-      strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>暂无数据</span></div><div id="stroke-anim-wrap" class="stroke-anim-wrap hidden"></div>`;
+      const cp = ch.codePointAt(0);
+      const isExtPending = Boolean(EXT_SHARD_BASE && !(ch in C98) && !(ch in C86) && cp >= 0x2E80 && !EXT_SHARDS_DONE[(cp & 63).toString(16).padStart(2, '0')]);
+      strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>${isExtPending ? '正在下载…' : '暂无数据'}</span></div><div id="stroke-anim-wrap" class="stroke-anim-wrap hidden"></div>`;
     }
     initStrokeAnimForChar(ch);
 
@@ -3119,7 +3218,7 @@
 
   function renderRibbon() {
     const wrap = document.getElementById('ribbon-wrap');
-    if (state.chars.length <= 1) { wrap.classList.add('hidden'); return; }
+    if (!state.chars.length) { wrap.classList.add('hidden'); return; }
     wrap.classList.remove('hidden');
     const diffCount = state.chars.filter(c => {
       if (c === ROOT_PH) return false;
