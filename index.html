@@ -824,8 +824,8 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.19</span></div>
-        <div class="boot-sub">98 版 99,063 字 · 86 版矢量字根全库</div>
+        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.20</span></div>
+        <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
     <div class="boot-bar-row">
@@ -845,7 +845,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.19</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.20</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1202,10 +1202,11 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.19';
-  const DATA_URL = './wubi-data.json?v=16';
-  const DATA_BYTES = 6104907;
-  const DICT_URL = './wubi-dict.json?v=15';
+  const APP_VERSION = 'v1.20';
+  const DATA_URL = './wubi-core.json?v=20';
+  const DATA_BYTES = 913142;
+  const DICT_URL = './wubi-core-dict.json?v=20';
+  const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const verEl = document.getElementById('app-ver');
   if (verEl) verEl.textContent = APP_VERSION;
@@ -1258,7 +1259,7 @@
     }
     if (!DATA_URL) throw new Error('未找到内置或外部字库数据');
 
-    setBootProgress(4, '正在下载五笔全量字库…', `总计约 ${formatMB(DATA_BYTES || 3000000)}`, '估算剩余时间…');
+    setBootProgress(4, '正在加载常用字库（扩展字按需加载）…', `总计约 ${formatMB(DATA_BYTES || 900000)}`, '估算剩余时间…');
     const resp = await fetch(DATA_URL, { cache: 'default' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
 
@@ -1267,9 +1268,9 @@
     const total = DATA_BYTES > 0 ? DATA_BYTES : headerLen;
 
     if (!resp.body || !resp.body.getReader) {
-      setBootProgress(50, '正在下载五笔全量字库…', '浏览器流式进度不可用', '请稍候…');
+      setBootProgress(50, '正在加载常用字库…', '浏览器流式进度不可用', '请稍候…');
       const data = await resp.json();
-      setBootProgress(94, '正在建立 99,063 字索引…', '', '即将完成');
+      setBootProgress(94, '正在建立字库索引…', '', '即将完成');
       await nextFrame();
       return data;
     }
@@ -1297,11 +1298,11 @@
         const detail = total > 0
           ? `${formatMB(Math.min(received, total))} / ${formatMB(total)} · ${formatSpeed(smoothBps)}`
           : `已下载 ${formatMB(received)} · ${formatSpeed(smoothBps)}`;
-        setBootProgress(pct, '正在下载五笔全量字库…', detail, elapsed < 0.15 ? '估算中…' : formatEta(remSec));
+        setBootProgress(pct, '正在加载常用字库…', detail, elapsed < 0.15 ? '估算中…' : formatEta(remSec));
       }
     }
 
-    setBootProgress(94, '正在解析并建立 99,063 字索引…', `已接收 ${formatMB(received)}`, '即将完成');
+    setBootProgress(94, '正在建立字库索引…', `已接收 ${formatMB(received)}`, '即将完成');
     await nextFrame();
 
     const merged = new Uint8Array(received);
@@ -1320,15 +1321,18 @@
     return;
   }
 
-  function parseKV(str) {
-    const map = Object.create(null);
-    if (!str) return map;
+  function mergeKVInto(map, str) {
+    if (!str) return;
     const lines = str.split('\n');
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       const idx = line.indexOf(':');
       if (idx > 0) map[line.slice(0, idx)] = line.slice(idx + 1);
     }
+  }
+  function parseKV(str) {
+    const map = Object.create(null);
+    mergeKVInto(map, str);
     return map;
   }
 
@@ -2475,6 +2479,82 @@
     });
   }
 
+  const EXT_SHARDS_PROMISES = Object.create(null);
+  const EXT_SHARDS_DONE = Object.create(null);
+  function mergeExtShardData(s) {
+    if (!s || typeof s !== 'object') return;
+    if (s.d98) {
+      const lines = s.d98.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const i1 = line.indexOf(':');
+        if (i1 <= 0) continue;
+        const i2 = line.indexOf(':', i1 + 1);
+        const ch = line.slice(0, i1);
+        const code = i2 > 0 ? line.slice(i1 + 1, i2) : line.slice(i1 + 1);
+        const enc = i2 > 0 ? line.slice(i2 + 1) : '';
+        C98[ch] = code;
+        if (enc) D98_ENC[ch] = enc;
+      }
+    }
+    if (s.c86) mergeKVInto(C86, s.c86);
+    if (s.d86) {
+      const lines = s.d86.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (!line) continue;
+        const parts = line.split(':');
+        if (parts.length < 3 || !parts[0]) continue;
+        const ch = parts[0], code = parts[1], enc = parts[2], struct = parts[3] || '', recog = parts[4] === '1';
+        if (!C86[ch] && code) C86[ch] = code;
+        D86_FULL[ch] = { code, enc, struct, recog };
+      }
+    }
+    if (s.st) mergeKVInto(STROKES, s.st);
+    if (s.sr && typeof s.sr === 'object') {
+      for (const [k, charsStr] of Object.entries(s.sr)) {
+        if (typeof charsStr !== 'string') continue;
+        for (const ch of charsStr) STRUCT_MAP[ch] = k;
+      }
+    }
+    if (s.py) mergeKVInto(PINYIN, s.py);
+    if (s.df) mergeKVInto(CHAR_DEF, s.df);
+    if (s.mt) mergeKVInto(CHAR_META, s.mt);
+    REV98 = null; REV86 = null;
+  }
+
+  function ensureExtCharsLoaded(chars) {
+    if (!EXT_SHARD_BASE || !chars || !chars.length) return false;
+    const needed = new Set();
+    for (const ch of chars) {
+      if (ch in C98 || ch in C86) continue;
+      const cp = ch.codePointAt(0);
+      if (cp < 0x2E80) continue;
+      const hex = (cp & 63).toString(16).padStart(2, '0');
+      if (!EXT_SHARDS_DONE[hex]) needed.add(hex);
+    }
+    if (!needed.size) return false;
+    const promises = Array.from(needed).map(hex => {
+      if (!EXT_SHARDS_PROMISES[hex]) {
+        EXT_SHARDS_PROMISES[hex] = fetch(`${EXT_SHARD_BASE}${hex}.json`, { cache: 'default' })
+          .then(r => (r.ok ? r.json() : null))
+          .then(obj => {
+            if (obj) mergeExtShardData(obj);
+            EXT_SHARDS_DONE[hex] = true;
+          })
+          .catch(() => { EXT_SHARDS_DONE[hex] = true; });
+      }
+      return EXT_SHARDS_PROMISES[hex];
+    });
+    Promise.all(promises).then(() => {
+      if (state.chars.some(c => needed.has((c.codePointAt(0) & 63).toString(16).padStart(2, '0')))) {
+        renderRibbon();
+        if (state.selectedChar) renderDetail(state.selectedChar);
+      }
+    });
+    return true;
+  }
+
   function handleInput() {
     const val = document.getElementById('q').value.trim();
     if (!val) {
@@ -2492,6 +2572,7 @@
     if (!chars.includes(state.selectedChar)) state.selectedChar = chars[0];
     renderRibbon();
     renderDetail(state.selectedChar);
+    ensureExtCharsLoaded(chars);
   }
 
   /* =========================================================
@@ -6133,15 +6214,15 @@
     bootEl.classList.add('done');
     setTimeout(() => bootEl.remove(), 350);
   }
-  // Background lazy-load pinyin & concise definitions in PWA mode (0ms impact on first paint)
-  if (DICT_URL && !Object.keys(PINYIN).length) {
+  // Background lazy-load core pinyin & definitions in PWA mode (0ms impact on first paint)
+  if (DICT_URL) {
     fetch(DICT_URL, { cache: 'default' })
       .then(r => (r.ok ? r.json() : null))
       .then(d => {
         if (!d) return;
-        PINYIN = parseKV(d.py);
-        CHAR_DEF = parseKV(d.def);
-        CHAR_META = parseKV(d.meta);
+        mergeKVInto(PINYIN, d.py);
+        mergeKVInto(CHAR_DEF, d.def);
+        mergeKVInto(CHAR_META, d.meta);
         if (state.selectedChar) {
           renderDictInfo(state.selectedChar);
           if (!strokeAnimState.strokes.length) initStrokeAnimForChar(state.selectedChar);
@@ -6149,14 +6230,13 @@
       })
       .catch(() => {});
   }
+  // Register Service Worker AFTER core boot completes so it never competes with initial download bandwidth
+  if (DATA_URL && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    setTimeout(() => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }, 600);
+  }
 })();
-</script>
-<script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
 </script>
 </body>
 </html>
