@@ -756,6 +756,25 @@
     background: var(--accent); color: #fff; font: inherit; font-size: 13px; font-weight: 600;
     cursor: pointer; display: none;
   }
+
+  /* Character pinyin & concise explanation in hero card */
+  .hero-pinyin {
+    margin-top: 8px; display: inline-flex; align-items: center; justify-content: center;
+    padding: 3px 12px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .hero-pinyin.hidden { display: none; }
+  .hero-def {
+    width: 100%; margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    text-align: left; font-size: 12px; line-height: 1.55; color: var(--text-2);
+  }
+  .hero-def.hidden { display: none; }
+  .hero-def-label {
+    font-size: 11px; font-weight: 700; color: var(--text-3);
+    margin-bottom: 3px; display: block;
+  }
 </style>
 </head>
 <body>
@@ -850,7 +869,9 @@
       <div class="grid-main">
         <div class="card hero-char-card">
           <div class="tianzige"><span id="hero-glyph" class="glyph">养</span></div>
+          <div id="hero-pinyin" class="hero-pinyin hidden"></div>
           <div id="hero-badges" class="meta-badges"></div>
+          <div id="hero-def" class="hero-def hidden"></div>
           <div id="hero-strokes" class="strokes-box"></div>
         </div>
         <div class="compare-stack">
@@ -1136,10 +1157,12 @@
 <div id="toast" class="toast"></div>
 
 <script id="wubi-data" type="application/json"></script>
+<script id="wubi-dict" type="application/json"></script>
 <script>
 (async () => {
   const DATA_URL = './wubi-data.json?v=8';
   const DATA_BYTES = 3108190;
+  const DICT_URL = './wubi-dict.json?v=9';
 
   const bootEl = document.getElementById('boot-loader');
   const bootFill = document.getElementById('boot-fill');
@@ -1283,6 +1306,19 @@
   })();
   const C86 = parseKV(RAW.c86);
   const STROKES = parseKV(RAW.strokes);
+  let PINYIN = Object.create(null);
+  let CHAR_DEF = Object.create(null);
+  (function initInlineDict() {
+    const el = document.getElementById('wubi-dict');
+    const txt = el ? el.textContent.trim() : '';
+    if (txt && txt.startsWith('{')) {
+      try {
+        const d = JSON.parse(txt);
+        PINYIN = parseKV(d.py);
+        CHAR_DEF = parseKV(d.def);
+      } catch (_) {}
+    }
+  })();
   const D86 = RAW.d86 || {};
   const SVGS86 = RAW.svgs86 || {};
   const RID_LIST_86 = RAW.ridList86 || [];
@@ -1574,6 +1610,31 @@
     }).join('');
   }
 
+  function renderDictInfo(ch) {
+    const pyEl = document.getElementById('hero-pinyin');
+    const defEl = document.getElementById('hero-def');
+    const py = PINYIN[ch] || '';
+    const df = CHAR_DEF[ch] || '';
+    if (pyEl) {
+      if (py) {
+        pyEl.textContent = py;
+        pyEl.classList.remove('hidden');
+      } else {
+        pyEl.textContent = '';
+        pyEl.classList.add('hidden');
+      }
+    }
+    if (defEl) {
+      if (df) {
+        defEl.innerHTML = `<span class="hero-def-label">简明释义</span>${esc(df)}`;
+        defEl.classList.remove('hidden');
+      } else {
+        defEl.innerHTML = '';
+        defEl.classList.add('hidden');
+      }
+    }
+  }
+
   function renderDetail(ch) {
     state.selectedChar = ch;
     const { c98, c86, d98, d86 } = getCodes(ch);
@@ -1581,6 +1642,7 @@
     const strokeSeq = STROKES[ch] || '';
 
     document.getElementById('hero-glyph').textContent = ch;
+    renderDictInfo(ch);
     const badges = [`<span class="badge">${cpHex}</span>`];
     if (strokeSeq) badges.push(`<span class="badge">${strokeSeq.length} 画</span>`);
 
@@ -5601,6 +5663,18 @@
   if (bootEl) {
     bootEl.classList.add('done');
     setTimeout(() => bootEl.remove(), 350);
+  }
+  // Background lazy-load pinyin & concise definitions in PWA mode (0ms impact on first paint)
+  if (DICT_URL && !Object.keys(PINYIN).length) {
+    fetch(DICT_URL, { cache: 'default' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => {
+        if (!d) return;
+        PINYIN = parseKV(d.py);
+        CHAR_DEF = parseKV(d.def);
+        if (state.selectedChar) renderDictInfo(state.selectedChar);
+      })
+      .catch(() => {});
   }
 })();
 </script>
