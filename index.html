@@ -40,6 +40,7 @@
     --cat-root: #0d9488; --cat-root-bg: rgba(13, 148, 136, 0.11); --cat-root-bd: rgba(13, 148, 136, 0.34);
     --order-diff-98: #0284c7; --order-diff-98-bg: rgba(2, 132, 199, 0.11); --order-diff-98-bd: rgba(2, 132, 199, 0.34);
     --order-diff-86: #db2777; --order-diff-86-bg: rgba(219, 39, 119, 0.11); --order-diff-86-bd: rgba(219, 39, 119, 0.34);
+    --order-diff-06: #059669; --order-diff-06-bg: rgba(5, 150, 105, 0.11); --order-diff-06-bd: rgba(5, 150, 105, 0.34);
     --font-cjk-user: "WubiUserExt0", "WubiUserExt1", "WubiUserExt2", "WubiUserExt3", "WubiUserExt4", "WubiUserExt5";
     --font-cjk-ext: "Plangothic P1", "Plangothic P2", "PlangothicP1", "PlangothicP2", "Jigmo", "Jigmo2", "Jigmo3", "TH-Tshyn-P0", "TH-Tshyn-P1", "TH-Tshyn-P2", "HanaMinA", "HanaMinB", "BabelStone Han", "SimSun-ExtB", "SimSun-ExtG", "WubiDynExt";
     --font-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "SF Pro Text", "Microsoft YaHei", var(--font-cjk-user), var(--font-cjk-ext), sans-serif;
@@ -72,6 +73,7 @@
     --cat-root: #2dd4bf; --cat-root-bg: rgba(45, 212, 191, 0.15); --cat-root-bd: rgba(45, 212, 191, 0.40);
     --order-diff-98: #38bdf8; --order-diff-98-bg: rgba(56, 189, 248, 0.16); --order-diff-98-bd: rgba(56, 189, 248, 0.42);
     --order-diff-86: #f472b6; --order-diff-86-bg: rgba(244, 114, 182, 0.16); --order-diff-86-bd: rgba(244, 114, 182, 0.42);
+    --order-diff-06: #34d399; --order-diff-06-bg: rgba(52, 211, 153, 0.16); --order-diff-06-bd: rgba(52, 211, 153, 0.42);
   }
 
   * { box-sizing: border-box; }
@@ -225,6 +227,7 @@
   .char-pill .order-dot { width: 6px; height: 6px; border-radius: 50%; display: block; }
   .char-pill .order-dot.v98 { background: var(--order-diff-98); }
   .char-pill .order-dot.v86 { background: var(--order-diff-86); }
+  .char-pill .order-dot.v06 { background: var(--order-diff-06); }
   .char-pill .hc-badge {
     position: absolute; bottom: 2px; right: 4px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -235,8 +238,10 @@
   }
   .char-pill .hc-badge.v98 { color: var(--order-diff-98); background: var(--order-diff-98-bg); border-color: var(--order-diff-98-bd); }
   .char-pill .hc-badge.v86 { color: var(--order-diff-86); background: var(--order-diff-86-bg); border-color: var(--order-diff-86-bd); }
+  .char-pill .hc-badge.v06 { color: var(--order-diff-06); background: var(--order-diff-06-bg); border-color: var(--order-diff-06-bd); }
   .char-pill .hc-badge.both .v98 { color: var(--order-diff-98); }
   .char-pill .hc-badge.both .v86 { color: var(--order-diff-86); }
+  .char-pill .hc-badge.both .v06 { color: var(--order-diff-06); }
   .char-pill .hc-badge.both .sep { color: var(--text-3); margin: 0 0.5px; font-weight: 500; }
 
   .grid-main { display: grid; grid-template-columns: 230px 1fr; gap: 16px; margin-bottom: 16px; }
@@ -264,13 +269,16 @@
   .badge.cat-root { background: var(--cat-root-bg); color: var(--cat-root); border-color: var(--cat-root-bd); }
   .badge.order-diff-98 { background: var(--order-diff-98-bg); color: var(--order-diff-98); border-color: var(--order-diff-98-bd); }
   .badge.order-diff-86 { background: var(--order-diff-86-bg); color: var(--order-diff-86); border-color: var(--order-diff-86-bd); }
+  .badge.order-diff-06 { background: var(--order-diff-06-bg); color: var(--order-diff-06); border-color: var(--order-diff-06-bd); }
   .order-diff-tip { width: 100%; margin-top: 4px; font-size: 11.5px; line-height: 1.45; border-radius: 8px; padding: 5px 8px; text-align: left; border: 1px solid transparent; }
   .order-diff-tip.v98 { color: var(--order-diff-98); background: var(--order-diff-98-bg); border-color: var(--order-diff-98-bd); }
   .order-diff-tip.v86 { color: var(--order-diff-86); background: var(--order-diff-86-bg); border-color: var(--order-diff-86-bd); }
+  .order-diff-tip.v06 { color: var(--order-diff-06); background: var(--order-diff-06-bg); border-color: var(--order-diff-06-bd); }
   .order-diff-tip.both { color: var(--text-2); background: var(--surface-2); border-color: var(--border-strong); }
   .od-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; margin-right: 3px; vertical-align: 0.5px; }
   .od-tag.v98 { background: var(--order-diff-98-bg); color: var(--order-diff-98); border: 1px solid var(--order-diff-98-bd); }
   .od-tag.v86 { background: var(--order-diff-86-bg); color: var(--order-diff-86); border: 1px solid var(--order-diff-86-bd); }
+  .od-tag.v06 { background: var(--order-diff-06-bg); color: var(--order-diff-06); border: 1px solid var(--order-diff-06-bd); }
   .ki-root-item.cls-keyname { border-color: var(--cat-keyname-bd); background: var(--cat-keyname-bg); }
   .ki-root-item.cls-keyname > svg { color: var(--cat-keyname); }
   .ki-root-item.cls-root > svg { color: var(--cat-root); }
@@ -284,6 +292,7 @@
   .cat-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
   .cat-dot.od98 { background: var(--order-diff-98); }
   .cat-dot.od86 { background: var(--order-diff-86); }
+  .cat-dot.od06 { background: var(--order-diff-06); }
   .cat-dot.df { background: var(--diff); }
   .cat-hc {
     display: inline-flex; align-items: center; justify-content: center;
@@ -294,6 +303,7 @@
   }
   .cat-legend .c98 { color: var(--order-diff-98); font-weight: 700; }
   .cat-legend .c86 { color: var(--order-diff-86); font-weight: 700; }
+  .cat-legend .c06 { color: var(--order-diff-06); font-weight: 700; }
   .pill-glyph-svg { width: 22px; height: 22px; display: block; color: currentColor; }
   .ex-glyph-svg { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; color: currentColor; }
   .def-glyph-svg { width: 13.5px; height: 13.5px; display: inline-block; vertical-align: -2px; color: currentColor; }
@@ -361,6 +371,7 @@
   .ver-pill { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 7px; }
   .ver-pill.v98 { background: var(--accent); color: #fff; }
   .ver-pill.v86 { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border-strong); }
+  .ver-pill.v06 { background: var(--order-diff-06); color: #fff; }
 
   .code-keycaps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .keycap { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 800; border: 1.5px solid var(--border); box-shadow: 0 2px 0 var(--border); }
@@ -382,6 +393,7 @@
   .hc-label { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--text-3); padding: 4px 0; white-space: nowrap; flex-shrink: 0; }
   .hc-label code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); }
   .hc-label.v98 code { color: var(--accent); border-color: rgba(0, 113, 227, 0.25); background: rgba(0, 113, 227, 0.06); }
+  .hc-label.v06 code { color: var(--order-diff-06); border-color: var(--order-diff-06-bd); background: var(--order-diff-06-bg); }
   .hc-list { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex: 1; min-width: 0; }
   .hc-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 16px; font-family: var(--font-ui); line-height: 1; cursor: pointer; transition: transform .12s, border-color .12s, background .12s; }
   .hc-chip:hover { transform: translateY(-1px); border-color: var(--accent); background: var(--surface-hover); }
@@ -445,8 +457,8 @@
   .ki-ex-ch { padding: 0 2px; border-radius: 4px; transition: background .1s, color .1s; }
   .ki-ex-ch:hover { background: var(--accent); color: #fff; }
 
-  .rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 720px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 960px) { .rev-grid { grid-template-columns: 1fr; } }
   .rev-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .rev-char { border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px; padding: 6px 11px; cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; color: var(--text); font-family: inherit; }
   .rev-char:hover { border-color: var(--accent); background: var(--accent-soft); }
@@ -1104,8 +1116,8 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.47</span></div>
-        <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.49</span></div>
+        <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
     <div class="boot-bar-row">
@@ -1125,15 +1137,15 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.47</span></h1>
-        <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.49</span></h1>
+        <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
     <div class="top-actions">
       <div class="seg" role="tablist">
         <button id="tab-lookup" class="active" type="button">拆解查询</button>
         <button id="tab-poster" type="button">高清字根图</button>
-        <button id="tab-chart" type="button">98/86 口诀表</button>
+        <button id="tab-chart" type="button">三版口诀表</button>
         <button id="tab-learn" type="button">五笔知识学习</button>
         <button id="tab-game" type="button">游戏练习</button>
       </div>
@@ -1186,7 +1198,10 @@
         <button class="chip" data-sample="赢">赢</button>
         <button class="chip" data-sample="能">能</button>
         <button class="chip" data-sample="我">我</button>
-        <button class="chip" data-sample="养万军车春卷美赢">全套对比</button>
+        <button class="chip" data-sample="载">载</button>
+        <button class="chip" data-sample="凹">凹</button>
+        <button class="chip" data-sample="垂">垂</button>
+        <button class="chip" data-sample="养万我载垂凹建赢">三版差异全集</button>
         <button class="chip" data-sample="ugjj">反查 ugjj</button>
       </div>
       <div id="recent-row" class="recent-row hidden"></div>
@@ -1194,10 +1209,11 @@
 
     <section id="ribbon-wrap" class="ribbon-wrap hidden">
       <div class="ribbon-head">
-        <span id="ribbon-summary">点击任意汉字查看拆解（橙点表示 98/86 编码不同）</span>
-        <div style="display:flex;gap:6px;">
+        <span id="ribbon-summary">点击任意汉字查看拆解（橙点表示 98/86/新世纪 编码不同）</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button id="copy-all-98" class="copy-mini" type="button">复制全部 98 编码</button>
           <button id="copy-all-86" class="copy-mini" type="button">复制全部 86 编码</button>
+          <button id="copy-all-06" class="copy-mini" type="button">复制全部新世纪编码</button>
         </div>
       </div>
       <div id="ribbon" class="ribbon"></div>
@@ -1217,6 +1233,7 @@
         <div class="compare-stack">
           <div id="card-98" class="ver-card primary"></div>
           <div id="card-86" class="ver-card"></div>
+          <div id="card-06" class="ver-card"></div>
         </div>
       </div>
 
@@ -1227,6 +1244,7 @@
             <div class="seg">
               <button id="kb-mode-98" class="active" type="button">98 版键位</button>
               <button id="kb-mode-86" type="button">86 版键位</button>
+              <button id="kb-mode-06" type="button">新世纪键位</button>
             </div>
           </div>
           <div class="zone-legend">
@@ -1250,6 +1268,7 @@
         <div class="seg" role="tablist">
           <button id="poster-v98" class="active" type="button">98 版字根图</button>
           <button id="poster-v86" type="button">86 版字根图</button>
+          <button id="poster-v06" type="button">新世纪(06)字根图</button>
         </div>
         <div class="zoom-pill" title="缩放字根图（支持 ⌘+滚轮 或 触控板双指缩放）">
           <button id="z-out" type="button">−</button>
@@ -1259,6 +1278,7 @@
         <button id="z-fit" class="icon-btn" type="button">适应窗口</button>
         <button id="poster-mnemonic-btn" class="icon-btn" type="button">显示口诀</button>
         <button id="poster-style-btn" class="icon-btn" type="button">柔和配色</button>
+        <button id="poster-export-btn" class="icon-btn" type="button" title="导出当前版本高清无损矢量字根图（SVG）">导出高清图</button>
       </div>
       <div class="poster-controls">
         <input id="poster-find" class="poster-find" type="text" placeholder="输入汉字/键位高亮码元…" autocomplete="off" spellcheck="false" />
@@ -1293,12 +1313,13 @@
     <div class="kb-card" style="margin-bottom:14px;">
       <div class="kb-top" style="margin-bottom:0;">
         <div>
-          <h2 style="margin-bottom:2px;">98 / 86 分区口诀与码元表</h2>
-          <div class="sub">按五大区对比 98 版 286 码元与 86 版字根口诀，点击码元可直达例字拆解</div>
+          <h2 style="margin-bottom:2px;">98 / 86 / 新世纪 分区口诀与字根表</h2>
+          <div class="sub">按五大区对比 98 版 286 码元、86 版字根口诀与新世纪（06）版 296 矢量字根，点击字根可直达例字拆解</div>
         </div>
         <div class="seg">
           <button id="chart-v98" class="active" type="button">98 版 286 码元</button>
           <button id="chart-v86" type="button">86 版口诀对照</button>
+          <button id="chart-v06" type="button">新世纪 296 字根</button>
         </div>
       </div>
     </div>
@@ -1310,11 +1331,12 @@
     <div class="learn-header-card">
       <div>
         <h2>五笔知识学习 · 系统章节教程</h2>
-        <div class="sub">整理自《98版五笔字型标准教程》 · 点击任意蓝色例字胶囊可直达「拆解查询」查看实时拆解与笔顺动画</div>
+        <div class="sub">涵盖 98 版、86 版与新世纪（06）版完整教程 · 点击任意蓝色例字胶囊可直达「拆解查询」查看三版同屏拆解与笔顺动画</div>
       </div>
       <div class="seg" role="tablist" aria-label="教程版本选择">
         <button id="learn-v98" class="active" type="button" role="tab" aria-selected="true">98 版五笔教程</button>
         <button id="learn-v86" type="button" role="tab" aria-selected="false">86 版五笔教程</button>
+        <button id="learn-v06" type="button" role="tab" aria-selected="false">新世纪(06)教程</button>
       </div>
     </div>
     <div class="learn-layout">
@@ -1330,6 +1352,7 @@
         <div class="seg">
           <button id="game-v98" class="active" type="button">98 版</button>
           <button id="game-v86" type="button">86 版</button>
+          <button id="game-v06" type="button">新世纪(06)</button>
         </div>
         <div class="seg diff-seg" title="选择敌机降落速度难度">
           <button id="game-diff-easy" class="active d-easy" type="button">简易（慢）</button>
@@ -1520,10 +1543,10 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.47';
-  const DATA_URL = './wubi-core.json?v=47';
-  const DATA_BYTES = 921270;
-  const DICT_URL = './wubi-core-dict.json?v=47';
+  const APP_VERSION = 'v1.49';
+  const DATA_URL = './wubi-core.json?v=49';
+  const DATA_BYTES = 1104076;
+  const DICT_URL = './wubi-core-dict.json?v=49';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -1673,6 +1696,7 @@
     }
   })();
   const C86 = parseKV(RAW.c86);
+  const C06 = parseKV(RAW.c06);
   const STROKES = parseKV(RAW.strokes);
   const STRUCT_MAP = Object.create(null);
   if (RAW.structs && typeof RAW.structs === 'object') {
@@ -1696,13 +1720,13 @@
     z: '含「辶/廴」半包围字：五笔识别码规定取被包围部分末笔，与书写末笔（捺）不同'
   };
   const ORDER_DIFF_VER_OVERRIDE = {
-    '万': { cat: 'c', v98: false, v86: true, reason86: '86 版先拆「厂（一丿）」再拆「𠃌」，与实际笔顺「一→𠃌→丿」不同（98 版按「一→𠃌」顺笔顺）' },
-    '凹': { cat: 'c', v98: false, v86: true, reason86: '86 版先拆两个「冂」再拆底横「一」，与实际笔顺「丨→∟→丨→𠃌→一」不同（98 版顺笔顺）' },
-    '兜': { cat: 'c', v98: false, v86: true, reason86: '86 版先拆左侧再拆中间「白」，与标准笔顺先写中间「白」不同（98 版先拆「白」顺笔顺）' },
-    '面': { cat: 'w', v98: true, v86: false, reason98: '98 版先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86 版拆上框「冂」→内部→底横，顺笔顺）' },
-    '缅': { cat: 'w', v98: true, v86: false, reason98: '98 版右部「面」先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86 版拆「冂」顺笔顺）' },
-    '湎': { cat: 'w', v98: true, v86: false, reason98: '98 版右部「面」先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86 版拆「冂」顺笔顺）' },
-    '腼': { cat: 'w', v98: true, v86: false, reason98: '98 版右部「面」先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86 版拆「冂」顺笔顺）' }
+    '万': { cat: 'c', v98: false, v86: true, v06: false, reason86: '86 版先拆「厂（一丿）」再拆「𠃌」，与实际笔顺「一→𠃌→丿」不同（98/新世纪版按「一→𠃌」顺笔顺）' },
+    '凹': { cat: 'c', v98: false, v86: true, v06: false, reason86: '86 版先拆两个「冂」再拆底横「一」，与实际笔顺「丨→∟→丨→𠃌→一」不同（98/新世纪版顺笔顺）' },
+    '兜': { cat: 'c', v98: false, v86: true, v06: false, reason86: '86 版先拆左侧再拆中间「白」，与标准笔顺先写中间「白」不同（98/新世纪版先拆「白」顺笔顺）' },
+    '面': { cat: 'w', v98: true, v86: false, v06: false, reason98: '98 版先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86/新世纪版拆上框「冂」→内部→底横，顺笔顺）' },
+    '缅': { cat: 'w', v98: true, v86: false, v06: false, reason98: '98 版右部「面」先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86/新世纪版顺笔顺）' },
+    '湎': { cat: 'w', v98: true, v86: false, v06: false, reason98: '98 版右部「面」先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86/新世纪版顺笔顺）' },
+    '腼': { cat: 'w', v98: true, v86: false, v06: false, reason98: '98 版右部「面」先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86/新世纪版顺笔顺）' }
   };
   const RECOG_STROKE_CODE = { G:'h', F:'h', D:'h', H:'v', J:'v', K:'v', T:'l', R:'l', E:'l', Y:'d', U:'d', I:'d', N:'f', B:'f', V:'f' };
   function getRecogKey98(d98) {
@@ -1723,6 +1747,11 @@
     }
     return '';
   }
+  function getRecogKey06(d06) {
+    if (!d06 || !d06.steps || d06.steps.length < 2) return '';
+    const last = d06.steps[d06.steps.length - 1];
+    return (last.isRecog || RECOG_RIDS_86[last.id]) ? last.key : '';
+  }
   function buildRecogMismatchReason(recogKey, lastStrokeName, isZou) {
     const rs = RECOG_STROKE_CODE[recogKey] || '';
     const recogStrokeName = (STROKE_MAP[rs] && STROKE_MAP[rs][1]) || '';
@@ -1732,19 +1761,21 @@
     }
     return `末笔识别码为 ${recogKey}（${recogDesc}，末笔取「${recogStrokeName}」），与书写笔顺末笔「${lastStrokeName}」不一致`;
   }
-  function getOrderDiffInfo(ch, d98Opt, d86Opt) {
+  function getOrderDiffInfo(ch, d98Opt, d86Opt, d06Opt) {
     if (!ch || ch === ROOT_PH) return null;
     let cat = '';
-    let v98 = false, v86 = false;
-    let reason98 = '', reason86 = '';
+    let v98 = false, v86 = false, v06 = false;
+    let reason98 = '', reason86 = '', reason06 = '';
 
     const ov = ORDER_DIFF_VER_OVERRIDE[ch];
     if (ov) {
       cat = ov.cat || 'c';
       v98 = Boolean(ov.v98);
       v86 = Boolean(ov.v86);
+      v06 = Boolean(ov.v06);
       reason98 = ov.reason98 || '';
       reason86 = ov.reason86 || '';
+      reason06 = ov.reason06 || '';
     } else {
       const mapped = ORDER_DIFF_MAP[ch];
       if (mapped && ORDER_DIFF_REASON[mapped]) {
@@ -1753,28 +1784,37 @@
         v86 = true;
         reason98 = ORDER_DIFF_REASON[mapped];
         reason86 = ORDER_DIFF_REASON[mapped];
+        // 新世纪五笔对「戈/戊」及部分传统顺笔字改按规范笔顺取码，仅全包围「囗」/左三包围「匚」/走之识别码沿用规则
+        if (mapped === 'w' || mapped === 'k' || mapped === 'z') {
+          v06 = true;
+          reason06 = ORDER_DIFF_REASON[mapped];
+        }
       }
     }
 
-    // Dynamic check: whenever 98/86 last-stroke recognition code disagrees with writing stroke order's final stroke
+    // Dynamic check: whenever 98/86/06 last-stroke recognition code disagrees with writing stroke order's final stroke
     const seq = STROKES[ch] || '';
     const lastCode = seq ? seq[seq.length - 1] : '';
     const lastName = (lastCode && STROKE_MAP[lastCode]) ? STROKE_MAP[lastCode][1] : '';
     if (lastCode && lastName) {
-      const codes = (d98Opt !== undefined || d86Opt !== undefined)
-        ? { d98: d98Opt, d86: d86Opt, c86: (d86Opt ? d86Opt.code : (C86[ch] || '')).toUpperCase() }
+      const codes = (d98Opt !== undefined || d86Opt !== undefined || d06Opt !== undefined)
+        ? { d98: d98Opt, d86: d86Opt, d06: d06Opt, c86: (d86Opt ? d86Opt.code : (C86[ch] || '')).toUpperCase() }
         : getCodes(ch);
-      const d98 = codes.d98, d86 = codes.d86, c86 = codes.c86;
+      const d98 = codes.d98, d86 = codes.d86, d06 = codes.d06, c86 = codes.c86;
       const r98 = getRecogKey98(d98);
       const r86 = getRecogKey86(ch, d86, c86, d98);
+      const r06 = getRecogKey06(d06);
       const rs98 = r98 ? RECOG_STROKE_CODE[r98] : '';
       const rs86 = r86 ? RECOG_STROKE_CODE[r86] : '';
+      const rs06 = r06 ? RECOG_STROKE_CODE[r06] : '';
       const mis98 = Boolean(rs98 && rs98 !== lastCode);
       const mis86 = Boolean(rs86 && rs86 !== lastCode);
-      if (mis98 || mis86) {
+      const mis06 = Boolean(rs06 && rs06 !== lastCode);
+      if (mis98 || mis86 || mis06) {
         const isZouBase = seq.length >= 4 && lastCode === 'd' && STRUCT_MAP[ch] === 'se';
         const hasZou98 = Boolean(isZouBase && d98 && d98.steps.some(st => st.key === 'P'));
         const hasZou86 = Boolean(isZouBase && ((d86 && d86.steps.some(st => st.key === 'P')) || (c86 && c86.includes('P'))));
+        const hasZou06 = Boolean(isZouBase && d06 && d06.steps.some(st => st.key === 'P'));
         if (mis98) {
           const note98 = buildRecogMismatchReason(r98, lastName, hasZou98);
           v98 = true;
@@ -1787,11 +1827,17 @@
           reason86 = reason86 ? `${reason86}；且${note86}` : note86;
           if (!cat) cat = hasZou86 ? 'z' : 'r';
         }
+        if (mis06) {
+          const note06 = buildRecogMismatchReason(r06, lastName, hasZou06);
+          v06 = true;
+          reason06 = reason06 ? `${reason06}；且${note06}` : note06;
+          if (!cat) cat = hasZou06 ? 'z' : 'r';
+        }
       }
     }
 
-    if (!v98 && !v86) return null;
-    return { cat, v98, v86, reason98, reason86, reason: reason98 || reason86 };
+    if (!v98 && !v86 && !v06) return null;
+    return { cat, v98, v86, v06, reason98, reason86, reason06, reason: reason98 || reason86 || reason06 };
   }
   let PINYIN = Object.create(null);
   let CHAR_DEF = Object.create(null);
@@ -1838,13 +1884,29 @@
       D86_FULL[ch] = { code, enc, struct, recog };
     }
   })();
+  const D06_FULL = Object.create(null);
+  (function parseD06Full() {
+    const lines = (RAW.d06Full || '').split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (!line) continue;
+      const parts = line.split(':');
+      if (parts.length < 3 || !parts[0]) continue;
+      const ch = parts[0], code = parts[1], enc = parts[2], recog = parts[3] === '1';
+      if (!C06[ch] && code) C06[ch] = code;
+      D06_FULL[ch] = { code, enc, recog };
+    }
+  })();
   const ROOT_EX_86_RAW = RAW.rootExamples86 || {};
   const ROOT_EX_86_VEC = RAW.rootExamples86Vec || {};
   const ROOT_MAIN_98 = RAW.rootMain98 || {};
   const ROOT_MAIN_86 = RAW.rootMain86 || {};
+  const ROOT_MAIN_06 = RAW.rootMain06 || {};
   const SVGS98 = RAW.svgs98;
   const KEY_ROOTS_98 = RAW.keyRoots98;
   const ROOT_EX_98 = RAW.rootExamples98;
+  const KEY_ROOTS_06 = RAW.keyRoots06 || {};
+  const ROOT_EX_06 = RAW.rootExamples06 || {};
   const ROOTS86 = RAW.roots86;
 
   // All 15 dedicated 98-Wubi recognition code root IDs
@@ -1864,11 +1926,12 @@
     'U+E1AD': 'N', 'U+E1DF': 'B', 'U+E1FA': 'V'
   };
 
-  let REV98 = null, REV86 = null;
+  let REV98 = null, REV86 = null, REV06 = null;
   function ensureReverse() {
     if (REV98) return;
     REV98 = Object.create(null);
     REV86 = Object.create(null);
+    REV06 = Object.create(null);
     for (const [ch, code] of Object.entries(C98)) {
       for (let len = 1; len <= code.length; len++) {
         const p = code.slice(0, len);
@@ -1883,9 +1946,16 @@
         if (REV86[p].length < 40) REV86[p].push([ch, code]);
       }
     }
+    for (const [ch, code] of Object.entries(C06)) {
+      for (let len = 1; len <= code.length; len++) {
+        const p = code.slice(0, len);
+        if (!REV06[p]) REV06[p] = [];
+        if (REV06[p].length < 40) REV06[p].push([ch, code]);
+      }
+    }
   }
 
-  let EXACT98 = null, EXACT86 = null;
+  let EXACT98 = null, EXACT86 = null, EXACT06 = null;
   function homocodeRank(ch) {
     const cp = ch.codePointAt(0);
     const inCore = ch in STROKES ? 0 : 1;
@@ -1901,6 +1971,7 @@
     if (EXACT98) return;
     EXACT98 = Object.create(null);
     EXACT86 = Object.create(null);
+    EXACT06 = Object.create(null);
     for (const [ch, code] of Object.entries(C98)) {
       if (!code || !isPublicCjkChar(ch)) continue;
       (EXACT98[code] || (EXACT98[code] = [])).push(ch);
@@ -1909,11 +1980,15 @@
       if (!code || !isPublicCjkChar(ch)) continue;
       (EXACT86[code] || (EXACT86[code] = [])).push(ch);
     }
+    for (const [ch, code] of Object.entries(C06)) {
+      if (!code || !isPublicCjkChar(ch)) continue;
+      (EXACT06[code] || (EXACT06[code] = [])).push(ch);
+    }
   }
   function getHomocodes(ver, codeUpper, selfCh) {
     if (!codeUpper) return [];
     ensureExactCodes();
-    const map = ver === '98' ? EXACT98 : EXACT86;
+    const map = ver === '98' ? EXACT98 : (ver === '06' ? EXACT06 : EXACT86);
     const list = map[codeUpper.toLowerCase()];
     if (!list || list.length <= 1) return [];
     return list
@@ -1923,7 +1998,7 @@
   function getHomocodeCount(ver, codeUpper, selfCh) {
     if (!codeUpper) return 0;
     ensureExactCodes();
-    const map = ver === '98' ? EXACT98 : EXACT86;
+    const map = ver === '98' ? EXACT98 : (ver === '06' ? EXACT06 : EXACT86);
     const list = map[codeUpper.toLowerCase()];
     if (!list || list.length <= 1) return 0;
     let cnt = 0;
@@ -1932,40 +2007,40 @@
     }
     return cnt;
   }
-  function buildHomocodeBadge(ch, c98, c86) {
+  function buildHomocodeBadge(ch, c98, c86, c06) {
     const n98 = getHomocodeCount('98', c98, ch);
     const n86 = getHomocodeCount('86', c86, ch);
-    if (!n98 && !n86) return { html: '', tip: '', n98: 0, n86: 0 };
-    if (n98 && n86 && n98 === n86) {
-      const tip = `98/86 版各有 ${n98} 个重码字`;
-      return { html: `<span class="hc-badge same" title="${tip}">${n98}</span>`, tip, n98, n86 };
+    const n06 = getHomocodeCount('06', c06, ch);
+    if (!n98 && !n86 && !n06) return { html: '', tip: '', n98: 0, n86: 0, n06: 0 };
+    if (n98 && n86 && n06 && n98 === n86 && n86 === n06) {
+      const tip = `98/86/新世纪版各有 ${n98} 个重码字`;
+      return { html: `<span class="hc-badge same" title="${tip}">${n98}</span>`, tip, n98, n86, n06 };
     }
-    if (n98 && !n86) {
-      const tip = `98 版有 ${n98} 个重码字（86 版无重码）`;
-      return { html: `<span class="hc-badge v98" title="${tip}">${n98}</span>`, tip, n98, n86 };
-    }
-    if (!n98 && n86) {
-      const tip = `86 版有 ${n86} 个重码字（98 版无重码）`;
-      return { html: `<span class="hc-badge v86" title="${tip}">${n86}</span>`, tip, n98, n86 };
-    }
-    const tip = `98 版有 ${n98} 个重码字 · 86 版有 ${n86} 个重码字`;
+    const tipParts = [
+      `98 版 ${n98} 个重码`,
+      `86 版 ${n86} 个重码`,
+      `新世纪版 ${n06} 个重码`
+    ];
+    const tip = tipParts.join(' · ');
+    if (n98 && !n86 && !n06) return { html: `<span class="hc-badge v98" title="${tip}">${n98}</span>`, tip, n98, n86, n06 };
+    if (!n98 && n86 && !n06) return { html: `<span class="hc-badge v86" title="${tip}">${n86}</span>`, tip, n98, n86, n06 };
+    if (!n98 && !n86 && n06) return { html: `<span class="hc-badge v06" title="${tip}">${n06}</span>`, tip, n98, n86, n06 };
     return {
-      html: `<span class="hc-badge both" title="${tip}"><span class="v98">${n98}</span><span class="sep">/</span><span class="v86">${n86}</span></span>`,
-      tip,
-      n98,
-      n86
+      html: `<span class="hc-badge both" title="${tip}"><span class="v98">${n98}</span><span class="sep">/</span><span class="v86">${n86}</span><span class="sep">/</span><span class="v06">${n06}</span></span>`,
+      tip, n98, n86, n06
     };
   }
   function renderHomocodeStrip(ver, codeUpper, selfCh) {
     const list = getHomocodes(ver, codeUpper, selfCh);
     if (!list.length) return '';
     const limit = 16;
+    const verLabel = ver === '06' ? '新世纪' : `${ver} 版`;
     ensureDynExtFontsForChars(list.slice(0, limit), UI_FONT_FAM);
-    const chips = list.map((c, i) => `<button type="button" class="hc-chip${i >= limit ? ' hc-hidden' : ''}" data-pick-homocode="${esc(c)}" data-glyph-char="${esc(c)}" title="查看「${esc(c)}」拆解（${ver} 版重码 ${esc(codeUpper)}）">${esc(c)}</button>`).join('');
+    const chips = list.map((c, i) => `<button type="button" class="hc-chip${i >= limit ? ' hc-hidden' : ''}" data-pick-homocode="${esc(c)}" data-glyph-char="${esc(c)}" title="查看「${esc(c)}」拆解（${verLabel}重码 ${esc(codeUpper)}）">${esc(c)}</button>`).join('');
     const moreBtn = list.length > limit
       ? `<button type="button" class="hc-more" data-hc-expand="1">展开全部（共 ${list.length} 字）</button>`
       : '';
-    return `<div class="homocode-strip"><span class="hc-label v${ver}">${ver} 版重码 <code>${esc(codeUpper)}</code>（${list.length} 字）</span><div class="hc-list">${chips}${moreBtn}</div></div>`;
+    return `<div class="homocode-strip"><span class="hc-label v${ver}">${verLabel}重码 <code>${esc(codeUpper)}</code>（${list.length} 字）</span><div class="hc-list">${chips}${moreBtn}</div></div>`;
   }
   function resolveFallback86Steps(ch, c86, d98) {
     const len = c86.length;
@@ -2016,32 +2091,32 @@
   }
 
   const KEYS_META = {
-    G: { zone: 1, pos: '11', name98: '王', hint98: '王旁青头五夫一', name86: '王' },
-    F: { zone: 1, pos: '12', name98: '土', hint98: '土干十寸未甘雨', name86: '土' },
-    D: { zone: 1, pos: '13', name98: '大', hint98: '大犬戊其古石厂', name86: '大' },
-    S: { zone: 1, pos: '14', name98: '木', hint98: '木丁西甫一四里', name86: '木' },
-    A: { zone: 1, pos: '15', name98: '工', hint98: '工戈草头右框七', name86: '工' },
-    H: { zone: 2, pos: '21', name98: '目', hint98: '目上卜止虎头具', name86: '目' },
-    J: { zone: 2, pos: '22', name98: '日', hint98: '日早两竖与虫依', name86: '日' },
-    K: { zone: 2, pos: '23', name98: '口', hint98: '口中两川三个竖', name86: '口' },
-    L: { zone: 2, pos: '24', name98: '田', hint98: '田甲方框四车里', name86: '田' },
-    M: { zone: 2, pos: '25', name98: '山', hint98: '山由贝骨下框集', name86: '山' },
-    T: { zone: 3, pos: '31', name98: '禾', hint98: '禾竹反文双人立', name86: '禾' },
-    R: { zone: 3, pos: '32', name98: '白', hint98: '白斤气丘叉手提', name86: '白' },
-    E: { zone: 3, pos: '33', name98: '月', hint98: '月用力豸毛衣臼', name86: '月' },
-    W: { zone: 3, pos: '34', name98: '人', hint98: '人八登头单人几', name86: '人' },
-    Q: { zone: 3, pos: '35', name98: '金', hint98: '金夕鸟儿犭边鱼', name86: '金' },
-    Y: { zone: 4, pos: '41', name98: '言', hint98: '言文方点谁人去', name86: '言' },
-    U: { zone: 4, pos: '42', name98: '立', hint98: '立辛六羊病门里', name86: '立' },
-    I: { zone: 4, pos: '43', name98: '水', hint98: '水族三点鳖头小', name86: '水' },
-    O: { zone: 4, pos: '44', name98: '火', hint98: '火业广鹿四点米', name86: '火' },
-    P: { zone: 4, pos: '45', name98: '之', hint98: '之字宝盖补礻衤', name86: '之' },
-    N: { zone: 5, pos: '51', name98: '已', hint98: '已类左框心尸羽', name86: '已' },
-    B: { zone: 5, pos: '52', name98: '子', hint98: '子耳了也乃框皮', name86: '子' },
-    V: { zone: 5, pos: '53', name98: '女', hint98: '女刀九艮山西倒', name86: '女' },
-    C: { zone: 5, pos: '54', name98: '又', hint98: '又巴牛厶马失蹄', name86: '又' },
-    X: { zone: 5, pos: '55', name98: '幺', hint98: '幺母贯头弓和匕', name86: '纟' },
-    Z: { zone: 0, pos: '--', name98: '万能', hint98: '学习查询键（代替未知键）', name86: '万能' }
+    G: { zone: 1, pos: '11', name98: '王', hint98: '王旁青头五夫一', name86: '王', name06: '王', hint06: '王旁青头五一提' },
+    F: { zone: 1, pos: '12', name98: '土', hint98: '土干十寸未甘雨', name86: '土', name06: '土', hint06: '土士二干十寸雨' },
+    D: { zone: 1, pos: '13', name98: '大', hint98: '大犬戊其古石厂', name86: '大', name06: '大', hint06: '大三肆头古石厂' },
+    S: { zone: 1, pos: '14', name98: '木', hint98: '木丁西甫一四里', name86: '木', name06: '木', hint06: '木丁西边要无女' },
+    A: { zone: 1, pos: '15', name98: '工', hint98: '工戈草头右框七', name86: '工', name06: '工', hint06: '工戈草头右框七' },
+    H: { zone: 2, pos: '21', name98: '目', hint98: '目上卜止虎头具', name86: '目', name06: '目', hint06: '目止具头卜虎皮' },
+    J: { zone: 2, pos: '22', name98: '日', hint98: '日早两竖与虫依', name86: '日', name06: '日', hint06: '日曰两竖与虫依' },
+    K: { zone: 2, pos: '23', name98: '口', hint98: '口中两川三个竖', name86: '口', name06: '口', hint06: '口中两川三个竖' },
+    L: { zone: 2, pos: '24', name98: '田', hint98: '田甲方框四车里', name86: '田', name06: '田', hint06: '田框四车甲单底' },
+    M: { zone: 2, pos: '25', name98: '山', hint98: '山由贝骨下框集', name86: '山', name06: '山', hint06: '山由贝骨下框里' },
+    T: { zone: 3, pos: '31', name98: '禾', hint98: '禾竹反文双人立', name86: '禾', name06: '禾', hint06: '禾竹牛旁卧人立' },
+    R: { zone: 3, pos: '32', name98: '白', hint98: '白斤气丘叉手提', name86: '白', name06: '白', hint06: '白斤气头叉手提' },
+    E: { zone: 3, pos: '33', name98: '月', hint98: '月用力豸毛衣臼', name86: '月', name06: '月', hint06: '月舟衣力豕豸臼' },
+    W: { zone: 3, pos: '34', name98: '人', hint98: '人八登头单人几', name86: '人', name06: '人', hint06: '人八登祭风头几' },
+    Q: { zone: 3, pos: '35', name98: '金', hint98: '金夕鸟儿犭边鱼', name86: '金', name06: '金', hint06: '金夕犭儿包头鱼' },
+    Y: { zone: 4, pos: '41', name98: '言', hint98: '言文方点谁人去', name86: '言', name06: '言', hint06: '言文方点在四一' },
+    U: { zone: 4, pos: '42', name98: '立', hint98: '立辛六羊病门里', name86: '立', name06: '立', hint06: '立带两点病门里' },
+    I: { zone: 4, pos: '43', name98: '水', hint98: '水族三点鳖头小', name86: '水', name06: '水', hint06: '水边一族三点小' },
+    O: { zone: 4, pos: '44', name98: '火', hint98: '火业广鹿四点米', name86: '火', name06: '火', hint06: '火变三态广二米' },
+    P: { zone: 4, pos: '45', name98: '之', hint98: '之字宝盖补礻衤', name86: '之', name06: '之', hint06: '之字宝盖补示衣' },
+    N: { zone: 5, pos: '51', name98: '已', hint98: '已类左框心尸羽', name86: '已', name06: '已', hint06: '已类左框心尸羽' },
+    B: { zone: 5, pos: '52', name98: '子', hint98: '子耳了也乃框皮', name86: '子', name06: '子', hint06: '子耳了也乃齿底' },
+    V: { zone: 5, pos: '53', name98: '女', hint98: '女刀九艮山西倒', name86: '女', name06: '女', hint06: '女刀九巡录无水' },
+    C: { zone: 5, pos: '54', name98: '又', hint98: '又巴牛厶马失蹄', name86: '又', name06: '又', hint06: '又巴甬矣马失蹄' },
+    X: { zone: 5, pos: '55', name98: '幺', hint98: '幺母贯头弓和匕', name86: '纟', name06: '幺', hint06: '幺母绞丝弓三匕' },
+    Z: { zone: 0, pos: '--', name98: '万能', hint98: '学习查询键（代替未知键）', name86: '万能', name06: '万能', hint06: '学习查询键（代替未知键）' }
   };
 
   const ZONE_NAMES = { 1: '横区', 2: '竖区', 3: '撇区', 4: '捺区', 5: '折区' };
@@ -2099,6 +2174,7 @@
   const NON_KEYNAME_ROOT_SET = new Set([
     ...Object.values(ROOT_MAIN_98 || {}),
     ...Object.values(ROOT_MAIN_86 || {}),
+    ...Object.values(ROOT_MAIN_06 || {}),
     ...Array.from('一丨丿丶乙乃九也几戈气戋竹马')
   ].filter(c => c && !KEYNAME_SET.has(c)));
   function getCharCategory(ch) {
@@ -2116,7 +2192,7 @@
     chars: [], selectedChar: '养', kbVersion: '98', inspectedKey: null,
     placeholderRoot: null,
     chartVersion: '98', activeTab: 'lookup',
-    learnVersion: '98', learnChapter98: 0, learnChapter86: 0,
+    learnVersion: '98', learnChapter98: 0, learnChapter86: 0, learnChapter06: 0,
     posterVersion: '98',
     posterZoom: 0.92, posterShowMnemonic: true, posterSoftStyle: false,
     posterSpotQuery: '', posterSelectedRoot: null
@@ -2268,12 +2344,25 @@
     }) : [];
     return { code: code.toUpperCase(), struct, steps, isVector: false };
   }
+  function parseD06(ch) {
+    const vf = D06_FULL[ch];
+    if (!vf || !vf.code || !vf.enc) return null;
+    const steps = [];
+    for (let i = 0; i < vf.code.length && i * 2 + 1 < vf.enc.length; i++) {
+      const idx = parseInt(vf.enc.slice(i * 2, i * 2 + 2), 36);
+      const rid = RID_LIST_86[idx] || '';
+      const isRecog = (vf.recog || Boolean(RECOG_RIDS_86[rid])) && i === vf.code.length - 1 && vf.code.length >= 2;
+      steps.push({ key: vf.code[i].toUpperCase(), id: rid, isRecog });
+    }
+    return { code: vf.code.toUpperCase(), steps, isVector: true };
+  }
   function getCodes(ch) {
-    const d98 = parseD98(ch), d86 = parseD86(ch);
+    const d98 = parseD98(ch), d86 = parseD86(ch), d06 = parseD06(ch);
     return {
       c98: (d98 ? d98.code : (C98[ch] || '')).toUpperCase(),
       c86: (d86 ? d86.code : (C86[ch] || '')).toUpperCase(),
-      d98, d86
+      c06: (d06 ? d06.code : (C06[ch] || '')).toUpperCase(),
+      d98, d86, d06
     };
   }
   function extractChars(str) {
@@ -2282,14 +2371,15 @@
       if (/\s/.test(ch)) continue;
       if (ch === ROOT_PH && state.placeholderRoot) { out.push(ch); continue; }
       const cp = ch.codePointAt(0);
-      if (C98[ch] || C86[ch] || D98_ENC[ch] || D86[ch] || ch === '〇' || (cp >= 0x3400 && cp <= 0x323AF)) out.push(ch);
+      if (C98[ch] || C86[ch] || C06[ch] || D98_ENC[ch] || D86[ch] || D06_FULL[ch] || ch === '〇' || (cp >= 0x3400 && cp <= 0x323AF)) out.push(ch);
     }
     return out;
   }
-  function renderKeycaps(code, otherCode) {
+  function renderKeycaps(code, ...otherCodes) {
     if (!code) return '<span style="color:var(--text-3);font-size:13px;">未收录</span>';
+    const others = otherCodes.filter(Boolean);
     return Array.from(code).map((k, i) => {
-      const diff = otherCode && otherCode[i] && otherCode[i] !== k;
+      const diff = others.some(oc => oc[i] && oc[i] !== k);
       return `<span class="keycap ${zoneClass(k)} ${diff ? 'diff-hl' : ''}" title="第${i+1}码：${k}（${KEYS_META[k]?.pos || ''} ${ZONE_NAMES[KEYS_META[k]?.zone] || ''}）">${k}</span>`;
     }).join('');
   }
@@ -2680,7 +2770,7 @@
   let STROKE_ANIM_ALL_PROMISE = null;
   let strokeAnimReqId = 0;
   let strokeAnimState = {
-    ch: '', strokes: [], medians: [], transforms: [], isComposed: false, isFiveStrokeDemo: false, strokeLabels: [], idx: 0, playing: false,
+    ch: '', strokes: [], medians: [], transforms: [], isComposed: false, isSynthesized: false, isFiveStrokeDemo: false, strokeLabels: [], idx: 0, playing: false,
     speed: 1, rafId: 0, timerId: 0
   };
   const SA_SPEEDS = [0.6, 1, 1.6];
@@ -2727,7 +2817,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=43`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=49`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -2784,18 +2874,18 @@
   }
 
   const IDS_NORM_BOXES = {
-    '⿰': [[0.02, 0.03, 0.47, 0.94], [0.51, 0.03, 0.47, 0.94]],
-    '⿲': [[0.01, 0.04, 0.31, 0.92], [0.345, 0.04, 0.31, 0.92], [0.68, 0.04, 0.31, 0.92]],
-    '⿱': [[0.04, 0.02, 0.92, 0.47], [0.04, 0.51, 0.92, 0.47]],
-    '⿳': [[0.04, 0.01, 0.92, 0.31], [0.04, 0.345, 0.92, 0.31], [0.04, 0.68, 0.92, 0.31]],
-    '⿴': [[0.03, 0.03, 0.94, 0.94], [0.24, 0.24, 0.52, 0.52]],
-    '⿸': [[0.03, 0.03, 0.94, 0.94], [0.31, 0.30, 0.63, 0.64]],
-    '⿹': [[0.03, 0.03, 0.94, 0.94], [0.08, 0.30, 0.63, 0.64]],
-    '⿺': [[0.03, 0.05, 0.94, 0.90], [0.30, 0.05, 0.64, 0.68]],
-    '⿵': [[0.04, 0.03, 0.92, 0.94], [0.23, 0.28, 0.54, 0.64]],
-    '⿶': [[0.04, 0.05, 0.92, 0.90], [0.23, 0.06, 0.54, 0.63]],
-    '⿷': [[0.04, 0.03, 0.92, 0.94], [0.29, 0.20, 0.64, 0.60]],
-    '⿻': [[0.04, 0.04, 0.92, 0.92], [0.04, 0.04, 0.92, 0.92]],
+    '⿰': [[0.00, 0.00, 0.47, 1.00], [0.51, 0.00, 0.49, 1.00]],
+    '⿲': [[0.00, 0.00, 0.31, 1.00], [0.345, 0.00, 0.31, 1.00], [0.69, 0.00, 0.31, 1.00]],
+    '⿱': [[0.00, 0.00, 1.00, 0.47], [0.00, 0.52, 1.00, 0.48]],
+    '⿳': [[0.00, 0.00, 1.00, 0.31], [0.00, 0.345, 1.00, 0.31], [0.00, 0.69, 1.00, 0.31]],
+    '⿴': [[0.00, 0.00, 1.00, 1.00], [0.22, 0.22, 0.56, 0.56]],
+    '⿸': [[0.00, 0.00, 1.00, 1.00], [0.30, 0.28, 0.68, 0.70]],
+    '⿹': [[0.00, 0.00, 1.00, 1.00], [0.04, 0.28, 0.68, 0.70]],
+    '⿺': [[0.00, 0.02, 1.00, 0.96], [0.28, 0.02, 0.70, 0.72]],
+    '⿵': [[0.00, 0.00, 1.00, 1.00], [0.20, 0.26, 0.60, 0.68]],
+    '⿶': [[0.00, 0.02, 1.00, 0.96], [0.20, 0.04, 0.60, 0.66]],
+    '⿷': [[0.00, 0.00, 1.00, 1.00], [0.28, 0.18, 0.68, 0.64]],
+    '⿻': [[0.00, 0.00, 1.00, 1.00], [0.00, 0.00, 1.00, 1.00]],
   };
 
   const FIVE_STROKE_PATHS = {
@@ -2807,7 +2897,23 @@
   };
 
   const IDS_LU_NARROW_OUTERS = new Set(['辶', '廴', '𠃊', '乚', '㇉', '乛', '乙']);
-  const IDS_THIN_TOP = new Set(['一', '亠', '冖', '宀', '艹', '丷', '八', '䒑', '𠂉']);
+  const IDS_LU_EXT_TEMPLATES = {
+    '毛': { src: '毡', n: 4, inner: [0.45, 0.06, 0.48, 0.70] },
+    '走': { src: '赶', n: 7, inner: [0.46, 0.08, 0.50, 0.68] },
+    '風': { src: '颶', n: 9, inner: [0.52, 0.08, 0.44, 0.64] },
+    '鬼': { src: '魅', n: 9, inner: [0.49, 0.06, 0.46, 0.68] },
+    '尢': { src: '尴', n: 3, inner: [0.42, 0.08, 0.50, 0.66] },
+    '风': { src: '飓', n: 4, inner: [0.46, 0.08, 0.48, 0.66] },
+    '九': { src: '旭', n: 2, inner: [0.48, 0.10, 0.44, 0.60] },
+    '是': { src: '题', n: 9, inner: [0.48, 0.08, 0.46, 0.66] },
+  };
+  const IDS_NARROW_LEFT = new Set(Array.from('亻氵扌讠纟阝彳犭钅饣忄礻衤冫刂卩丬牜⺡⺘⺨⺧'));
+  const IDS_SHORT_LEFT = new Set(Array.from('口'));
+  const IDS_MIDH_LEFT = new Set(Array.from('山田石目日虫'));
+  const IDS_MED_LEFT = new Set(Array.from('木口土火日月女子马弓舟禾白王石田目山虫车贝见足身骨鱼鸟米酉巾歹'));
+  const IDS_NARROW_RIGHT = new Set(Array.from('刂阝卩戈彡寸欠斤攵殳页頁鸟鳥'));
+  const IDS_THIN_TOP = new Set(['一', '亠', '冖', '宀', '艹', '丷', '八', '䒑', '𠂉', '⺮', '雨', '癶', '罒', '四', '穴', '⺈', '𠂊']);
+  const IDS_THIN_BOT = new Set(Array.from('灬心皿一二土工口儿几贝寸廾'));
 
   function idsSubtreeLen(toks, start) {
     let idx = start;
@@ -2834,11 +2940,68 @@
         leaves.push({ ch: t, box: curBox });
         return true;
       }
-      if (t === '⿺') {
+      let luExtTpl = null;
+      if (t === '⿰') {
+        const l0 = idsSubtreeLen(toks, pos);
+        const l1 = l0 ? idsSubtreeLen(toks, pos + l0) : 0;
+        if (l0 && l1) {
+          const c0 = l0 === 1 ? toks[pos] : '';
+          const c1 = l1 === 1 ? toks[pos + l0] : '';
+          const gap = 0.04;
+          let w0 = 0.48;
+          let ly0 = 0.00, lh0 = 1.00;
+          if (IDS_SHORT_LEFT.has(c0)) {
+            w0 = l1 > 1 ? 0.28 : 0.32;
+            ly0 = 0.16; lh0 = 0.46;
+          } else if (IDS_NARROW_LEFT.has(c0)) {
+            w0 = l1 > 1 ? 0.27 : 0.30;
+          } else if (IDS_MIDH_LEFT.has(c0)) {
+            w0 = l1 > 1 ? 0.32 : 0.36;
+            ly0 = 0.10; lh0 = 0.76;
+          } else if (IDS_MED_LEFT.has(c0)) {
+            w0 = l1 > 1 ? 0.34 : 0.38;
+          } else if (IDS_NARROW_RIGHT.has(c1)) {
+            w0 = 0.64;
+          } else if (l0 === 1 && l1 > 1) {
+            w0 = 0.39;
+          } else if (l0 > 1 && l1 === 1) {
+            w0 = 0.57;
+          }
+          const w1 = 1 - gap - w0;
+          subRatios = [[0.00, ly0, w0, lh0], [w0 + gap, 0.00, w1, 1.00]];
+        }
+      } else if (t === '⿱') {
+        const l0 = idsSubtreeLen(toks, pos);
+        const l1 = l0 ? idsSubtreeLen(toks, pos + l0) : 0;
+        if (l0 && l1) {
+          const c0 = l0 === 1 ? toks[pos] : '';
+          const c1 = l1 === 1 ? toks[pos + l0] : '';
+          const gap = 0.045;
+          let h0 = 0.475;
+          if (c0 === '一') {
+            h0 = 0.16;
+          } else if (IDS_THIN_TOP.has(c0)) {
+            h0 = 0.28;
+          } else if (c1 === '一') {
+            h0 = 0.78;
+          } else if (IDS_THIN_BOT.has(c1)) {
+            h0 = 0.66;
+          } else if (l0 === 1 && l1 > 1) {
+            h0 = 0.40;
+          } else if (l0 > 1 && l1 === 1) {
+            h0 = 0.56;
+          }
+          const h1 = 1 - gap - h0;
+          subRatios = [[0.00, 0.00, 1.00, h0], [0.00, h0 + gap, 1.00, h1]];
+        }
+      } else if (t === '⿺') {
         const firstTok = toks[pos];
-        if (!IDS_LU_NARROW_OUTERS.has(firstTok)) {
-          // Full-body bottom-left surround (毛/走/鬼/風/风/瓦/尢/元/九/是/虎/也 etc.): avoid overlapping inner glyph
-          subRatios = [[0.02, 0.05, 0.49, 0.90], [0.51, 0.05, 0.47, 0.78]];
+        if (Object.prototype.hasOwnProperty.call(IDS_LU_EXT_TEMPLATES, firstTok)) {
+          luExtTpl = IDS_LU_EXT_TEMPLATES[firstTok];
+          subRatios = [[0, 0, 1, 1], luExtTpl.inner];
+        } else if (!IDS_LU_NARROW_OUTERS.has(firstTok)) {
+          // Full-body bottom-left surround without dedicated extended template: avoid overlapping inner glyph
+          subRatios = [[0.00, 0.04, 0.48, 0.92], [0.51, 0.04, 0.49, 0.80]];
         }
       } else if (t === '⿳') {
         const l0 = idsSubtreeLen(toks, pos);
@@ -2847,15 +3010,15 @@
         if (l0 && l1 && l2) {
           const c0 = l0 === 1 ? toks[pos] : '';
           const c2 = l2 === 1 ? toks[pos + l0 + l1] : '';
-          const w0 = c0 === '一' ? 0.16 : (IDS_THIN_TOP.has(c0) ? 0.22 : 0.34);
-          const w2 = c2 === '一' ? 0.16 : 0.34;
+          const w0 = c0 === '一' ? 0.16 : (IDS_THIN_TOP.has(c0) ? 0.23 : 0.34);
+          const w2 = c2 === '一' ? 0.16 : (IDS_THIN_BOT.has(c2) ? 0.25 : 0.34);
           const w1 = 0.34;
           const sum = w0 + w1 + w2;
-          const h0 = 0.94 * (w0 / sum), h1 = 0.94 * (w1 / sum), h2 = 0.94 * (w2 / sum);
+          const h0 = 0.93 * (w0 / sum), h1 = 0.93 * (w1 / sum), h2 = 0.93 * (w2 / sum);
           subRatios = [
-            [0.04, 0.01, 0.92, h0],
-            [0.04, 0.01 + h0 + 0.02, 0.92, h1],
-            [0.04, 0.01 + h0 + 0.02 + h1 + 0.02, 0.92, h2],
+            [0.00, 0.00, 1.00, h0],
+            [0.00, h0 + 0.035, 1.00, h1],
+            [0.00, h0 + h1 + 0.07, 1.00, h2],
           ];
         }
       }
@@ -2867,11 +3030,15 @@
         if (!walk(childBoxes[i])) return false;
         childLeafGroups.push(leaves.splice(before));
       }
-      // Surround stroke order fixes:
-      // 1) ⿺ with 辶/廴: write inner part first, then 辶/廴 last
-      // 2) ⿷ with 匚/匸: write top stroke [0..1], then inner part, then bottom-left turn [1..2]
-      // 3) ⿴ with 囗: write left+top-right frame [0..2], then inner part, then closing bottom [2..3]
-      if (t === '⿺' && childLeafGroups[0].length === 1 && (childLeafGroups[0][0].ch === '辶' || childLeafGroups[0][0].ch === '廴')) {
+      // Surround stroke order & stretched-outer fixes:
+      // 1) ⿺ with stretched native template (毛/走/風/鬼/尢/风/九/是): borrow stretched outer strokes from native host char
+      // 2) ⿺ with 辶/廴: write inner part first, then 辶/廴 last
+      // 3) ⿷ with 匚/匸: write top stroke [0..1], then inner part, then bottom-left turn [1..2]
+      // 4) ⿴ with 囗: write left+top-right frame [0..2], then inner part, then closing bottom [2..3]
+      if (luExtTpl && childLeafGroups[0].length === 1) {
+        const o = childLeafGroups[0][0];
+        leaves.push({ ch: luExtTpl.src, box: o.box, slice: [0, luExtTpl.n] }, ...childLeafGroups[1]);
+      } else if (t === '⿺' && childLeafGroups[0].length === 1 && (childLeafGroups[0][0].ch === '辶' || childLeafGroups[0][0].ch === '廴')) {
         leaves.push(...childLeafGroups[1], ...childLeafGroups[0]);
       } else if (t === '⿷' && childLeafGroups[0].length === 1 && (childLeafGroups[0][0].ch === '匚' || childLeafGroups[0][0].ch === '匸')) {
         const o = childLeafGroups[0][0];
@@ -2888,33 +3055,81 @@
     return leaves;
   }
 
+  function computeMediansBBox(medians, s0, s1) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let j = s0; j < s1; j++) {
+      const m = medians && medians[j];
+      if (!m) continue;
+      const pairs = m.split(' ');
+      for (let p = 0; p < pairs.length; p++) {
+        const ci = pairs[p].indexOf(',');
+        if (ci <= 0) continue;
+        const x = parseFloat(pairs[p].slice(0, ci));
+        const y = parseFloat(pairs[p].slice(ci + 1));
+        if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+        if (x < x0) x0 = x; if (x > x1) x1 = x;
+        if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+    if (!Number.isFinite(x0)) return null;
+    const pad = 10;
+    let sx0 = Math.max(0, x0 - pad), sy0 = Math.max(0, y0 - pad);
+    let sx1 = Math.min(200, x1 + pad), sy1 = Math.min(200, y1 + pad);
+    let sw = sx1 - sx0, sh = sy1 - sy0;
+    // Prevent single ultra-thin strokes (一 / 丨) from stretching into thick blocks
+    const minSpan = 56;
+    if (sw < minSpan) {
+      const cx = (sx0 + sx1) / 2;
+      sx0 = Math.max(0, cx - minSpan / 2);
+      sx1 = Math.min(200, sx0 + minSpan);
+      sw = sx1 - sx0;
+    }
+    if (sh < minSpan) {
+      const cy = (sy0 + sy1) / 2;
+      sy0 = Math.max(0, cy - minSpan / 2);
+      sy1 = Math.min(200, sy0 + minSpan);
+      sh = sy1 - sy0;
+    }
+    return [sx0, sy0, Math.max(1, sw), Math.max(1, sh)];
+  }
+
   async function getStrokeAnimData(ch, meta) {
-    // Tier 1: Direct exact calligraphic vector (9,597 chars incl. all 184 main roots & 𰻝/𰻞/朙/㐂/𡗗)
+    // Tier 1: Direct calligraphic vector (9,581 native AnimCJK + 101 synthesized custom/component vectors tagged with direct[2]===1)
     const direct = await getStrokeAnimRaw(ch, meta);
     if (direct && Array.isArray(direct[0]) && direct[0].length) {
-      return { strokes: direct[0], medians: direct[1] || [], transforms: direct[0].map(() => ''), isComposed: false, isFiveStrokeDemo: false, strokeLabels: [] };
+      return { strokes: direct[0], medians: direct[1] || [], transforms: direct[0].map(() => ''), isComposed: false, isSynthesized: Boolean(direct[2]), isFiveStrokeDemo: false, strokeLabels: [] };
     }
-    // Tier 2: Recursive IDS tree calligraphic composer (+76,708 Ext A-H chars incl. 𠏎=⿱合⿰口年, 𠺈=⿰口⿱艹年, 𡒛, 𢆡)
+    // Tier 2: Recursive IDS tree calligraphic composer (+76,708 Ext A-H chars incl. 𠏎=⿱合⿰口年, 𠺈=⿰口⿱艹年, 𡒛, 𢆡, 𠈿=⿰亻⿱凹又)
     const idsExpr = getIdsExprForChar(ch);
     if (idsExpr) {
-      const leaves = parseIDSToLeaves(idsExpr, [4, 4, 192, 192]);
+      const leaves = parseIDSToLeaves(idsExpr, [16, 16, 168, 168]);
       if (leaves && leaves.length) {
         const compDatas = await Promise.all(leaves.map(lf => getStrokeAnimRaw(lf.ch, meta)));
         if (compDatas.every(d => d && Array.isArray(d[0]) && d[0].length)) {
           const strokes = [], medians = [], transforms = [];
           for (let i = 0; i < leaves.length; i++) {
             const [bx, by, bw, bh] = leaves[i].box;
-            const tf = `translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${(bw / 200).toFixed(4)},${(bh / 200).toFixed(4)})`;
             const [cs, cm] = compDatas[i];
             const s0 = leaves[i].slice ? leaves[i].slice[0] : 0;
             const s1 = leaves[i].slice ? Math.min(cs.length, leaves[i].slice[1]) : cs.length;
+            let tf = '';
+            // Template-sliced outer enclosures (e.g. 毡/赶/颶/囗/匚) already encode native outer geometry in 0..200 space
+            const bb = leaves[i].slice ? null : computeMediansBBox(cm, s0, s1);
+            if (bb) {
+              const [sx0, sy0, sw, sh] = bb;
+              const kx = bw / sw, ky = bh / sh;
+              const tx = bx - sx0 * kx, ty = by - sy0 * ky;
+              tf = `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${kx.toFixed(4)},${ky.toFixed(4)})`;
+            } else {
+              tf = `translate(${bx.toFixed(2)},${by.toFixed(2)}) scale(${(bw / 200).toFixed(4)},${(bh / 200).toFixed(4)})`;
+            }
             for (let j = s0; j < s1; j++) {
               strokes.push(cs[j]);
               medians.push((cm && cm[j]) || '');
               transforms.push(tf);
             }
           }
-          return { strokes, medians, transforms, isComposed: true, isFiveStrokeDemo: false, strokeLabels: [] };
+          return { strokes, medians, transforms, isComposed: true, isSynthesized: false, isFiveStrokeDemo: false, strokeLabels: [] };
         }
       }
     }
@@ -2929,7 +3144,7 @@
         transforms.push('');
         strokeLabels.push(p[2]);
       }
-      return { strokes, medians, transforms, isComposed: false, isFiveStrokeDemo: true, strokeLabels };
+      return { strokes, medians, transforms, isComposed: false, isSynthesized: false, isFiveStrokeDemo: true, strokeLabels };
     }
     return null;
   }
@@ -3120,26 +3335,35 @@
     }
     applyHeroVectorGlyph(ch, data);
 
-    const { strokes, medians, transforms, isComposed, isFiveStrokeDemo, strokeLabels } = data;
+    const { strokes, medians, transforms, isComposed, isSynthesized, isFiveStrokeDemo, strokeLabels } = data;
     strokeAnimState.ch = ch;
     strokeAnimState.strokes = strokes;
     strokeAnimState.medians = medians;
     strokeAnimState.transforms = transforms;
     strokeAnimState.isComposed = Boolean(isComposed);
+    strokeAnimState.isSynthesized = Boolean(isSynthesized);
     strokeAnimState.isFiveStrokeDemo = Boolean(isFiveStrokeDemo);
     strokeAnimState.strokeLabels = strokeLabels || [];
     strokeAnimState.idx = 0;
 
-    const hasTrueFontGhost = (isComposed || isFiveStrokeDemo) && !isFontGlyphMissing(ch, HERO_FONT_FAM);
+    const isAnySynth = Boolean(isComposed || isSynthesized || isFiveStrokeDemo);
+    const hasTrueFontGhost = isAnySynth && !isFontGlyphMissing(ch, HERO_FONT_FAM);
     const ghostHtml = hasTrueFontGhost
-      ? `<text x="100" y="102" text-anchor="middle" dominant-baseline="central" font-size="162" fill="currentColor" opacity="0.15" style="font-family:var(--font-hero);user-select:none;pointer-events:none;">${esc(ch)}</text>`
+      ? `<text x="100" y="102" text-anchor="middle" dominant-baseline="central" font-size="176" fill="currentColor" opacity="0.15" style="font-family:var(--font-hero);user-select:none;pointer-events:none;">${esc(ch)}</text>`
       : (isFiveStrokeDemo ? '' : strokes.map((d, i) => {
           const tf = transforms[i] ? ` transform="${transforms[i]}"` : '';
           return `<path d="${d}"${tf} fill="currentColor" opacity="0.14"/>`;
         }).join(''));
     const headTitle = isFiveStrokeDemo
-      ? '笔顺演示动画（五笔画示教）'
-      : (isComposed ? '笔顺书写动画（部件拼合）' : '笔顺书写动画');
+      ? '笔顺演示动画（五笔画合成）'
+      : (isComposed ? '笔顺书写动画（部件合成）' : (isSynthesized ? '笔顺书写动画（合成动画）' : '笔顺书写动画'));
+    const animNoteHtml = isSynthesized
+      ? `<div style="font-size:11px;color:var(--text-3);text-align:center;">${hasTrueFontGhost ? '注：此字动画为程序合成（非原生字库），淡灰底纹为真实字形供对照' : '注：此字动画为程序合成（非原生字库）'}</div>`
+      : (isComposed
+        ? `<div style="font-size:11px;color:var(--text-3);text-align:center;">${hasTrueFontGhost ? '注：此字动画由部件拼合合成（非原生字库），淡灰底纹为真实字形供对照' : '注：此字动画由部件拼合合成（非原生字库）'}</div>`
+        : (isFiveStrokeDemo ? (fetchMeta.failed
+          ? '<div style="font-size:11px;color:var(--text-3);text-align:center;">整字笔画数据下载失败，暂按五笔画合成示教（非原生字库） <button type="button" class="sa-btn" id="sa-retry" style="height:22px;padding:0 7px;font-size:11px;margin-left:4px;">重试下载</button></div>'
+          : `<div style="font-size:11px;color:var(--text-3);text-align:center;">${hasTrueFontGhost ? '注：此字动画按五笔画逐笔合成（非原生字库），淡灰底纹为真实字形供对照' : '注：此字动画按五笔画逐笔合成（非原生字库）'}</div>`) : ''));
     wrap.innerHTML = `
       <div class="stroke-anim-head">
         <span>${headTitle}</span>
@@ -3165,12 +3389,7 @@
         <button type="button" class="sa-btn icon" id="sa-next" title="下一笔">›</button>
         <button type="button" class="sa-btn" id="sa-speed" title="切换书写速度">${strokeAnimState.speed}×</button>
       </div>
-      ${isComposed
-        ? `<div style="font-size:11px;color:var(--text-3);text-align:center;">${hasTrueFontGhost ? '淡灰底纹为真实字形，逐笔轨迹按标准部件笔顺拼合' : '字体不含分笔轨迹，逐笔动画按标准部件笔顺拼合'}</div>`
-        : ''}
-      ${isFiveStrokeDemo ? (fetchMeta.failed
-        ? '<div style="font-size:11px;color:var(--text-3);text-align:center;">整字笔画数据下载失败，暂按五笔画示教 <button type="button" class="sa-btn" id="sa-retry" style="height:22px;padding:0 7px;font-size:11px;margin-left:4px;">重试下载</button></div>'
-        : `<div style="font-size:11px;color:var(--text-3);text-align:center;">${hasTrueFontGhost ? '淡灰底纹为真实字形，极生僻构件按标准笔顺单笔示教' : '极生僻构件暂无整字轮廓，按标准笔顺单笔示教'}</div>`) : ''}
+      ${animNoteHtml}
     `;
     wrap.classList.remove('hidden');
     const retryFallbackBtn = document.getElementById('sa-retry');
@@ -3218,28 +3437,30 @@
   function renderPlaceholderRootDetail(pr) {
     stopStrokeAnim();
     const m = KEYS_META[pr.key] || {};
-    const is98 = pr.ver === '98';
+    const ver = pr.ver === '06' ? '06' : (pr.ver === '98' ? '98' : '86');
+    const is98 = ver === '98', is06 = ver === '06';
+    const verDisp = is06 ? '新世纪（06）版' : `${ver} 版`;
     const h86 = ROOTS86[pr.key.toLowerCase()]?.hint || '';
-    const mnemonic = is98 ? (m.hint98 || '') : h86;
+    const mnemonic = is98 ? (m.hint98 || '') : (is06 ? (m.hint06 || '') : h86);
     const svgHtml = is98 ? svgForRoot98(pr.rid, pr.key) : svgForRoot86(pr.rid, pr.key);
 
     const heroEl = document.getElementById('hero-glyph');
     heroEl.classList.remove('cls-keyname', 'cls-root');
     heroEl.classList.add('is-root-ph', 'cls-root');
     heroEl.innerHTML = svgHtml;
-    heroEl.title = `${pr.ver} 版 ${pr.key} 键非独立成字码元`;
+    heroEl.title = `${verDisp} ${pr.key} 键非独立成字码元`;
 
     const pyEl = document.getElementById('hero-pinyin');
     if (pyEl) { pyEl.textContent = ''; pyEl.classList.add('hidden'); }
     const defEl = document.getElementById('hero-def');
     if (defEl) {
-      defEl.innerHTML = `<span class="hero-def-label">主字根说明</span>该字根为非独立成字偏旁构件（Unicode 标准无独立单字编码，输入框中以「${ROOT_PH}」占位）。归属 <strong>${pr.ver} 版 ${pr.key} 键</strong>（${esc(m.pos || '')} ${esc(ZONE_NAMES[m.zone] || '')}），口诀：${esc(mnemonic)}。点击上方字条中的任意例字即可查看整字拆解与笔顺动画。`;
+      defEl.innerHTML = `<span class="hero-def-label">主字根说明</span>该字根为非独立成字偏旁构件（Unicode 标准无独立单字编码，输入框中以「${ROOT_PH}」占位）。归属 <strong>${verDisp} ${pr.key} 键</strong>（${esc(m.pos || '')} ${esc(ZONE_NAMES[m.zone] || '')}），口诀：${esc(mnemonic)}。点击上方字条中的任意例字即可查看整字三版拆解与笔顺动画。`;
       defEl.classList.remove('hidden');
     }
 
     document.getElementById('hero-badges').innerHTML = [
       `<span class="badge cat-root">非主键字根</span>`,
-      `<span class="badge">${pr.ver} 版 ${pr.key} 键</span>`,
+      `<span class="badge">${verDisp} ${pr.key} 键</span>`,
       `<span class="badge">${esc(m.pos || '')} ${esc(ZONE_NAMES[m.zone] || '')}</span>`,
       `<span class="badge">无独立 Unicode 码位</span>`
     ].join('');
@@ -3249,7 +3470,7 @@
 
     const rootBoxHtml = `
       <div class="steps-flow">
-        <div class="root-box ${zoneClass(pr.key)}" data-inspect-key="${pr.key}" data-inspect-ver="${pr.ver}">
+        <div class="root-box ${zoneClass(pr.key)}" data-inspect-key="${pr.key}" data-inspect-ver="${ver}">
           <div class="step-idx"><span>主字根</span><span class="key-badge ${zoneClass(pr.key)}">${pr.key}</span></div>
           <div class="root-svg-wrap">${svgHtml}</div>
           <div class="root-caption">${escWithRareGlyphSpans(pr.ex ? '例字：' + Array.from(pr.ex).slice(0, 6).join('') : (m.pos || ''))}</div>
@@ -3257,41 +3478,35 @@
       </div>
       <div class="fallback-note">此项为当前选中的矢量主字根（非单独汉字）；上方已列出全部 ${Array.from(pr.ex || '').length} 个包含该字根的例字，点击即可逐个查看拆解。</div>`;
 
+    const firstEx = escWithRareGlyphSpans(Array.from(pr.ex || '')[0] || '');
     const card98 = document.getElementById('card-98');
     const card86 = document.getElementById('card-86');
-    if (is98) {
-      card98.innerHTML = `
-        <div class="ver-header">
-          <div class="ver-title-wrap"><span class="ver-pill v98">98 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">主码元矢量视图</span></div>
-          <div class="code-keycaps">${renderKeycaps(pr.key, '')}<button class="copy-mini" id="btn-show-root-poster" type="button">在字根图中定位</button></div>
-        </div>${rootBoxHtml}`;
-      card86.innerHTML = `
-        <div class="ver-header">
-          <div class="ver-title-wrap"><span class="ver-pill v86">86 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">对照视图</span></div>
-          <div class="code-keycaps"><span style="color:var(--text-3);font-size:13px;">非独立单字</span></div>
-        </div>
-        <div class="fallback-note">请点击上方字条中的具体例字（如「${escWithRareGlyphSpans(Array.from(pr.ex || '')[0] || '')}」），查看该字在 98 版与 86 版的完整编码对照。</div>`;
-    } else {
-      card98.innerHTML = `
-        <div class="ver-header">
-          <div class="ver-title-wrap"><span class="ver-pill v98">98 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">对照视图</span></div>
-          <div class="code-keycaps"><span style="color:var(--text-3);font-size:13px;">非独立单字</span></div>
-        </div>
-        <div class="fallback-note">当前查看的是 86 版矢量字根；点击上方字条中的具体例字（如「${escWithRareGlyphSpans(Array.from(pr.ex || '')[0] || '')}」），即可对比 98 版与 86 版完整拆解。</div>`;
-      card86.innerHTML = `
-        <div class="ver-header">
-          <div class="ver-title-wrap"><span class="ver-pill v86">86 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">主字根矢量视图</span></div>
-          <div class="code-keycaps">${renderKeycaps(pr.key, '')}</div>
-        </div>${rootBoxHtml}`;
+    const card06 = document.getElementById('card-06');
+    const makeEmptyCard = (pillCls, pillName) => `
+      <div class="ver-header">
+        <div class="ver-title-wrap"><span class="ver-pill ${pillCls}">${pillName}</span><span style="font-size:12.5px;color:var(--text-3);">对照视图</span></div>
+        <div class="code-keycaps"><span style="color:var(--text-3);font-size:13px;">非独立单字</span></div>
+      </div>
+      <div class="fallback-note">当前查看的是 ${verDisp}矢量字根；点击上方字条中的具体例字（如「${firstEx}」），即可三版同屏对比完整拆解。</div>`;
+
+    card98.innerHTML = is98
+      ? `<div class="ver-header"><div class="ver-title-wrap"><span class="ver-pill v98">98 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">主码元矢量视图</span></div><div class="code-keycaps">${renderKeycaps(pr.key)}<button class="copy-mini" id="btn-show-root-poster" type="button">在字根图中定位</button></div></div>${rootBoxHtml}`
+      : makeEmptyCard('v98', '98 版五笔');
+    card86.innerHTML = ver === '86'
+      ? `<div class="ver-header"><div class="ver-title-wrap"><span class="ver-pill v86">86 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">主字根矢量视图</span></div><div class="code-keycaps">${renderKeycaps(pr.key)}</div></div>${rootBoxHtml}`
+      : makeEmptyCard('v86', '86 版五笔');
+    if (card06) {
+      card06.innerHTML = is06
+        ? `<div class="ver-header"><div class="ver-title-wrap"><span class="ver-pill v06">新世纪(06)</span><span style="font-size:12.5px;color:var(--text-3);">主字根矢量视图</span></div><div class="code-keycaps">${renderKeycaps(pr.key)}<button class="copy-mini" id="btn-show-root-poster" type="button">在字根图中定位</button></div></div>${rootBoxHtml}`
+        : makeEmptyCard('v06', '新世纪(06)');
     }
-    upgradeMissingGlyphNodes(card98, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
-    upgradeMissingGlyphNodes(card86, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
+    [card98, card86, card06].filter(Boolean).forEach(c => upgradeMissingGlyphNodes(c, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM));
 
     const posterBtn = document.getElementById('btn-show-root-poster');
     if (posterBtn) {
       posterBtn.onclick = () => {
-        state.posterVersion = '98';
-        state.posterSelectedRoot = { ver: '98', rid: pr.rid, key: pr.key };
+        state.posterVersion = is06 ? '06' : '98';
+        state.posterSelectedRoot = { ver: is06 ? '06' : '98', rid: pr.rid, key: pr.key };
         switchTab('poster');
         renderPosterDetailBar();
       };
@@ -3315,7 +3530,7 @@
       renderPlaceholderRootDetail(state.placeholderRoot);
       return;
     }
-    const { c98, c86, d98, d86 } = getCodes(ch);
+    const { c98, c86, c06, d98, d86, d06 } = getCodes(ch);
     const cpHex = 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
     const strokeSeq = STROKES[ch] || '';
     const charCat = getCharCategory(ch);
@@ -3336,7 +3551,8 @@
     // Always display both traditional structure and Wubi shape; prefer exact recognition-code shape when present
     const r98Key = getRecogKey98(d98);
     const r86Key = getRecogKey86(ch, d86, c86, d98);
-    const rInfo = RECOG_MAP[r98Key || r86Key] || '';
+    const r06Key = getRecogKey06(d06);
+    const rInfo = RECOG_MAP[r98Key || r06Key || r86Key] || '';
     const wubiFromRecog = rInfo ? (rInfo.split('·')[1] || '').trim() + '型' : '';
     const tradKey = STRUCT_MAP[ch] || ((d86 && d86.struct) ? d86.struct : '') || 'sg';
     const tradLabel = STRUCT_CN[tradKey] || '独体字';
@@ -3351,26 +3567,38 @@
         : `按字根排布判定为「${wubiFromRecog}」取识别码`;
       structTipHtml = `<div style="width:100%;margin-top:4px;font-size:11.5px;line-height:1.45;color:var(--text-3);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:5px 8px;text-align:left;">注：传统为「${esc(tradLabel)}」，五笔${esc(reason)}。</div>`;
     }
-    const orderDiff = getOrderDiffInfo(ch, d98, d86);
+    const orderDiff = getOrderDiffInfo(ch, d98, d86, d06);
     if (orderDiff) {
-      if (orderDiff.v98) {
-        badges.push(`<span class="badge order-diff-98" title="${esc(orderDiff.reason98)}">98 拆字≠笔顺</span>`);
+      if (orderDiff.v98) badges.push(`<span class="badge order-diff-98" title="${esc(orderDiff.reason98)}">98 拆字≠笔顺</span>`);
+      if (orderDiff.v86) badges.push(`<span class="badge order-diff-86" title="${esc(orderDiff.reason86)}">86 拆字≠笔顺</span>`);
+      if (orderDiff.v06) badges.push(`<span class="badge order-diff-06" title="${esc(orderDiff.reason06)}">06 拆字≠笔顺</span>`);
+      const groups = [];
+      for (const [tag, flag, reason] of [['98', orderDiff.v98, orderDiff.reason98], ['86', orderDiff.v86, orderDiff.reason86], ['06', orderDiff.v06, orderDiff.reason06]]) {
+        if (!flag || !reason) continue;
+        const found = groups.find(g => g.reason === reason);
+        if (found) found.tags.push(tag);
+        else groups.push({ tags: [tag], reason });
       }
-      if (orderDiff.v86) {
-        badges.push(`<span class="badge order-diff-86" title="${esc(orderDiff.reason86)}">86 拆字≠笔顺</span>`);
-      }
-      if (orderDiff.v98 && orderDiff.v86 && orderDiff.reason98 === orderDiff.reason86) {
-        structTipHtml += `<div class="order-diff-tip both"><span class="od-tag v98">98</span><span class="od-tag v86">86</span>拆字提示：${esc(orderDiff.reason98)}。</div>`;
-      } else {
-        if (orderDiff.v98) {
-          structTipHtml += `<div class="order-diff-tip v98"><strong>98 版拆字提示：</strong>${esc(orderDiff.reason98)}。</div>`;
-        }
-        if (orderDiff.v86) {
-          structTipHtml += `<div class="order-diff-tip v86"><strong>86 版拆字提示：</strong>${esc(orderDiff.reason86)}。</div>`;
+      for (const g of groups) {
+        if (g.tags.length > 1) {
+          const tagsHtml = g.tags.map(t => `<span class="od-tag v${t}">${t === '06' ? '新世纪' : t}</span>`).join('');
+          structTipHtml += `<div class="order-diff-tip both">${tagsHtml}拆字提示：${esc(g.reason)}。</div>`;
+        } else {
+          const t = g.tags[0];
+          const tName = t === '06' ? '新世纪版' : `${t} 版`;
+          structTipHtml += `<div class="order-diff-tip v${t}"><strong>${tName}拆字提示：</strong>${esc(g.reason)}。</div>`;
         }
       }
     }
-    if (c98 && c86) badges.push(c98 === c86 ? '<span class="badge same">98 / 86 编码一致</span>' : '<span class="badge diff">98 / 86 有差异</span>');
+    const nonEmptyCodes = [c98, c86, c06].filter(Boolean);
+    if (nonEmptyCodes.length >= 2) {
+      const uniq = new Set(nonEmptyCodes);
+      if (uniq.size === 1) {
+        badges.push(`<span class="badge same">${nonEmptyCodes.length === 3 ? '三版编码一致' : '编码一致'}</span>`);
+      } else {
+        badges.push('<span class="badge diff">版本编码有差异</span>');
+      }
+    }
     document.getElementById('hero-badges').innerHTML = badges.join('') + structTipHtml;
 
     const strokesEl = document.getElementById('hero-strokes');
@@ -3383,7 +3611,7 @@
       strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>末笔：${lastInfo ? lastInfo[1] : ''}</span></div><div class="strokes-list">${tags}</div><div id="stroke-anim-wrap" class="stroke-anim-wrap hidden"></div>`;
     } else {
       const cp = ch.codePointAt(0);
-      const isExtPending = Boolean(EXT_SHARD_BASE && !(ch in C98) && !(ch in C86) && cp >= 0x2E80 && !EXT_SHARDS_DONE[(cp & 63).toString(16).padStart(2, '0')]);
+      const isExtPending = Boolean(EXT_SHARD_BASE && !(ch in C98) && !(ch in C86) && !(ch in C06) && cp >= 0x2E80 && !EXT_SHARDS_DONE[(cp & 63).toString(16).padStart(2, '0')]);
       strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>${isExtPending ? '正在下载…' : '暂无数据'}</span></div><div id="stroke-anim-wrap" class="stroke-anim-wrap hidden"></div>`;
     }
     initStrokeAnimForChar(ch);
@@ -3427,7 +3655,7 @@
           ${orderDiff && orderDiff.v98 ? `<span class="badge order-diff-98" title="${esc(orderDiff.reason98)}">拆字≠笔顺</span>` : ''}
         </div>
         <div class="code-keycaps">
-          ${renderKeycaps(c98, c86)}
+          ${renderKeycaps(c98, c86, c06)}
           ${c98 ? `<button class="copy-mini" data-copy="${c98}" type="button">复制</button>` : ''}
           ${c98 ? `<button class="copy-mini" id="btn-show-on-poster" type="button" title="在高清 98 字根图中高亮这些码元">在字根图中定位</button>` : ''}
         </div>
@@ -3499,7 +3727,7 @@
           ${orderDiff && orderDiff.v86 ? `<span class="badge order-diff-86" title="${esc(orderDiff.reason86)}">拆字≠笔顺</span>` : ''}
         </div>
         <div class="code-keycaps">
-          ${renderKeycaps(c86, c98)}
+          ${renderKeycaps(c86, c98, c06)}
           ${c86 ? `<button class="copy-mini" data-copy="${c86}" type="button">复制</button>` : ''}
           ${c86 ? `<button class="copy-mini" id="btn-show-on-poster-86" type="button" title="在高清 86 字根图中高亮这些字根">在字根图中定位</button>` : ''}
         </div>
@@ -3507,11 +3735,64 @@
       ${body86}
       ${homocodes86Html}
     `;
-    upgradeMissingGlyphNodes(card98, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
-    upgradeMissingGlyphNodes(card86, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
-    upgradeMissingGlyphNodes(card98, '.hc-chip[data-glyph-char]', 'hc-glyph-svg', UI_FONT_FAM);
-    upgradeMissingGlyphNodes(card86, '.hc-chip[data-glyph-char]', 'hc-glyph-svg', UI_FONT_FAM);
-    [card98, card86].forEach(cardEl => {
+
+    const card06 = document.getElementById('card-06');
+    if (card06) {
+      let body06 = '';
+      const diff06 = Boolean(c06 && ((c98 && c06 !== c98) || (c86 && c06 !== c86)));
+      let sub06 = diff06 ? '与 98/86 版存在差异（橙框标出差异码位）' : (d06 ? '矢量字根精确拆解' : '全码表匹配');
+      if (d06 && d06.steps.length) {
+        if (!diff06) sub06 = '矢量字根精确拆解';
+        body06 = '<div class="steps-flow">' + d06.steps.map((st, idx) => {
+          const m = KEYS_META[st.key] || {};
+          const ex = ROOT_EX_06[st.id] || '';
+          const exPreview = ex ? Array.from(ex).slice(0, 5).join('') : '';
+          const caption = st.isRecog
+            ? `末笔识别码（${RECOG_MAP[st.key] || ''}）`
+            : (exPreview ? `同根：${exPreview}` : (m.hint06 || `${m.pos || ''} ${ZONE_NAMES[m.zone] || ''}`));
+          const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
+          return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="06" title="点击查看 ${st.key} 键全部新世纪字根">
+            <div class="step-idx"><span>${st.isRecog ? '识别码' : `第 ${idx+1} 码`}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
+            <div class="root-svg-wrap">${svgForRoot86(st.id, st.key)}</div>
+            <div class="root-caption">${escWithRareGlyphSpans(caption)}</div>
+          </div>`;
+        }).join('') + '</div>';
+      } else if (c06) {
+        body06 = '<div class="steps-flow">' + Array.from(c06).map((k, idx) => {
+          const m = KEYS_META[k] || {};
+          const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
+          return `${plus}<div class="root-box ${zoneClass(k)}" data-inspect-key="${k}" data-inspect-ver="06" title="点击查看 ${k} 键新世纪口诀与字根">
+            <div class="step-idx"><span>第 ${idx+1} 码</span><span class="key-badge ${zoneClass(k)}">${k}</span></div>
+            <div class="root-text-glyph recog">${k} 键字根<br><span style="font-size:11px;font-weight:400;opacity:.75;">点此展开</span></div>
+            <div class="root-caption">${esc(m.hint06 || '')}</div>
+          </div>`;
+        }).join('') + '</div><div class="fallback-note">该字暂无矢量拆解记录，已提供权威新世纪（06）全码；点击上方键位可展开该键全部新世纪字根。</div>';
+      } else {
+        body06 = '<div class="fallback-note">新世纪（06）版码表未收录此字符。</div>';
+      }
+      const homocodes06Html = renderHomocodeStrip('06', c06, ch);
+      card06.innerHTML = `
+        <div class="ver-header">
+          <div class="ver-title-wrap">
+            <span class="ver-pill v06">新世纪(06)</span>
+            <span style="font-size:12.5px;color:var(--text-3);">${sub06}</span>
+            ${orderDiff && orderDiff.v06 ? `<span class="badge order-diff-06" title="${esc(orderDiff.reason06)}">拆字≠笔顺</span>` : ''}
+          </div>
+          <div class="code-keycaps">
+            ${renderKeycaps(c06, c98, c86)}
+            ${c06 ? `<button class="copy-mini" data-copy="${c06}" type="button">复制</button>` : ''}
+            ${c06 ? `<button class="copy-mini" id="btn-show-on-poster-06" type="button" title="在高清新世纪(06)字根图中高亮这些字根">在字根图中定位</button>` : ''}
+          </div>
+        </div>
+        ${body06}
+        ${homocodes06Html}
+      `;
+    }
+
+    const allCards = [card98, card86, card06].filter(Boolean);
+    allCards.forEach(cardEl => {
+      upgradeMissingGlyphNodes(cardEl, '.def-rare-ch[data-glyph-char]', 'cap-glyph-svg', UI_FONT_FAM);
+      upgradeMissingGlyphNodes(cardEl, '.hc-chip[data-glyph-char]', 'hc-glyph-svg', UI_FONT_FAM);
       cardEl.querySelectorAll('.hc-chip[data-pick-homocode]').forEach(btn => {
         btn.onclick = () => {
           const picked = btn.dataset.pickHomocode;
@@ -3560,6 +3841,15 @@
         switchTab('poster');
       };
     }
+    const showPosterBtn06 = document.getElementById('btn-show-on-poster-06');
+    if (showPosterBtn06) {
+      showPosterBtn06.onclick = () => {
+        state.posterVersion = '06';
+        state.posterSpotQuery = ch;
+        document.getElementById('poster-find').value = ch;
+        switchTab('poster');
+      };
+    }
     document.querySelectorAll('[data-inspect-key]').forEach(box => {
       box.onclick = () => {
         state.kbVersion = box.dataset.inspectVer;
@@ -3574,6 +3864,8 @@
   function updateKbToggleUI() {
     document.getElementById('kb-mode-98').classList.toggle('active', state.kbVersion === '98');
     document.getElementById('kb-mode-86').classList.toggle('active', state.kbVersion === '86');
+    const km06 = document.getElementById('kb-mode-06');
+    if (km06) km06.classList.toggle('active', state.kbVersion === '06');
   }
 
   function renderKeyboard() {
@@ -3581,8 +3873,8 @@
     if (state.selectedChar === ROOT_PH && state.placeholderRoot) {
       activeCode = state.placeholderRoot.key || '';
     } else {
-      const { c98, c86 } = getCodes(state.selectedChar);
-      activeCode = state.kbVersion === '98' ? c98 : c86;
+      const { c98, c86, c06 } = getCodes(state.selectedChar);
+      activeCode = state.kbVersion === '98' ? c98 : (state.kbVersion === '06' ? c06 : c86);
     }
     const orderByKey = Object.create(null);
     const circled = ['①','②','③','④'];
@@ -3598,7 +3890,7 @@
         const ord = orderByKey[k] || '';
         const isHit = !!ord;
         const isSel = state.inspectedKey === k;
-        const keyName = state.kbVersion === '98' ? m.name98 : m.name86;
+        const keyName = state.kbVersion === '86' ? m.name86 : (state.kbVersion === '06' ? (m.name06 || m.name98) : m.name98);
         const l1 = KEY_L1_CHAR[k] || '';
         const zc = m.zone ? `z${m.zone}` : 'z-key';
         return `<button type="button" class="kb-key ${isHit ? zc + ' hit' : ''} ${isSel ? 'selected' : ''} ${k === 'Z' ? 'z-key' : ''}" data-key="${k}">
@@ -3656,7 +3948,8 @@
     if (!k || k === 'Z') { el.classList.add('hidden'); return; }
     el.classList.remove('hidden');
     const m = KEYS_META[k];
-    const is98 = state.kbVersion === '98';
+    const ver = state.kbVersion === '06' ? '06' : (state.kbVersion === '86' ? '86' : '98');
+    const is98 = ver === '98', is06 = ver === '06';
     const h86 = ROOTS86[k.toLowerCase()]?.hint || '';
     let rootsHtml = '';
     let rootCount = 0;
@@ -3689,6 +3982,20 @@
           <div class="ex">${renderExSpans(ex, batch, metaAttrs, rid)}</div>
         </div>`;
       }).join('');
+    } else if (is06) {
+      const rids = KEY_ROOTS_06[k] || [];
+      rootCount = rids.length;
+      rootsHtml = rids.map(rid => {
+        const ex = ROOT_EX_06[rid] || '';
+        const mainCh = ROOT_MAIN_06[rid] || '';
+        const batch = buildBatch(mainCh, ex);
+        const rootCls = mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root';
+        const metaAttrs = mainCh ? '' : `data-ph-ver="06" data-ph-rid="${esc(rid)}" data-ph-key="${k}" data-ph-ex="${esc(ex)}"`;
+        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="点击导入输入框：${esc(batch)}">
+          ${svgForRoot86(rid, k)}
+          <div class="ex">${renderExSpans(ex, batch, metaAttrs, rid)}</div>
+        </div>`;
+      }).join('');
     } else {
       ensureKeyRoots86Vec();
       const items86 = KEY_ROOTS_86_VEC[k] || [];
@@ -3705,19 +4012,25 @@
       }).join('');
     }
 
+    const verPillCls = is98 ? 'v98' : (is06 ? 'v06' : 'v86');
+    const verPillLbl = is98 ? '98 版' : (is06 ? '新世纪版' : '86 版');
+    const hintTitle = is98 ? '98 版口诀：' : (is06 ? '新世纪口诀：' : '86 版口诀：');
+    const hintVal = is98 ? m.hint98 : (is06 ? (m.hint06 || '') : h86);
+    const listTitle = is98 ? '98 版该键全部矢量码元' : (is06 ? '新世纪（06）版该键全部矢量字根' : '86 版该键全部矢量字根');
+
     el.innerHTML = `
       <div class="ki-head">
         <div class="ki-title">
           <span class="keycap ${zoneClass(k)}" style="width:28px;height:28px;font-size:14px;">${k}</span>
           <span>${k} 键（${m.pos} ${ZONE_NAMES[m.zone]}）</span>
-          <span class="ver-pill ${is98 ? 'v98' : 'v86'}">${is98 ? '98 版' : '86 版'}</span>
+          <span class="ver-pill ${verPillCls}">${verPillLbl}</span>
         </div>
         <button class="copy-mini" id="close-ki" type="button">收起</button>
       </div>
       <div class="ki-hint" style="margin-bottom:10px;">
-        <strong>${is98 ? '98 版口诀：' : '86 版口诀：'}</strong>${esc(is98 ? m.hint98 : h86)}
+        <strong>${hintTitle}</strong>${esc(hintVal)}
       </div>
-      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">${is98 ? '98 版该键全部矢量码元' : '86 版该键全部矢量字根'}（共 ${rootCount} 个，点击字根方框可将主字根与全部例字填入输入框）：</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">${listTitle}（共 ${rootCount} 个，点击字根方框可将主字根与全部例字填入输入框）：</div>
       <div class="ki-roots">${rootsHtml}</div>
     `;
     document.getElementById('close-ki').onclick = () => { state.inspectedKey = null; renderKeyboard(); };
@@ -3759,7 +4072,7 @@
   function renderReverse(codeRaw) {
     ensureReverse();
     const code = codeRaw.toLowerCase().replace(/[^a-y]/g, '').slice(0, 4);
-    const m98 = REV98[code] || [], m86 = REV86[code] || [];
+    const m98 = REV98[code] || [], m86 = REV86[code] || [], m06 = REV06[code] || [];
     const panel = document.getElementById('reverse-panel');
     panel.classList.remove('hidden');
     document.getElementById('detail-section').classList.add('hidden');
@@ -3779,12 +4092,16 @@
           <div class="ver-title-wrap"><span class="ver-pill v86">86 版反查</span><strong>${code.toUpperCase()}</strong><span style="color:var(--text-3);font-size:12px;">（匹配 ${m86.length}${m86.length>=40?'+':''} 字，点击查看拆解）</span></div>
           ${renderList(m86)}
         </div>
+        <div class="card">
+          <div class="ver-title-wrap"><span class="ver-pill v06">新世纪反查</span><strong>${code.toUpperCase()}</strong><span style="color:var(--text-3);font-size:12px;">（匹配 ${m06.length}${m06.length>=40?'+':''} 字，点击查看拆解）</span></div>
+          ${renderList(m06)}
+        </div>
       </div>
     `;
     panel.querySelectorAll('[data-pick-char]').forEach(btn => {
       btn.onclick = () => { document.getElementById('q').value = btn.dataset.pickChar; handleInput(); };
     });
-    ensureDynExtFontsForChars([...m98.map(x => x[0]), ...m86.map(x => x[0])], UI_FONT_FAM);
+    ensureDynExtFontsForChars([...m98.map(x => x[0]), ...m86.map(x => x[0]), ...m06.map(x => x[0])], UI_FONT_FAM);
   }
 
   function renderRibbon() {
@@ -3793,15 +4110,16 @@
     wrap.classList.remove('hidden');
     const diffCount = state.chars.filter(c => {
       if (c === ROOT_PH) return false;
-      const { c98, c86 } = getCodes(c);
-      return c98 && c86 && c98 !== c86;
+      const { c98, c86, c06 } = getCodes(c);
+      const s = new Set([c98, c86, c06].filter(Boolean));
+      return s.size > 1;
     }).length;
     const realCount = state.chars.filter(c => c !== ROOT_PH).length;
     const hasPh = state.chars.includes(ROOT_PH) && state.placeholderRoot;
     const summaryTxt = hasPh
-      ? `主字根 + ${realCount} 个例字（其中 ${diffCount} 字在 98/86 版有差异，橙点标出）`
-      : `共 ${state.chars.length} 字（其中 ${diffCount} 字在 98/86 版有差异，橙点标出）`;
-    document.getElementById('ribbon-summary').innerHTML = `${esc(summaryTxt)} <span class="cat-legend"><span><i class="cat-swatch kn"></i>主键键名</span><span><i class="cat-swatch rt"></i>非主键字根</span><span><i class="cat-swatch ot"></i>键外字</span><span><i class="cat-dot od98"></i>98 拆字≠笔顺</span><span><i class="cat-dot od86"></i>86 拆字≠笔顺</span><span><i class="cat-dot df"></i>98/86 差异</span><span><i class="cat-hc">2</i>右下角重码数（<span class="c98">98</span>/<span class="c86">86</span>）</span></span>`;
+      ? `主字根 + ${realCount} 个例字（其中 ${diffCount} 字在 98/86/新世纪版有差异，橙点标出）`
+      : `共 ${state.chars.length} 字（其中 ${diffCount} 字在 98/86/新世纪版有差异，橙点标出）`;
+    document.getElementById('ribbon-summary').innerHTML = `${esc(summaryTxt)} <span class="cat-legend"><span><i class="cat-swatch kn"></i>主键键名</span><span><i class="cat-swatch rt"></i>非主键字根</span><span><i class="cat-swatch ot"></i>键外字</span><span><i class="cat-dot od98"></i>98 拆字≠笔顺</span><span><i class="cat-dot od86"></i>86 拆字≠笔顺</span><span><i class="cat-dot od06"></i>06 拆字≠笔顺</span><span><i class="cat-dot df"></i>版本差异</span><span><i class="cat-hc">2</i>右下角重码数（<span class="c98">98</span>/<span class="c86">86</span>/<span class="c06">06</span>）</span></span>`;
 
     const ribbon = document.getElementById('ribbon');
     ribbon.innerHTML = state.chars.map((ch, idx) => {
@@ -3809,30 +4127,31 @@
       if (ch === ROOT_PH && state.placeholderRoot) {
         const pr = state.placeholderRoot;
         const svgHtml = pr.ver === '98' ? svgForRoot98(pr.rid, pr.key) : svgForRoot86(pr.rid, pr.key);
-        return `<button type="button" class="char-pill cls-root ${isAct ? 'active' : ''}" data-idx="${idx}" title="${pr.ver} 版 ${pr.key} 键非主键字根（无独立 Unicode 码位）">
+        return `<button type="button" class="char-pill cls-root ${isAct ? 'active' : ''}" data-idx="${idx}" title="${pr.ver === '06' ? '新世纪' : pr.ver} 版 ${pr.key} 键非主键字根（无独立 Unicode 码位）">
           <div class="ch is-root-ph">${svgHtml}</div>
           <div class="cd">${pr.key} 键根</div>
         </button>`;
       }
-      const { c98, c86, d98, d86 } = getCodes(ch);
-      const isDiff = c98 && c86 && c98 !== c86;
-      const orderDiff = getOrderDiffInfo(ch, d98, d86);
-      const hcBadge = buildHomocodeBadge(ch, c98, c86);
+      const { c98, c86, c06, d98, d86, d06 } = getCodes(ch);
+      const isDiff = new Set([c98, c86, c06].filter(Boolean)).size > 1;
+      const orderDiff = getOrderDiffInfo(ch, d98, d86, d06);
+      const hcBadge = buildHomocodeBadge(ch, c98, c86, c06);
       const catCls = charCatClass(ch);
       const catTip = [
         catCls === 'cls-keyname' ? '主键键名（连击 4 下）' : (catCls === 'cls-root' ? '非主键字根 / 成字字根' : ''),
         hcBadge.tip,
         orderDiff && orderDiff.v98 ? '98 版拆字≠笔顺：' + orderDiff.reason98 : '',
-        orderDiff && orderDiff.v86 ? '86 版拆字≠笔顺：' + orderDiff.reason86 : ''
+        orderDiff && orderDiff.v86 ? '86 版拆字≠笔顺：' + orderDiff.reason86 : '',
+        orderDiff && orderDiff.v06 ? '新世纪版拆字≠笔顺：' + orderDiff.reason06 : ''
       ].filter(Boolean).join(' · ');
       const orderDotsHtml = orderDiff
-        ? `<span class="order-dots">${orderDiff.v98 ? `<span class="order-dot v98" title="98 版拆字≠笔顺：${esc(orderDiff.reason98)}"></span>` : ''}${orderDiff.v86 ? `<span class="order-dot v86" title="86 版拆字≠笔顺：${esc(orderDiff.reason86)}"></span>` : ''}</span>`
+        ? `<span class="order-dots">${orderDiff.v98 ? `<span class="order-dot v98" title="98 版拆字≠笔顺：${esc(orderDiff.reason98)}"></span>` : ''}${orderDiff.v86 ? `<span class="order-dot v86" title="86 版拆字≠笔顺：${esc(orderDiff.reason86)}"></span>` : ''}${orderDiff.v06 ? `<span class="order-dot v06" title="新世纪版拆字≠笔顺：${esc(orderDiff.reason06)}"></span>` : ''}</span>`
         : '';
       return `<button type="button" class="char-pill ${catCls} ${isAct ? 'active' : ''}" data-idx="${idx}" ${catTip ? `title="${esc(catTip)}"` : ''}>
         ${orderDotsHtml}
-        ${isDiff ? '<span class="diff-dot" title="98/86 编码不同"></span>' : ''}
+        ${isDiff ? '<span class="diff-dot" title="98/86/新世纪 编码存在差异"></span>' : ''}
         <div class="ch" data-glyph-char="${esc(ch)}">${esc(ch)}</div>
-        <div class="cd">${esc(c98 || c86 || '----')}</div>
+        <div class="cd">${esc(c98 || c06 || c86 || '----')}</div>
         ${hcBadge.html}
       </button>`;
     }).join('');
@@ -3876,6 +4195,19 @@
         D86_FULL[ch] = { code, enc, struct, recog };
       }
     }
+    if (s.c06) mergeKVInto(C06, s.c06);
+    if (s.d06) {
+      const lines = s.d06.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (!line) continue;
+        const parts = line.split(':');
+        if (parts.length < 3 || !parts[0]) continue;
+        const ch = parts[0], code = parts[1], enc = parts[2], recog = parts[3] === '1';
+        if (!C06[ch] && code) C06[ch] = code;
+        D06_FULL[ch] = { code, enc, recog };
+      }
+    }
     if (s.st) mergeKVInto(STROKES, s.st);
     if (s.sr && typeof s.sr === 'object') {
       for (const [k, charsStr] of Object.entries(s.sr)) {
@@ -3887,14 +4219,14 @@
     if (s.df) mergeKVInto(CHAR_DEF, s.df);
     if (s.mt) mergeKVInto(CHAR_META, s.mt);
     if (s.ids) mergeKVInto(CHAR_IDS, s.ids);
-    REV98 = null; REV86 = null;
-    EXACT98 = null; EXACT86 = null;
+    REV98 = null; REV86 = null; REV06 = null;
+    EXACT98 = null; EXACT86 = null; EXACT06 = null;
   }
 
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=43`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=49`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
@@ -3911,7 +4243,7 @@
     if (!EXT_SHARD_BASE || !chars || !chars.length) return false;
     const needed = new Set();
     for (const ch of chars) {
-      if (ch in C98 || ch in C86) continue;
+      if (ch in C98 || ch in C86 || ch in C06) continue;
       const cp = ch.codePointAt(0);
       if (cp < 0x2E80) continue;
       const hex = (cp & 63).toString(16).padStart(2, '0');
@@ -3973,32 +4305,37 @@
   }
 
   function renderPoster() {
-    const is98 = state.posterVersion === '98';
+    const ver = state.posterVersion === '06' ? '06' : (state.posterVersion === '86' ? '86' : '98');
+    const is98 = ver === '98', is06 = ver === '06';
     const sheet = document.getElementById('poster-sheet');
     sheet.classList.toggle('soft-mode', state.posterSoftStyle);
     document.getElementById('poster-v98').classList.toggle('active', is98);
-    document.getElementById('poster-v86').classList.toggle('active', !is98);
+    document.getElementById('poster-v86').classList.toggle('active', ver === '86');
+    const pv06 = document.getElementById('poster-v06');
+    if (pv06) pv06.classList.toggle('active', is06);
     document.getElementById('poster-style-btn').classList.toggle('on', state.posterSoftStyle);
     document.getElementById('poster-mnemonic-btn').classList.toggle('on', state.posterShowMnemonic);
 
     document.getElementById('poster-title').textContent = is98
       ? '五笔字型 98 版全码元（字根）高清矢量图'
-      : '五笔字型 86 版完整字根高清全图';
+      : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图' : '五笔字型 86 版完整字根高清全图');
     document.getElementById('poster-subtitle').textContent = is98
       ? '完整收录 286 个 98 版矢量码元 · 任意放大不模糊 · ⌘+滚轮/双指缩放 · 拖拽平移 · 点击码元看例字'
-      : '完整 86 版五区二十五键标准字根表 · 支持无极缩放、拖拽平移 · 点击任意字根看 86 版同根例字';
+      : (is06
+        ? '完整收录 296 个新世纪（06）版矢量字根 · 任意放大不模糊 · ⌘+滚轮/双指缩放 · 拖拽平移 · 点击字根看例字'
+        : '完整 86 版五区二十五键标准字根表 · 支持无极缩放、拖拽平移 · 点击任意字根看 86 版同根例字');
 
     const q = (state.posterSpotQuery || '').trim();
     document.getElementById('poster-find-clear').classList.toggle('hidden', !q);
     const spotKeys = new Set();
-    const spotRootMap = Object.create(null); // 98: rid -> "①"; 86: "K:alias" -> "①"
+    const spotRootMap = Object.create(null); // 98/06: rid -> "①"; 86: "K:alias" -> "①"
     const circled = ['①','②','③','④'];
     if (q) {
       if (/^[a-yA-Y]+$/.test(q)) {
         for (const ch of q.toUpperCase()) spotKeys.add(ch);
       } else {
         const ch = Array.from(q)[0];
-        const { c98, c86, d98, d86 } = getCodes(ch);
+        const { c98, c86, c06, d98, d86, d06 } = getCodes(ch);
         if (is98) {
           if (d98 && d98.steps.length) {
             d98.steps.forEach((st, i) => {
@@ -4007,6 +4344,17 @@
             });
           } else if (c98) {
             for (const k of c98) spotKeys.add(k);
+          }
+        } else if (is06) {
+          if (d06 && d06.steps.length) {
+            d06.steps.forEach((st, i) => {
+              spotKeys.add(st.key);
+              if (st.id && !st.isRecog) {
+                spotRootMap[st.id] = (spotRootMap[st.id] || '') + (circled[i] || (i + 1));
+              }
+            });
+          } else if (c06) {
+            for (const k of c06) spotKeys.add(k);
           }
         } else {
           if (d86 && d86.steps.length) {
@@ -4030,8 +4378,8 @@
       const tilesHtml = row.map(k => {
         const m = KEYS_META[k];
         const h86 = ROOTS86[k.toLowerCase()]?.hint || '';
-        const keyName = is98 ? m.name98 : m.name86;
-        const mnemonic = is98 ? m.hint98 : h86;
+        const keyName = is98 ? m.name98 : (is06 ? (m.name06 || m.name98) : m.name86);
+        const mnemonic = is98 ? m.hint98 : (is06 ? (m.hint06 || '') : h86);
         const isSpotKey = spotKeys.has(k);
         const tileCls = `p-tile pz${m.zone} ${hasSpot ? (isSpotKey ? 'spot' : 'dimmed') : ''}`;
 
@@ -4047,6 +4395,18 @@
             return `<div class="p-root ${spotNum ? 'spot-root' : ''}" data-ver="98" data-proot="${esc(rid)}" data-pkey="${k}" title="${esc(tip)}">
               ${spotNum ? `<span class="spot-num">${spotNum}</span>` : ''}
               ${svgForRoot98(rid)}
+            </div>`;
+          }).join('');
+        } else if (is06) {
+          const rids = KEY_ROOTS_06[k] || [];
+          colCls = rids.length > 20 ? 'c5' : (rids.length > 12 ? 'c4' : '');
+          rootsHtml = rids.map(rid => {
+            const ex = ROOT_EX_06[rid] || '';
+            const spotNum = spotRootMap[rid] || '';
+            const tip = `${m.pos} ${k}（${m.name06 || m.name98}）${ex ? ' · 例字：' + ex : ''}`;
+            return `<div class="p-root ${spotNum ? 'spot-root' : ''}" data-ver="06" data-proot="${esc(rid)}" data-pkey="${k}" title="${esc(tip)}">
+              ${spotNum ? `<span class="spot-num">${spotNum}</span>` : ''}
+              ${svgForRoot86(rid, k)}
             </div>`;
           }).join('');
         } else {
@@ -4080,8 +4440,8 @@
     rowsEl.querySelectorAll('.p-root').forEach(el => {
       el.onclick = (e) => {
         e.stopPropagation();
-        if (el.dataset.ver === '98') {
-          state.posterSelectedRoot = { ver: '98', rid: el.dataset.proot, key: el.dataset.pkey };
+        if (el.dataset.ver === '98' || el.dataset.ver === '06') {
+          state.posterSelectedRoot = { ver: el.dataset.ver, rid: el.dataset.proot, key: el.dataset.pkey };
         } else {
           state.posterSelectedRoot = { ver: '86', idx: Number(el.dataset.pidx), key: el.dataset.pkey };
         }
@@ -4092,13 +4452,115 @@
     requestAnimationFrame(() => applyPosterZoom(state.posterZoom));
   }
 
+  function exportPosterSvg() {
+    const ver = state.posterVersion === '06' ? '06' : (state.posterVersion === '86' ? '86' : '98');
+    const is98 = ver === '98', is06 = ver === '06';
+    const soft = state.posterSoftStyle;
+    const showMn = state.posterShowMnemonic;
+    const palette = soft
+      ? { 1:['#eef6ff','#93c5fd','#1d4ed8'], 2:['#ecfdf5','#6ee7b7','#047857'], 3:['#fffbeb','#fcd34d','#b45309'], 4:['#f5f3ff','#c4b5fd','#6d28d9'], 5:['#fff1f2','#fda4af','#be123c'] }
+      : { 1:['#ffe42c','#ca8a04','#111827'], 2:['#22b573','#15803d','#ffffff'], 3:['#0ea5e9','#0369a1','#ffffff'], 4:['#84cc16','#4d7c0f','#111827'], 5:['#fb923c','#c2410c','#111827'] };
+    const W = 1600, H = 980;
+    const tileW = 148, tileH = 248, gap = 10, startY = 124;
+    const rowOffsets = [15, 58, 138];
+    const title = is98 ? '五笔字型 98 版全码元高清矢量字根图（286 码元）' : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图（296 字根）' : '五笔字型 86 版完整字根高清矢量图');
+    const parts = [
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
+      `<rect width="${W}" height="${H}" fill="#ffffff"/>`,
+      `<text x="${W/2}" y="58" text-anchor="middle" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="34" font-weight="800" fill="#111827">${esc(title)}</text>`,
+      `<text x="${W/2}" y="92" text-anchor="middle" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="16" fill="#4b5563">五区二十五键完整字根与助记口诀 · Wubi Explorer 高清无损导出</text>`
+    ];
+    POSTER_ROWS.forEach((row, rIdx) => {
+      const y = startY + rIdx * (tileH + 14);
+      const x0 = rowOffsets[rIdx] || 15;
+      row.forEach((k, cIdx) => {
+        const m = KEYS_META[k];
+        const x = x0 + cIdx * (tileW + gap);
+        const [bg, bd, fg] = palette[m.zone];
+        const keyName = is98 ? m.name98 : (is06 ? (m.name06 || m.name98) : m.name86);
+        const mn = is98 ? m.hint98 : (is06 ? (m.hint06 || '') : (ROOTS86[k.toLowerCase()]?.hint || ''));
+        parts.push(`<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${bg}" stroke="${bd}" stroke-width="2"/>`);
+        const areaH = showMn ? 174 : 204;
+        if (is98 || is06) {
+          const rids = (is98 ? KEY_ROOTS_98[k] : KEY_ROOTS_06[k]) || [];
+          const svgs = is98 ? SVGS98 : SVGS86;
+          const cols = rids.length > 20 ? 5 : (rids.length > 12 ? 4 : 3);
+          const rows = Math.max(1, Math.ceil(rids.length / cols));
+          const cellW = (tileW - 12) / cols;
+          const cellH = Math.min(36, areaH / rows);
+          const gSize = Math.min(cellW - 2, cellH - 2);
+          rids.forEach((rid, idx) => {
+            const info = svgs[rid];
+            const gx = x + 6 + (idx % cols) * cellW + (cellW - gSize) / 2;
+            const gy = y + 8 + Math.floor(idx / cols) * cellH + (cellH - gSize) / 2;
+            if (info) {
+              const [tr, d] = info;
+              const s = gSize / 152;
+              parts.push(`<g transform="translate(${gx.toFixed(1)},${gy.toFixed(1)}) scale(${s.toFixed(4)})"><g fill="${fg}" ${tr ? `transform="${esc(tr)}"` : ''}><path d="${esc(d)}"/></g></g>`);
+            }
+          });
+        } else {
+          const list86 = KEY_ROOTS_86[k] || [];
+          const cols = list86.length > 12 ? 4 : 3;
+          const rows = Math.max(1, Math.ceil(list86.length / cols));
+          const cellW = (tileW - 12) / cols;
+          const cellH = Math.min(40, areaH / rows);
+          list86.forEach((entry, idx) => {
+            const disp = entry[0];
+            const tx = x + 6 + (idx % cols) * cellW + cellW / 2;
+            const ty = y + 10 + Math.floor(idx / cols) * cellH + cellH * 0.65;
+            const fs = Array.from(disp).length > 1 ? 13 : 22;
+            parts.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="PingFang SC,Songti SC,sans-serif" font-size="${fs}" font-weight="700" fill="${fg}">${esc(disp)}</text>`);
+          });
+        }
+        if (showMn) {
+          parts.push(`<text x="${x + tileW/2}" y="${y + tileH - 42}" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" font-weight="600" fill="${fg}" opacity="0.92">${esc(mn.slice(0, 10))}</text>`);
+        }
+        parts.push(`<rect x="${x + 6}" y="${y + tileH - 32}" width="${tileW - 12}" height="26" rx="6" fill="rgba(255,255,255,0.88)"/>`);
+        parts.push(`<text x="${x + 14}" y="${y + tileH - 14}" font-family="ui-monospace,Menlo,sans-serif" font-size="14" font-weight="800" fill="#111827">${m.pos} ${k} ${esc(keyName)}</text>`);
+        if (KEY_L1_CHAR[k]) {
+          parts.push(`<text x="${x + tileW - 14}" y="${y + tileH - 14}" text-anchor="end" font-family="PingFang SC,sans-serif" font-size="13" font-weight="700" fill="#4b5563">${esc(KEY_L1_CHAR[k])}</text>`);
+        }
+      });
+    });
+    const legend = [
+      ['1区 横区 (11G–15A)', palette[1][0]],
+      ['2区 竖区 (21H–25M)', palette[2][0]],
+      ['3区 撇区 (31T–35Q)', palette[3][0]],
+      ['4区 捺区 (41Y–45P)', palette[4][0]],
+      ['5区 折区 (51N–55X)', palette[5][0]]
+    ];
+    legend.forEach(([lbl, col], i) => {
+      const lx = 210 + i * 245;
+      parts.push(`<rect x="${lx}" y="${H - 48}" width="16" height="16" rx="4" fill="${col}" stroke="#9ca3af"/>`);
+      parts.push(`<text x="${lx + 24}" y="${H - 35}" font-family="-apple-system,PingFang SC,sans-serif" font-size="14" font-weight="600" fill="#374151">${lbl}</text>`);
+    });
+    parts.push('</svg>');
+    const svgStr = parts.join('\n');
+    try {
+      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `wubi-${ver}-roots-hd.svg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast(`已导出高清矢量字根图：wubi-${ver}-roots-hd.svg`);
+    } catch (_) {
+      showToast('当前环境不支持直接下载文件');
+    }
+  }
+
   function renderPosterDetailBar() {
     const bar = document.getElementById('poster-detail-bar');
     const sel = state.posterSelectedRoot;
     if (!sel) { bar.classList.add('hidden'); return; }
     bar.classList.remove('hidden');
     const m = KEYS_META[sel.key];
-    const is98 = sel.ver === '98';
+    const ver = sel.ver === '06' ? '06' : (sel.ver === '98' ? '98' : '86');
+    const is98 = ver === '98', is06 = ver === '06';
     const h86 = ROOTS86[sel.key.toLowerCase()]?.hint || '';
 
     let glyphHtml = '';
@@ -4106,6 +4568,9 @@
     if (is98) {
       glyphHtml = svgForRoot98(sel.rid);
       exChars = Array.from(ROOT_EX_98[sel.rid] || '');
+    } else if (is06) {
+      glyphHtml = svgForRoot86(sel.rid, sel.key);
+      exChars = Array.from(ROOT_EX_06[sel.rid] || '');
     } else {
       const entry = (KEY_ROOTS_86[sel.key] || [])[sel.idx];
       const disp = entry ? entry[0] : '';
@@ -4116,21 +4581,27 @@
 
     const exBtns = exChars.length
       ? exChars.map(c => {
-          const cd = is98 ? getCodes(c).c98 : getCodes(c).c86;
+          const codes = getCodes(c);
+          const cd = is98 ? codes.c98 : (is06 ? codes.c06 : codes.c86);
           return `<button type="button" class="pdb-ex-btn" data-jump-char="${esc(c)}">${esc(c)} <span style="font-size:11px;color:var(--text-3);font-family:ui-monospace,monospace;">${cd || ''}</span></button>`;
         }).join('')
       : '<span style="color:var(--text-3);font-size:12.5px;">（该字根为组合/辅助形态）</span>';
+
+    const verPillCls = is98 ? 'v98' : (is06 ? 'v06' : 'v86');
+    const verPillLbl = is98 ? '98 版' : (is06 ? '新世纪版' : '86 版');
+    const keyNameLbl = is98 ? m.name98 : (is06 ? (m.name06 || m.name98) : m.name86);
+    const hintLbl = is98 ? '98 口诀：' + esc(m.hint98) : (is06 ? '新世纪口诀：' + esc(m.hint06 || '') : '86 口诀：' + esc(h86));
 
     bar.innerHTML = `
       <div class="pdb-left">
         <div class="pdb-svg">${glyphHtml}</div>
         <div>
           <div style="font-weight:700;font-size:14px;">
-            <span class="ver-pill ${is98 ? 'v98' : 'v86'}" style="margin-right:6px;">${is98 ? '98 版' : '86 版'}</span>
+            <span class="ver-pill ${verPillCls}" style="margin-right:6px;">${verPillLbl}</span>
             <span class="keycap ${zoneClass(sel.key)}" style="width:24px;height:24px;font-size:12px;margin-right:6px;">${sel.key}</span>
-            ${m.pos} ${ZONE_NAMES[m.zone]} · 键名「${is98 ? m.name98 : m.name86}」
+            ${m.pos} ${ZONE_NAMES[m.zone]} · 键名「${keyNameLbl}」
           </div>
-          <div style="font-size:12px;color:var(--text-2);margin-top:2px;">${is98 ? '98 口诀：' + esc(m.hint98) : '86 口诀：' + esc(h86)}</div>
+          <div style="font-size:12px;color:var(--text-2);margin-top:2px;">${hintLbl}</div>
         </div>
         <div class="pdb-examples">${exBtns}</div>
       </div>
@@ -4188,21 +4659,36 @@
 
   function renderChart() {
     const el = document.getElementById('chart-body');
-    const is98 = state.chartVersion === '98';
+    const ver = state.chartVersion === '06' ? '06' : (state.chartVersion === '86' ? '86' : '98');
+    const is98 = ver === '98', is06 = ver === '06';
+    document.getElementById('chart-v98').classList.toggle('active', is98);
+    document.getElementById('chart-v86').classList.toggle('active', ver === '86');
+    const cv06 = document.getElementById('chart-v06');
+    if (cv06) cv06.classList.toggle('active', is06);
     el.innerHTML = [1,2,3,4,5].map(z => {
       const keys = ZONE_KEYS[z];
       const cards = keys.map(k => {
         const m = KEYS_META[k];
-        const hint = is98 ? m.hint98 : (ROOTS86[k.toLowerCase()]?.hint || '');
-        const keyName = is98 ? m.name98 : m.name86;
-        const rids = KEY_ROOTS_98[k] || [];
-        const svgsHtml = is98
-          ? `<div class="chart-svg-list">${rids.map(rid => {
-              const ex = ROOT_EX_98[rid] || '';
-              const firstCh = ex ? Array.from(ex)[0] : '';
-              return `<div class="chart-svg-chip" ${firstCh ? `data-chart-char="${esc(firstCh)}"` : ''} title="${esc(ex ? '例字：' + ex : rid)}">${svgForRoot98(rid)}</div>`;
-            }).join('')}</div>`
-          : `<div style="font-size:13px;color:var(--text);font-weight:500;">${esc(hint)}</div>`;
+        const hint = is98 ? m.hint98 : (is06 ? (m.hint06 || '') : (ROOTS86[k.toLowerCase()]?.hint || ''));
+        const keyName = is98 ? m.name98 : (is06 ? (m.name06 || m.name98) : m.name86);
+        let svgsHtml = '';
+        if (is98) {
+          const rids = KEY_ROOTS_98[k] || [];
+          svgsHtml = `<div class="chart-svg-list">${rids.map(rid => {
+            const ex = ROOT_EX_98[rid] || '';
+            const firstCh = ex ? Array.from(ex)[0] : '';
+            return `<div class="chart-svg-chip" ${firstCh ? `data-chart-char="${esc(firstCh)}"` : ''} title="${esc(ex ? '例字：' + ex : rid)}">${svgForRoot98(rid)}</div>`;
+          }).join('')}</div>`;
+        } else if (is06) {
+          const rids = KEY_ROOTS_06[k] || [];
+          svgsHtml = `<div class="chart-svg-list">${rids.map(rid => {
+            const ex = ROOT_EX_06[rid] || '';
+            const firstCh = ex ? Array.from(ex)[0] : '';
+            return `<div class="chart-svg-chip" ${firstCh ? `data-chart-char="${esc(firstCh)}"` : ''} title="${esc(ex ? '例字：' + ex : rid)}">${svgForRoot86(rid, k)}</div>`;
+          }).join('')}</div>`;
+        } else {
+          svgsHtml = `<div style="font-size:13px;color:var(--text);font-weight:500;">${esc(hint)}</div>`;
+        }
         return `<div class="chart-key-card">
           <div class="chart-key-head">
             <div style="display:flex;align-items:center;gap:6px;">
@@ -4211,7 +4697,7 @@
             </div>
             <span style="font-size:11px;color:var(--text-3);">${m.pos}</span>
           </div>
-          ${is98 ? `<div class="chart-key-hint">${esc(hint)}</div>` : ''}
+          ${(is98 || is06) ? `<div class="chart-key-hint">${esc(hint)}</div>` : ''}
           ${svgsHtml}
         </div>`;
       }).join('');
@@ -4664,7 +5150,173 @@
             <h3>6.2 最常见的 86 / 98 编码差异字（点击直接同屏对比两版拆法）</h3>
             <p>以下高频字因字根增删或键位迁移而在 86 与 98 版中编码不同，点击任意一字即可在「拆解查询」中看到橙框标出的差异码位：</p>
             ${exRow([['养','86:UDYJ'], ['万','86:DNV'], ['我','86:TRNT'], ['年','86:RHFK'], ['夫','86:FWI'], ['羊','86:UDJ'], ['卷','86:UDBB'], ['广','86:YYGT'], ['力','86:LTN'], ['几','86:MTN'], ['义','86:YQI'], ['母','86:XGUI'], ['气','86:RNB'], ['未','86:FII'], ['行','86:TFHH'], ['速','86:GKIP']])}
-            <div class="learn-tip"><strong>小贴士：</strong>本工具已完整内置 <strong>98 版 99,063 字</strong> 与 <strong>86 版 97,046 字</strong> 双全库。学习过程中遇到任何拿不准的字，直接切回「拆解查询」或「游戏练习」切换 86/98 模式实战巩固即可！</div>
+            <div class="learn-tip"><strong>小贴士：</strong>本工具已完整内置 <strong>98 版 99,063 字</strong>、<strong>86 版 97,046 字</strong> 与 <strong>新世纪（06）版 103,329 字</strong> 三版全库。学习过程中遇到任何拿不准的字，直接切回「拆解查询」或「游戏练习」切换三版实战巩固即可！</div>
+          </div>
+        `
+      }
+    ],
+    '06': [
+      {
+        num: '第 1 章',
+        short: '新世纪五笔总览与演进',
+        title: '第 1 章 · 新世纪五笔（06 版）核心理念与体系定位',
+        source: '依据《王码五笔字型新世纪版（2008）》规范与 GB18030 / Unicode 18.0 全字符集码表',
+        lead: '新世纪五笔（俗称「06 版」，2006–2008 年定型）是王永民先生在 86 版与 98 版之后的第三代官方标准。它在保留 86 版直观字根习惯的同时，全面吸收国家语言文字规范笔顺，解决 86 版反笔顺拆分与 98 版部分生僻码元记忆负担问题。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>1.1 新世纪五笔的四大核心升级</h3>
+            <ul>
+              <li><strong>全面贴合国家《现代汉语通用字笔顺规范》</strong>：大量字改按小学语文标准笔顺取码，不再硬记旧版特例（如「万」<code>GQE</code>、「建」<code>VGPK</code>、「兜」<code>RQNQ</code>、「乐」<code>TNII</code>、「瓦」<code>GNNY</code>）。</li>
+              <li><strong>「戈 / 戊 / 弋」斜钩部件化繁为简</strong>：新世纪将「我、成、载、哉」等字的斜钩、撇、点按标准笔顺自然拆取，消除传统五笔「先拆外框再拆内部」的常见困惑。</li>
+              <li><strong>回归直观字根，降低记忆门槛</strong>：保留 86 版最顺手的「面、业、未、夫、气、年、速、赢」等高频拆法，同时采纳 98 版更合理的「广(O)、力(E)、几/风(W)、牛(T)、乃(B)、幺(X)」键位布局。</li>
+              <li><strong>大字符集完整覆盖</strong>：本工具内置 <strong>103,329</strong> 字全码（覆盖 Unicode 18.0 扩展 A–J 区）与 <strong>27,408</strong> 条精确矢量字根拆解、<strong>296</strong> 个全矢量字根。</li>
+            </ul>
+            ${exRow([['养','UFWJ'], ['万','GQE'], ['我','TRXY'], ['载','FLXY'], ['建','VGPK'], ['凹','HNMG'], ['垂','TFAG'], ['赢','YNKY']])}
+          </div>
+          <div class="learn-sec">
+            <h3>1.2 与 86 / 98 完全通用的不变规则</h3>
+            <ul>
+              <li><strong>5 种基本笔画</strong>：<code>1 横(提)</code>、<code>2 竖(左竖钩)</code>、<code>3 撇</code>、<code>4 捺(点)</code>、<code>5 折</code>，完全一致。</li>
+              <li><strong>25 个一级简码</strong>：<code>A工 B了 C以 D在 E有 F地 G一 H上 I不 J是 K中 L国 M同 N民 O为 P这 Q我 R的 S要 T和 U产 V发 W人 X经 Y主</code>，与 86/98 100% 相同。</li>
+              <li><strong>25 个键名汉字</strong>：与 98 版完全一致（<code>X</code> 键为「幺」、<code>C</code> 键为「又」），连击 4 下输入。</li>
+              <li><strong>取码与词组规则</strong>：单字「123末」最多 4 码，不足 4 码补末笔字型识别码；二字词 <code>2+2</code>、三字词 <code>1+1+2</code>、四字及以上 <code>1+2+3+末</code>。</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        num: '第 2 章',
+        short: '25 键完整口诀与分区规律',
+        title: '第 2 章 · 新世纪（06）版五区二十五键完整助记歌',
+        source: '对应王码官方《新世纪五笔字型字根助记歌》',
+        lead: '新世纪五笔字根助记歌经过系统重编，韵律工整且精准反映了 06 版最新键位归属。结合「高清字根图」切至「新世纪(06)字根图」对照练习，半小时即可通览 25 键。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>2.1 五大区 25 键官方助记歌全景表</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>分区</th><th>首笔</th><th>键位（1→5 位）</th><th>键名</th><th>新世纪（06）版官方助记歌</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1 区</strong></td><td>横（1）</td><td><code>11G 12F 13D 14S 15A</code></td><td>王 土 大 木 工</td><td>王旁青头五一提 / 土士二干十寸雨 / 大三肆头古石厂 / 木丁西边要无女 / 工戈草头右框七</td></tr>
+                  <tr><td><strong>2 区</strong></td><td>竖（2）</td><td><code>21H 22J 23K 24L 25M</code></td><td>目 日 口 田 山</td><td>目止具头卜虎皮 / 日曰两竖与虫依 / 口中两川三个竖 / 田框四车甲单底 / 山由贝骨下框里</td></tr>
+                  <tr><td><strong>3 区</strong></td><td>撇（3）</td><td><code>31T 32R 33E 34W 35Q</code></td><td>禾 白 月 人 金</td><td>禾竹牛旁卧人立 / 白斤气头叉手提 / 月舟衣力豕豸臼 / 人八登祭风头几 / 金夕犭儿包头鱼</td></tr>
+                  <tr><td><strong>4 区</strong></td><td>捺（4）</td><td><code>41Y 42U 43I 44O 45P</code></td><td>言 立 水 火 之</td><td>言文方点在四一 / 立带两点病门里 / 水边一族三点小 / 火变三态广二米 / 之字宝盖补示衣</td></tr>
+                  <tr><td><strong>5 区</strong></td><td>折（5）</td><td><code>51N 52B 53V 54C 55X</code></td><td>已 子 女 又 幺</td><td>已类左框心尸羽 / 子耳了也乃齿底 / 女刀九巡录无水 / 又巴甬矣马失蹄 / 幺母绞丝弓三匕</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="learn-tip"><strong>口诀亮点速记：</strong>① <code>S</code> 键「要无女」指「覀」；② <code>T</code> 键「牛旁卧人立」指牛旁「牜」、卧人「⺁」；③ <code>E</code> 键「月舟衣力豕豸臼」把「力、臼」都收入 33E；④ <code>W</code> 键「风头几」把「几、风框」移至 34W；⑤ <code>O</code> 键「广二米」把「广」从 Y 移至 44O。</div>
+            ${exRow([['牛','TGK'], ['力','ENT'], ['几','WTN'], ['风','WRI'], ['广','OYGT'], ['乃','BNT'], ['幺','XXXX'], ['臼','ETHG']])}
+          </div>
+        `
+      },
+      {
+        num: '第 3 章',
+        short: '字根迁移对照（86/98 → 06）',
+        title: '第 3 章 · 老用户速迁：新世纪核心字根键位变化表',
+        source: '86 / 98 老用户切换新世纪五笔必看清单',
+        lead: '如果你已熟悉 86 版或 98 版，根本不必从零重学！只需牢记下面这组高频字根的键位归属，就能无缝上手新世纪五笔。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>3.1 高频迁移字根精准对照表</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>字根 / 部件</th><th>86 版键位</th><th>98 版键位</th><th>新世纪（06）键位</th><th>归位原理与代表例字</th></tr></thead>
+                <tbody>
+                  <tr><td><code>力</code></td><td>L</td><td>E</td><td><strong>E（33）</strong></td><td>首笔折/撇类推与「用、月」同区：力 ENT、办 EWI、动 FCE</td></tr>
+                  <tr><td><code>几 / ⺇（风框）</code></td><td>M</td><td>W</td><td><strong>W（34）</strong></td><td>首笔撇、次笔折，与「人八」同在 W：几 WTN、风 WRI、凡 WYI、凤 WCI</td></tr>
+                  <tr><td><code>广</code></td><td>Y</td><td>O</td><td><strong>O（44）</strong></td><td>「火变三态广二米」归 44O：广 OYGT、床 OSI、庄 OFD</td></tr>
+                  <tr><td><code>乃</code></td><td>E</td><td>B</td><td><strong>B（52）</strong></td><td>首笔折，回归 5 区 52B：乃 BNT、及 BYI、孕 BBF</td></tr>
+                  <tr><td><code>牛 / 牜</code></td><td>R</td><td>T（牛旁）</td><td><strong>T（31）</strong></td><td>「禾竹牛旁卧人立」：牛 TGK、物 TQR、特 TFF</td></tr>
+                  <tr><td><code>臼</code></td><td>V</td><td>E</td><td><strong>E（33）</strong></td><td>首笔撇，归 33E「月舟衣力豕豸臼」：鼠 ENUN、儿 QTN</td></tr>
+                  <tr><td><code>羊 / ⺶</code></td><td>U + D</td><td>U（成字）</td><td><strong>U + G</strong></td><td>「羊」06 拆 <code>丷(U)+王(G)+丨(J)</code> = <code>UGJ</code>；「养」拆 <code>丷(U)+二(F)+丿(W)+丨(J)</code> = <code>UFWJ</code></td></tr>
+                  <tr><td><code>幺</code></td><td>X（成字）</td><td>X（键名）</td><td><strong>X（55 键名）</strong></td><td>直接升为 X 键键名汉字：幺 XXXX</td></tr>
+                </tbody>
+              </table>
+            </div>
+            ${exRow([['力','ENT'], ['风','WRI'], ['广','OYGT'], ['乃','BNT'], ['及','BYI'], ['牛','TGK'], ['羊','UGJ'], ['养','UFWJ']])}
+          </div>
+        `
+      },
+      {
+        num: '第 4 章',
+        short: '国家规范笔顺取码详解',
+        title: '第 4 章 · 新世纪五笔「顺笔顺取码」改革详解',
+        source: '依据《现代汉语通用字笔顺规范》与新世纪编码规则',
+        lead: '新世纪五笔最具代表性的革新就是「怎么写就怎么拆」，把 86/98 版中一批广受吐槽的逆笔顺特例全部纠正为自然书写顺序。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>4.1 五大高频「顺笔顺」经典改码</h3>
+            <ol>
+              <li><strong>「万 / 方」按「横 → 折 → 撇」</strong>：86 版把「万」硬拆为 <code>厂(D)+𠃌(N)+V</code>，新世纪与 98 版一样按标准笔顺「一→𠃌」直接取 <code>GQE</code>；「方」末笔是撇，取 <code>YYGT</code>。</li>
+              <li><strong>「建 / 延」按「内 → 外」先写主体后写「廴」</strong>：86 版「建」先拆 <code>廴(P)</code> 在最后但码位 <code>VFHP</code>，新世纪规范拆 <code>彐(V)+一(G)+廴(P)+识(K)</code> = <code>VGPK</code>；「延」拆 <code>丿(T)+止(H)+廴(P)+折杂合(V)</code> = <code>THPV</code>。</li>
+              <li><strong>「我 / 成 / 载 / 哉 / 越」顺笔顺拆斜钩</strong>：86/98 版把「戈」整字根优先抠出导致笔顺跳跃；新世纪对含斜钩穿插字顺笔顺拆码——如「我」<code>TRXY</code>、「成」<code>DNXY</code>、「载」<code>FLXY</code>、「哉」<code>FKXY</code>、「越」<code>FHGY</code>、「武」<code>FHNY</code>。</li>
+              <li><strong>「凹 / 兜 / 瓦 / 乐」回归标准笔顺</strong>：「凹」起笔竖→横折折→竖→横折→底横 = <code>HNMG</code>；「兜」先写中间「白(R)」 = <code>RQNQ</code>；「瓦」横→竖提→横折弯钩→点 = <code>GNNY</code>；「乐」撇→竖折→竖钩→点 = <code>TNII</code>。</li>
+              <li><strong>「面」保留直观上框「冂」</strong>：不同于 98 版先拆整框「囗(L)」，新世纪与 86 版一致拆 <code>一(D)+冂(M)+目/竖(J)+识(D)</code> = <code>DMJD</code>，顺合最后封底横的真实笔顺！</li>
+            </ol>
+            ${exRow([['万','GQE'], ['方','YYGT'], ['建','VGPK'], ['延','THPV'], ['我','TRXY'], ['成','DNXY'], ['载','FLXY'], ['武','FHNY'], ['凹','HNMG'], ['兜','RQNQ'], ['瓦','GNNY'], ['面','DMJD']])}
+          </div>
+        `
+      },
+      {
+        num: '第 5 章',
+        short: '末笔识别码与包围字特例',
+        title: '第 5 章 · 新世纪（06）版末笔字型识别码与特例',
+        source: '与 86 / 98 共用 15 键识别码矩阵，细节更贴合规范末笔',
+        lead: '新世纪五笔继续使用经典的 15 键「末笔 + 字型」识别码矩阵（左右 1 笔、上下 2 笔、杂合 3 笔），但部分字的末笔判定与国家规范笔顺保持高度一致。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>5.1 15 键识别码矩阵速查</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>字型 \ 末笔</th><th>1 横（一）</th><th>2 竖（丨）</th><th>3 撇（丿）</th><th>4 捺/点（丶）</th><th>5 折（乙）</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1 左右型</strong></td><td><code>11 G</code></td><td><code>21 H</code></td><td><code>31 T</code></td><td><code>41 Y</code></td><td><code>51 N</code></td></tr>
+                  <tr><td><strong>2 上下型</strong></td><td><code>12 F</code></td><td><code>22 J</code></td><td><code>32 R</code></td><td><code>42 U</code></td><td><code>52 B</code></td></tr>
+                  <tr><td><strong>3 杂合型</strong></td><td><code>13 D</code></td><td><code>23 K</code></td><td><code>33 E</code></td><td><code>43 I</code></td><td><code>53 V</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="learn-sec">
+            <h3>5.2 新世纪版识别码重点提醒</h3>
+            <ul>
+              <li><strong>「垂」末笔归横还是竖？</strong>：86 版拆末笔横+上下 <code>TGAF</code>，98 版杂合 <code>TFAD</code>，新世纪拆「丿+土+艹+一」取 <code>TFAG</code>（点击下方例字可三版同屏看矢量拆解）。</li>
+              <li><strong>「式 / 戏」末笔取点</strong>：与 98 版一样按真实末笔「点」判杂合/左右——「式」<code>AAYI</code>、「戏」<code>CAY</code>（86 版曾把「弋/戈」末笔算作横/撇而编为 <code>AAD / CAT</code>）。</li>
+              <li><strong>「辶 / 廴」半包围字</strong>：原则上依然取被包围部分的末笔（杂合型），如「连」<code>LPK</code>、「边」<code>LPV</code>、「建」<code>VGPK</code>、「速」<code>GKIP</code>。</li>
+            </ul>
+            ${exRow([['垂','TFAG'], ['式','AAYI'], ['戏','CAY'], ['建','VGPK'], ['速','GKIP'], ['连','LPK'], ['边','LPV'], ['义','YRI']])}
+          </div>
+        `
+      },
+      {
+        num: '第 6 章',
+        short: '86 / 98 / 新世纪三版全景对比',
+        title: '第 6 章 · 86 / 98 / 新世纪（06）三版差异全景与选型指南',
+        source: '一站式对比三大主流五笔版本的编码、生态与高频差异字',
+        lead: '三大五笔版本一脉相承又各有侧重。在本工具的「拆解查询」首页，任意输入汉字都会同屏呈现三版矢量拆解并自动用橙框标出差异码位。',
+        html: () => `
+          <div class="learn-sec">
+            <h3>6.1 三大五笔版本核心维度对比</h3>
+            <div class="learn-table-wrap">
+              <table class="learn-table">
+                <thead><tr><th>维度</th><th>86 版五笔</th><th>98 版五笔</th><th>新世纪（06）版五笔</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>推出年份</strong></td><td>1986 年（第一代经典）</td><td>1998 年（码元规范版）</td><td>2006–2008 年（第三代标准）</td></tr>
+                  <tr><td><strong>字根体系</strong></td><td>130 基本字根</td><td>150 主码元 + 90 次码元</td><td>25 键重编字根，兼顾直观与规范</td></tr>
+                  <tr><td><strong>笔顺贴合度</strong></td><td>部分老字逆笔顺</td><td>大幅改善，仍有少量框先拆</td><td><strong>最高</strong>，全面贴合国家规范笔顺</td></tr>
+                  <tr><td><strong>适用人群</strong></td><td>存量最大、老系统默认内置</td><td>追求严谨码元体系与低重码</td><td>新手入门最顺手、规范笔顺最直观</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="learn-sec">
+            <h3>6.2 经典「三版全不同」高频字速查（点击一键三版同屏对比）</h3>
+            <p>下面这些字在 86 / 98 / 新世纪三版中编码各不相同，是检验和区分三版规则的绝佳样本：</p>
+            ${exRow([['养','06:UFWJ'], ['羊','06:UGJ'], ['我','06:TRXY'], ['成','06:DNXY'], ['载','06:FLXY'], ['凹','06:HNMG'], ['垂','06:TFAG'], ['延','06:THPV'], ['越','06:FHGY'], ['武','06:FHNY']])}
+            <p style="margin-top:10px;"><strong>06 兼采 86 直观拆法、与 98 不同的代表字：</strong></p>
+            ${exRow([['面','06:DMJD'], ['卷','06:UDBB'], ['赢','06:YNKY'], ['业','06:OGD'], ['气','06:RNB'], ['未','06:FII'], ['夫','06:FWI'], ['年','06:RHFK'], ['速','06:GKIP'], ['肃','06:VIJK'], ['兼','06:UVOU'], ['秉','06:TGVI']])}
+            <div class="learn-tip"><strong>实战建议：</strong>看完本章后，可以直接切到顶部「高清字根图 → 新世纪(06)字根图」熟悉 25 键，再到「游戏练习 → 新世纪(06)」从 Lv.1 一路打到综合实战，最快形成肌肉记忆！</div>
           </div>
         `
       }
@@ -4672,20 +5324,23 @@
   };
 
   function renderLearn() {
-    const ver = state.learnVersion === '86' ? '86' : '98';
+    const ver = state.learnVersion === '06' ? '06' : (state.learnVersion === '86' ? '86' : '98');
+    const verDisp = ver === '06' ? '新世纪（06）' : `${ver} `;
     const chapters = LEARN_CURRICULUM[ver] || [];
-    const idxKey = ver === '86' ? 'learnChapter86' : 'learnChapter98';
+    const idxKey = ver === '06' ? 'learnChapter06' : (ver === '86' ? 'learnChapter86' : 'learnChapter98');
     let idx = state[idxKey] || 0;
     if (idx < 0 || idx >= chapters.length) { idx = 0; state[idxKey] = 0; }
 
     const b98 = document.getElementById('learn-v98');
     const b86 = document.getElementById('learn-v86');
+    const b06 = document.getElementById('learn-v06');
     if (b98) { b98.classList.toggle('active', ver === '98'); b98.setAttribute('aria-selected', ver === '98' ? 'true' : 'false'); }
     if (b86) { b86.classList.toggle('active', ver === '86'); b86.setAttribute('aria-selected', ver === '86' ? 'true' : 'false'); }
+    if (b06) { b06.classList.toggle('active', ver === '06'); b06.setAttribute('aria-selected', ver === '06' ? 'true' : 'false'); }
 
     const tocEl = document.getElementById('learn-toc');
     if (tocEl) {
-      tocEl.innerHTML = `<div class="learn-toc-title">${ver} 版教程目录（共 ${chapters.length} 章）</div>` +
+      tocEl.innerHTML = `<div class="learn-toc-title">${verDisp}版教程目录（共 ${chapters.length} 章）</div>` +
         chapters.map((ch, i) => `
           <button type="button" class="learn-toc-btn ${i === idx ? 'active' : ''}" data-learn-idx="${i}">
             <span class="learn-toc-num">${i + 1}</span>
@@ -4708,7 +5363,7 @@
       const prevCh = idx > 0 ? chapters[idx - 1] : null;
       const nextCh = idx + 1 < chapters.length ? chapters[idx + 1] : null;
       artEl.innerHTML = `
-        <div class="learn-ch-badge">${ver} 版五笔 · ${esc(ch.num)} / 共 ${chapters.length} 章</div>
+        <div class="learn-ch-badge">${verDisp}版五笔 · ${esc(ch.num)} / 共 ${chapters.length} 章</div>
         <h2 class="learn-ch-title">${esc(ch.title)}</h2>
         <div style="font-size:12px;color:var(--text-3);margin-bottom:10px;">${esc(ch.source)}</div>
         <p class="learn-ch-lead">${esc(ch.lead)}</p>
@@ -5046,6 +5701,7 @@
   loadHistory();
   document.getElementById('kb-mode-98').onclick = () => { state.kbVersion = '98'; updateKbToggleUI(); renderKeyboard(); };
   document.getElementById('kb-mode-86').onclick = () => { state.kbVersion = '86'; updateKbToggleUI(); renderKeyboard(); };
+  document.getElementById('kb-mode-06').onclick = () => { state.kbVersion = '06'; updateKbToggleUI(); renderKeyboard(); };
   document.getElementById('tab-lookup').onclick = () => switchTab('lookup');
   document.getElementById('tab-poster').onclick = () => switchTab('poster');
   document.getElementById('tab-chart').onclick = () => switchTab('chart');
@@ -5053,6 +5709,7 @@
   document.getElementById('tab-game').onclick = () => switchTab('game');
   document.getElementById('learn-v98').onclick = () => { state.learnVersion = '98'; renderLearn(); };
   document.getElementById('learn-v86').onclick = () => { state.learnVersion = '86'; renderLearn(); };
+  document.getElementById('learn-v06').onclick = () => { state.learnVersion = '06'; renderLearn(); };
 
   document.getElementById('poster-v98').onclick = () => {
     state.posterVersion = '98';
@@ -5066,6 +5723,13 @@
     renderPoster();
     renderPosterDetailBar();
   };
+  document.getElementById('poster-v06').onclick = () => {
+    state.posterVersion = '06';
+    state.posterSelectedRoot = null;
+    renderPoster();
+    renderPosterDetailBar();
+  };
+  document.getElementById('poster-export-btn').onclick = () => exportPosterSvg();
   document.getElementById('z-in').onclick = () => applyPosterZoom(state.posterZoom + 0.15);
   document.getElementById('z-out').onclick = () => applyPosterZoom(state.posterZoom - 0.15);
   document.getElementById('z-val').onclick = () => applyPosterZoom(1.0);
@@ -5079,10 +5743,12 @@
   document.getElementById('poster-find').addEventListener('input', (e) => { state.posterSpotQuery = e.target.value; renderPoster(); });
   document.getElementById('poster-find-clear').onclick = () => { state.posterSpotQuery = ''; document.getElementById('poster-find').value = ''; renderPoster(); };
 
-  document.getElementById('chart-v98').onclick = () => { state.chartVersion = '98'; document.getElementById('chart-v98').classList.add('active'); document.getElementById('chart-v86').classList.remove('active'); renderChart(); };
-  document.getElementById('chart-v86').onclick = () => { state.chartVersion = '86'; document.getElementById('chart-v86').classList.add('active'); document.getElementById('chart-v98').classList.remove('active'); renderChart(); };
+  document.getElementById('chart-v98').onclick = () => { state.chartVersion = '98'; renderChart(); };
+  document.getElementById('chart-v86').onclick = () => { state.chartVersion = '86'; renderChart(); };
+  document.getElementById('chart-v06').onclick = () => { state.chartVersion = '06'; renderChart(); };
   document.getElementById('copy-all-98').onclick = () => { copyText(state.chars.filter(c => c !== ROOT_PH).map(c => `${c}(${getCodes(c).c98 || '-'})`).join(' '), '98 版编码'); };
   document.getElementById('copy-all-86').onclick = () => { copyText(state.chars.filter(c => c !== ROOT_PH).map(c => `${c}(${getCodes(c).c86 || '-'})`).join(' '), '86 版编码'); };
+  document.getElementById('copy-all-06').onclick = () => { copyText(state.chars.filter(c => c !== ROOT_PH).map(c => `${c}(${getCodes(c).c06 || '-'})`).join(' '), '新世纪版编码'); };
 
   /* =========================================================
      VIEW 4: WUBI COASTAL AA TURRET PRACTICE GAME (游戏练习)
@@ -5519,11 +6185,12 @@
   }
   function recordKey(ver, stageId) { return `${ver}_${game.difficulty}_${stageId}`; }
 
-  // Compute exact 98/86 Wubi phrase code (2-char: 2+2, 3-char: 1+1+2, 4+char: 1+1+1+last1)
+  // Compute exact 98/86/06 Wubi phrase code (2-char: 2+2, 3-char: 1+1+2, 4+char: 1+1+1+last1)
   function computeWubiPhrase(word, ver) {
     const chars = Array.from(word);
     const getC = (c) => {
-      const { c98, c86 } = getCodes(c);
+      const { c98, c86, c06 } = getCodes(c);
+      if (ver === '06') return (c06 || c98 || c86 || '').toUpperCase();
       return ((ver === '98' ? (c98 || c86) : (c86 || c98)) || '').toUpperCase();
     };
     const parts = [];
@@ -5561,7 +6228,8 @@
     if (chars.length >= 2) {
       const p98 = computeWubiPhrase(ch, '98');
       const p86 = computeWubiPhrase(ch, '86');
-      const cur = ver === '98' ? p98 : p86;
+      const p06 = computeWubiPhrase(ch, '06');
+      const cur = ver === '98' ? p98 : (ver === '06' ? p06 : p86);
       const code = (cur.code || '').toUpperCase();
       return {
         ch,
@@ -5575,13 +6243,13 @@
       };
     }
 
-    const { c98, c86 } = getCodes(ch);
-    const full = (ver === '98' ? (c98 || c86) : (c86 || c98)) || '';
+    const { c98, c86, c06 } = getCodes(ch);
+    const full = (ver === '06' ? (c06 || c98 || c86) : (ver === '98' ? (c98 || c86) : (c86 || c98))) || '';
     const accepted = [];
     let primary = full;
 
     if (stage.id === 'lv1') {
-      const list = ver === '98' ? KEYNAME_98 : KEYNAME_86;
+      const list = ver === '86' ? KEYNAME_86 : KEYNAME_98;
       const found = list.find(x => x[0] === ch);
       const k = found ? found[1] : full.slice(0, 1);
       primary = k;
@@ -5624,7 +6292,7 @@
     let pool = [];
     let effectiveStageIdx = stageIdx;
     if (stage.id === 'lv1') {
-      pool = (game.version === '98' ? KEYNAME_98 : KEYNAME_86).map(x => x[0]);
+      pool = (game.version === '86' ? KEYNAME_86 : KEYNAME_98).map(x => x[0]);
     } else if (stage.id === 'lv2') {
       pool = Object.keys(L1_SHORT_MAP);
     } else if (stage.id === 'lv8' || stage.id === 'arcade') {
@@ -5788,7 +6456,7 @@
   function renderGameVkb() {
     const el = document.getElementById('game-vkb');
     if (!el) return;
-    const is98 = game.version === '98';
+    const is86 = game.version === '86';
     const target = (game.status === 'playing') ? getActiveTargetPlane() : null;
     const hintVisible = target && (game.showHintAlways || target.hintShown);
     const nextKey = hintVisible ? getExpectedNextKey(target) : '';
@@ -5807,7 +6475,7 @@
           return `<div role="button" tabindex="-1" class="gv-key wide" data-gv="BKSP" title="清空当前输入 (Backspace)">⌫ 退格</div>`;
         }
         const meta = KEYS_META[k] || {};
-        const nm = is98 ? (meta.name98 || '') : (meta.name86 || '');
+        const nm = is86 ? (meta.name86 || '') : (meta.name98 || '');
         const zc = zoneClass(k);
         const hl = nextKey === k ? ' hint-hl' : '';
         return `<div role="button" tabindex="-1" class="gv-key ${zc}${hl}" data-gv="${k}"><span>${k}</span><span class="gn">${esc(nm)}</span></div>`;
@@ -5868,22 +6536,26 @@
 
   function renderHintRootsHtml(ch, ver, typedLen, primaryCode) {
     const chars = Array.from(ch || '');
-    const is98 = ver === '98';
+    const is98 = ver === '98', is06 = ver === '06';
+    const keyNm = (k) => (ver === '86' ? KEYS_META[k]?.name86 : KEYS_META[k]?.name98) || k;
     // Multi-character phrase: show each taken key's exact character & vector root!
     if (chars.length >= 2) {
       const ph = computeWubiPhrase(ch, ver);
       const cards = [];
       let keyIdx = 0;
       ph.parts.forEach(part => {
-        const { d98, d86 } = getCodes(part.ch);
+        const { d98, d86, d06 } = getCodes(part.ch);
         Array.from(part.take).forEach((k, ci) => {
           const zc = zoneClass(k);
           const stateCls = keyIdx < typedLen ? ' done' : (keyIdx === typedLen ? ' next' : '');
-          let visual = `<span class="ht">${esc((is98 ? KEYS_META[k]?.name98 : KEYS_META[k]?.name86) || k)}</span>`;
+          let visual = `<span class="ht">${esc(keyNm(k))}</span>`;
           if (is98 && d98 && d98.steps[ci]) {
             const svg = svgForRoot98(d98.steps[ci].id);
             if (svg) visual = svg;
-          } else if (!is98 && d86 && d86.steps[ci]) {
+          } else if (is06 && d06 && d06.steps[ci] && d06.steps[ci].id) {
+            const svg = svgForRoot86(d06.steps[ci].id);
+            if (svg) visual = svg;
+          } else if (ver === '86' && d86 && d86.steps[ci]) {
             if (d86.isVector && d86.steps[ci].id) {
               const svg = svgForRoot86(d86.steps[ci].id);
               if (svg) visual = svg;
@@ -5903,7 +6575,7 @@
       return cards.join('');
     }
 
-    const { c98, c86, d98, d86 } = getCodes(ch);
+    const { c98, c86, c06, d98, d86, d06 } = getCodes(ch);
     const stepsHtml = [];
     if (is98 && d98 && d98.steps.length) {
       d98.steps.forEach((st, idx) => {
@@ -5916,7 +6588,18 @@
           <span class="hk">${st.key}${isRecog ? '·识' : ''}</span>
         </div>`);
       });
-    } else if (!is98 && d86 && d86.steps.length) {
+    } else if (is06 && d06 && d06.steps.length) {
+      d06.steps.forEach((st, idx) => {
+        const zc = zoneClass(st.key);
+        const stateCls = idx < typedLen ? ' done' : (idx === typedLen ? ' next' : '');
+        const svg = st.id ? svgForRoot86(st.id) : '';
+        const lbl = st.isRecog ? '识别码' : (KEYS_META[st.key]?.name06 || KEYS_META[st.key]?.name98 || st.key);
+        stepsHtml.push(`<div class="game-hint-root-mini ${zc}${stateCls}" title="第${idx+1}码 ${st.key}${st.isRecog ? '（末笔识别码）' : ''}">
+          ${svg ? svg : `<span class="ht">${esc(lbl.slice(0, 3))}</span>`}
+          <span class="hk">${st.key}${st.isRecog ? '·识' : ''}</span>
+        </div>`);
+      });
+    } else if (ver === '86' && d86 && d86.steps.length) {
       d86.steps.forEach((st, idx) => {
         const zc = zoneClass(st.key);
         const stateCls = idx < typedLen ? ' done' : (idx === typedLen ? ' next' : '');
@@ -5928,12 +6611,12 @@
         </div>`);
       });
     } else {
-      const code = (is98 ? c98 : c86) || primaryCode || '';
+      const code = (is98 ? c98 : (is06 ? c06 : c86)) || primaryCode || '';
       Array.from(code).forEach((k, idx) => {
         const zc = zoneClass(k);
         const stateCls = idx < typedLen ? ' done' : (idx === typedLen ? ' next' : '');
         stepsHtml.push(`<div class="game-hint-root-mini ${zc}${stateCls}">
-          <span class="ht">${esc((is98 ? KEYS_META[k]?.name98 : KEYS_META[k]?.name86) || k)}</span>
+          <span class="ht">${esc(keyNm(k))}</span>
           <span class="hk">${k}</span>
         </div>`);
       });
@@ -5948,6 +6631,7 @@
 
     const target = (game.status === 'playing' || game.status === 'paused') ? getActiveTargetPlane() : null;
     const ver = game.version;
+    const verLbl = ver === '06' ? '新世纪版' : `${ver}版`;
 
     if (target && (game.showHintAlways || target.hintShown)) {
       badge.textContent = game.showHintAlways ? '编码常显' : 'Z 提示已开启';
@@ -5964,16 +6648,22 @@
       let subLine = '';
       if (isPhrase) {
         const ph = computeWubiPhrase(target.ch, ver);
-        const otherPh = computeWubiPhrase(target.ch, ver === '98' ? '86' : '98');
+        const otherVer = ver === '98' ? '86' : '98';
+        const otherPh = computeWubiPhrase(target.ch, otherVer);
         const diffNote = (ph.code && otherPh.code && ph.code !== otherPh.code)
-          ? ` · <span style="color:var(--diff);font-weight:700;">${ver === '98' ? '86版' : '98版'} ${otherPh.code}</span>` : '';
+          ? ` · <span style="color:var(--diff);font-weight:700;">${otherVer}版 ${otherPh.code}</span>` : '';
         subLine = `${esc(ph.rule)}${diffNote}`;
       } else {
-        const { c98, c86 } = getCodes(target.ch);
+        const { c98, c86, c06 } = getCodes(target.ch);
         const fullExtra = target.full && target.full !== target.primary ? ` · 全码 ${target.full}` : '';
-        const otherVer = ver === '98' ? `86版 ${c86 || '—'}` : `98版 ${c98 || '—'}`;
-        const diffNote = (c98 && c86 && c98 !== c86) ? ` · <span style="color:var(--diff);font-weight:700;">98/86不同</span>` : '';
-        subLine = `${ver}版目标${esc(fullExtra)} · ${esc(otherVer)}${diffNote}`;
+        const others = [];
+        if (ver !== '98' && c98) others.push(`98版 ${c98}`);
+        if (ver !== '86' && c86) others.push(`86版 ${c86}`);
+        if (ver !== '06' && c06) others.push(`新世纪 ${c06}`);
+        const curFull = ver === '06' ? c06 : (ver === '98' ? c98 : c86);
+        const hasDiff = (c98 && curFull && c98 !== curFull) || (c86 && curFull && c86 !== curFull) || (c06 && curFull && c06 !== curFull);
+        const diffNote = hasDiff ? ` · <span style="color:var(--diff);font-weight:700;">版本有差异</span>` : '';
+        subLine = `${verLbl}目标${esc(fullExtra)}${others.length ? ' · ' + esc(others.join(' / ')) : ''}${diffNote}`;
       }
       const chSize = chars.length >= 4 ? '15px' : (chars.length === 3 ? '18px' : (chars.length === 2 ? '21px' : '28px'));
 
@@ -6018,7 +6708,7 @@
     }
 
     badge.textContent = '按 Z 随时求助';
-    box.innerHTML = `游戏开始后，直接敲击键盘 <b>A–Y</b> 开火击落敌机；遇到不会拆的字按 <b>Z</b> 键，这里会立刻显示该字的 <b>${ver} 版矢量码元拆解</b>！`;
+    box.innerHTML = `游戏开始后，直接敲击键盘 <b>A–Y</b> 开火击落敌机；遇到不会拆的字按 <b>Z</b> 键，这里会立刻显示该字的 <b>${verLbl}矢量码元拆解</b>！`;
   }
 
   function inspectGameChar(ch) {
@@ -6328,11 +7018,12 @@
       saveGameRecords();
     }
 
+    const verDisp = game.version === '06' ? '新世纪版' : `${game.version}版`;
     const titleText = startSt.isArcade
-      ? `${startSt.name} · Wave ${game.wave}${game.powerupsCollected ? ` · 道具 ${game.powerupsCollected}` : ''}（${game.version}版）`
+      ? `${startSt.name} · Wave ${game.wave}${game.powerupsCollected ? ` · 道具 ${game.powerupsCollected}` : ''}（${verDisp}）`
       : (game.curStageIdx > game.startStageIdx
-        ? `${startSt.shortName} → ${endSt.shortName}（${game.version}版）`
-        : `${startSt.name}（${game.version}版）`);
+        ? `${startSt.shortName} → ${endSt.shortName}（${verDisp}）`
+        : `${startSt.name}（${verDisp}）`);
     document.getElementById('sum-title').textContent = titleText;
     document.getElementById('sum-score').textContent = `${game.score.toLocaleString()} 分`;
     document.getElementById('sum-hiscore').textContent = isNewHiScore ? `🎉 ${bestScore.toLocaleString()} 分` : `${bestScore.toLocaleString()} 分`;
@@ -7780,14 +8471,17 @@
     applyGameDisplayPrefs();
     renderLiveHintPanel();
 
-    // Version switch (98 / 86)
+    // Version switch (98 / 86 / 06)
     function setGameVersion(ver) {
       if (game.version === ver) return;
       game.version = ver;
       document.getElementById('game-v98').classList.toggle('active', ver === '98');
       document.getElementById('game-v86').classList.toggle('active', ver === '86');
+      const g06 = document.getElementById('game-v06');
+      if (g06) g06.classList.toggle('active', ver === '06');
       renderGameVkb();
       renderGameLadder();
+      const verLabel = ver === '06' ? '新世纪（06）版' : `${ver} 版`;
       if (game.status === 'playing' || game.status === 'paused') {
         // Remap active planes to new version cleanly
         game.planes.forEach(p => {
@@ -7797,13 +8491,14 @@
           p.accepted = spec.accepted;
           p.typed = '';
         });
-        showToast(`已切换至五笔 ${ver} 版编码规则`);
+        showToast(`已切换至五笔 ${verLabel}编码规则`);
       }
       renderLiveHintPanel();
       updateVkbHighlightOnly();
     }
     document.getElementById('game-v98').onclick = () => setGameVersion('98');
     document.getElementById('game-v86').onclick = () => setGameVersion('86');
+    document.getElementById('game-v06').onclick = () => setGameVersion('06');
 
     // Difficulty switch (简易 / 中等 / 困难)
     function setGameDifficulty(diffId, silent) {
