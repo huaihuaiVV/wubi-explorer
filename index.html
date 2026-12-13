@@ -176,16 +176,29 @@
   .ribbon-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
   .ribbon-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: var(--text-3); gap: 8px; flex-wrap: wrap; }
   .ribbon { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
-  .char-pill { position: relative; flex: 0 0 auto; min-width: 58px; border: 1.5px solid var(--border); background: var(--surface-2); border-radius: 11px; padding: 6px 8px; text-align: center; cursor: pointer; transition: all .15s; color: var(--text); }
+  .char-pill { position: relative; flex: 0 0 auto; min-width: 60px; border: 1.5px solid var(--border); background: var(--surface-2); border-radius: 11px; padding: 6px 8px 14px; text-align: center; cursor: pointer; transition: all .15s; color: var(--text); }
   .char-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
   .char-pill.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 2px 8px var(--accent-soft); }
   .char-pill .ch { font-size: 20px; font-weight: 600; line-height: 1.25; }
-  .char-pill .cd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: 0.04em; }
+  .char-pill .cd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: 0.04em; line-height: 1.3; }
   .char-pill .diff-dot { position: absolute; top: 4px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--diff); }
   .char-pill .order-dots { position: absolute; top: 4px; left: 5px; display: inline-flex; align-items: center; gap: 2px; }
   .char-pill .order-dot { width: 6px; height: 6px; border-radius: 50%; display: block; }
   .char-pill .order-dot.v98 { background: var(--order-diff-98); }
   .char-pill .order-dot.v86 { background: var(--order-diff-86); }
+  .char-pill .hc-badge {
+    position: absolute; bottom: 2px; right: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px; font-weight: 700; line-height: 1;
+    padding: 1px 4px; border-radius: 5px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-2); letter-spacing: -0.02em;
+  }
+  .char-pill .hc-badge.v98 { color: var(--order-diff-98); background: var(--order-diff-98-bg); border-color: var(--order-diff-98-bd); }
+  .char-pill .hc-badge.v86 { color: var(--order-diff-86); background: var(--order-diff-86-bg); border-color: var(--order-diff-86-bd); }
+  .char-pill .hc-badge.both .v98 { color: var(--order-diff-98); }
+  .char-pill .hc-badge.both .v86 { color: var(--order-diff-86); }
+  .char-pill .hc-badge.both .sep { color: var(--text-3); margin: 0 0.5px; font-weight: 500; }
 
   .grid-main { display: grid; grid-template-columns: 230px 1fr; gap: 16px; margin-bottom: 16px; }
   @media (max-width: 780px) { .grid-main { grid-template-columns: 1fr; } }
@@ -233,6 +246,15 @@
   .cat-dot.od98 { background: var(--order-diff-98); }
   .cat-dot.od86 { background: var(--order-diff-86); }
   .cat-dot.df { background: var(--diff); }
+  .cat-hc {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-style: normal;
+    font-size: 9.5px; font-weight: 700; line-height: 1;
+    padding: 1px 4px; border-radius: 4px; margin-right: 4px; vertical-align: 1px;
+    background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text-2);
+  }
+  .cat-legend .c98 { color: var(--order-diff-98); font-weight: 700; }
+  .cat-legend .c86 { color: var(--order-diff-86); font-weight: 700; }
   .pill-glyph-svg { width: 22px; height: 22px; display: block; color: currentColor; }
   .ex-glyph-svg { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; color: currentColor; }
   .def-glyph-svg { width: 13.5px; height: 13.5px; display: inline-block; vertical-align: -2px; color: currentColor; }
@@ -1442,10 +1464,10 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.40';
-  const DATA_URL = './wubi-core.json?v=40';
+  const APP_VERSION = 'v1.41';
+  const DATA_URL = './wubi-core.json?v=41';
   const DATA_BYTES = 921270;
-  const DICT_URL = './wubi-core-dict.json?v=40';
+  const DICT_URL = './wubi-core-dict.json?v=41';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const verEl = document.getElementById('app-ver');
@@ -1627,38 +1649,93 @@
     '腼': { cat: 'w', v98: true, v86: false, reason98: '98 版右部「面」先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86 版拆「冂」顺笔顺）' }
   };
   const RECOG_STROKE_CODE = { G:'h', F:'h', D:'h', H:'v', J:'v', K:'v', T:'l', R:'l', E:'l', Y:'d', U:'d', I:'d', N:'f', B:'f', V:'f' };
+  function getRecogKey98(d98) {
+    if (!d98 || !d98.steps || d98.steps.length < 2) return '';
+    const last = d98.steps[d98.steps.length - 1];
+    return RECOG_RIDS_98[last.id] ? last.key : '';
+  }
+  function getRecogKey86(ch, d86, c86, d98) {
+    if (d86 && d86.steps && d86.steps.length >= 2) {
+      const last = d86.steps[d86.steps.length - 1];
+      if (last.isRecog || (last.label && last.label.includes('识别码'))) return last.key;
+      return '';
+    }
+    if (c86 && c86.length >= 2) {
+      const fb = resolveFallback86Steps(ch, c86, d98);
+      const last = fb[fb.length - 1];
+      if (last && last.isRecog) return c86[c86.length - 1];
+    }
+    return '';
+  }
+  function buildRecogMismatchReason(recogKey, lastStrokeName, isZou) {
+    const rs = RECOG_STROKE_CODE[recogKey] || '';
+    const recogStrokeName = (STROKE_MAP[rs] && STROKE_MAP[rs][1]) || '';
+    const recogDesc = RECOG_MAP[recogKey] || recogStrokeName;
+    if (isZou) {
+      return `含「辶/廴」半包围字：末笔识别码为 ${recogKey}（${recogDesc}，按规则取被包围部分末笔「${recogStrokeName}」），与书写笔顺末笔「${lastStrokeName}」不一致`;
+    }
+    return `末笔识别码为 ${recogKey}（${recogDesc}，末笔取「${recogStrokeName}」），与书写笔顺末笔「${lastStrokeName}」不一致`;
+  }
   function getOrderDiffInfo(ch, d98Opt, d86Opt) {
     if (!ch || ch === ROOT_PH) return null;
+    let cat = '';
+    let v98 = false, v86 = false;
+    let reason98 = '', reason86 = '';
+
     const ov = ORDER_DIFF_VER_OVERRIDE[ch];
     if (ov) {
-      const r98 = ov.reason98 || '';
-      const r86 = ov.reason86 || '';
-      return { cat: ov.cat, v98: Boolean(ov.v98), v86: Boolean(ov.v86), reason98: r98, reason86: r86, reason: r98 || r86 };
-    }
-    const cat = ORDER_DIFF_MAP[ch];
-    if (cat && ORDER_DIFF_REASON[cat]) {
-      const r = ORDER_DIFF_REASON[cat];
-      return { cat, v98: true, v86: true, reason98: r, reason86: r, reason: r };
-    }
-    // Dynamic check for 辶/廴 semi-enclosure recognition-code last-stroke exception (e.g. 边/过/退/廷/建/延/逃)
-    const seq = STROKES[ch] || '';
-    if (seq.length >= 4 && seq[seq.length - 1] === 'd' && STRUCT_MAP[ch] === 'se') {
-      const codes = (d98Opt !== undefined || d86Opt !== undefined) ? { d98: d98Opt, d86: d86Opt } : getCodes(ch);
-      const d98 = codes.d98, d86 = codes.d86;
-      const r98 = (d98 && d98.steps.length >= 2 && RECOG_RIDS_98[d98.steps[d98.steps.length - 1].id]) ? d98.steps[d98.steps.length - 1].key : '';
-      const r86 = (d86 && d86.steps.length >= 2 && d86.steps[d86.steps.length - 1].isRecog) ? d86.steps[d86.steps.length - 1].key : '';
-      const hasZou98 = Boolean(d98 && d98.steps.some(st => st.key === 'P'));
-      const hasZou86 = Boolean(d86 && d86.steps.some(st => st.key === 'P'));
-      const v98 = Boolean(hasZou98 && r98 && RECOG_STROKE_CODE[r98] && RECOG_STROKE_CODE[r98] !== 'd');
-      const v86 = Boolean(hasZou86 && r86 && RECOG_STROKE_CODE[r86] && RECOG_STROKE_CODE[r86] !== 'd');
-      if (v98 || v86) {
-        const r = ORDER_DIFF_REASON.z;
-        const reason98 = v98 ? (v86 ? r : '98 版需补识别码，按规则取被包围部分末笔，与书写末笔（捺）不同（86 版满四码顺笔顺）') : '';
-        const reason86 = v86 ? (v98 ? r : '86 版识别码取被包围部分末笔，与书写末笔（捺）不同（98 版顺笔顺）') : '';
-        return { cat: 'z', v98, v86, reason98, reason86, reason: reason98 || reason86 };
+      cat = ov.cat || 'c';
+      v98 = Boolean(ov.v98);
+      v86 = Boolean(ov.v86);
+      reason98 = ov.reason98 || '';
+      reason86 = ov.reason86 || '';
+    } else {
+      const mapped = ORDER_DIFF_MAP[ch];
+      if (mapped && ORDER_DIFF_REASON[mapped]) {
+        cat = mapped;
+        v98 = true;
+        v86 = true;
+        reason98 = ORDER_DIFF_REASON[mapped];
+        reason86 = ORDER_DIFF_REASON[mapped];
       }
     }
-    return null;
+
+    // Dynamic check: whenever 98/86 last-stroke recognition code disagrees with writing stroke order's final stroke
+    const seq = STROKES[ch] || '';
+    const lastCode = seq ? seq[seq.length - 1] : '';
+    const lastName = (lastCode && STROKE_MAP[lastCode]) ? STROKE_MAP[lastCode][1] : '';
+    if (lastCode && lastName) {
+      const codes = (d98Opt !== undefined || d86Opt !== undefined)
+        ? { d98: d98Opt, d86: d86Opt, c86: (d86Opt ? d86Opt.code : (C86[ch] || '')).toUpperCase() }
+        : getCodes(ch);
+      const d98 = codes.d98, d86 = codes.d86, c86 = codes.c86;
+      const r98 = getRecogKey98(d98);
+      const r86 = getRecogKey86(ch, d86, c86, d98);
+      const rs98 = r98 ? RECOG_STROKE_CODE[r98] : '';
+      const rs86 = r86 ? RECOG_STROKE_CODE[r86] : '';
+      const mis98 = Boolean(rs98 && rs98 !== lastCode);
+      const mis86 = Boolean(rs86 && rs86 !== lastCode);
+      if (mis98 || mis86) {
+        const isZouBase = seq.length >= 4 && lastCode === 'd' && STRUCT_MAP[ch] === 'se';
+        const hasZou98 = Boolean(isZouBase && d98 && d98.steps.some(st => st.key === 'P'));
+        const hasZou86 = Boolean(isZouBase && ((d86 && d86.steps.some(st => st.key === 'P')) || (c86 && c86.includes('P'))));
+        if (mis98) {
+          const note98 = buildRecogMismatchReason(r98, lastName, hasZou98);
+          v98 = true;
+          reason98 = reason98 ? `${reason98}；且${note98}` : note98;
+          if (!cat) cat = hasZou98 ? 'z' : 'r';
+        }
+        if (mis86) {
+          const note86 = buildRecogMismatchReason(r86, lastName, hasZou86);
+          v86 = true;
+          reason86 = reason86 ? `${reason86}；且${note86}` : note86;
+          if (!cat) cat = hasZou86 ? 'z' : 'r';
+        }
+      }
+    }
+
+    if (!v98 && !v86) return null;
+    return { cat, v98, v86, reason98, reason86, reason: reason98 || reason86 };
   }
   let PINYIN = Object.create(null);
   let CHAR_DEF = Object.create(null);
@@ -1722,6 +1799,14 @@
     'U+F0076': 'Y', 'U+F0067': 'U', 'U+F0026': 'I',
     'U+F0040': 'N', 'U+F0005': 'B', 'U+F006B': 'V'
   };
+  // All 15 dedicated 86-Wubi recognition code root IDs
+  const RECOG_RIDS_86 = {
+    'U+E000': 'G', 'U+E015': 'F', 'U+E02D': 'D',
+    'U+E06A': 'H', 'U+E080': 'J', 'U+E097': 'K',
+    'U+E0CD': 'T', 'U+E0DF': 'R', 'U+E0F4': 'E',
+    'U+E13D': 'Y', 'U+E155': 'U', 'U+E171': 'I',
+    'U+E1AD': 'N', 'U+E1DF': 'B', 'U+E1FA': 'V'
+  };
 
   let REV98 = null, REV86 = null;
   function ensureReverse() {
@@ -1778,6 +1863,42 @@
     return list
       .filter(c => c !== selfCh)
       .sort((a, b) => homocodeRank(a) - homocodeRank(b) || a.codePointAt(0) - b.codePointAt(0));
+  }
+  function getHomocodeCount(ver, codeUpper, selfCh) {
+    if (!codeUpper) return 0;
+    ensureExactCodes();
+    const map = ver === '98' ? EXACT98 : EXACT86;
+    const list = map[codeUpper.toLowerCase()];
+    if (!list || list.length <= 1) return 0;
+    let cnt = 0;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i] !== selfCh) cnt++;
+    }
+    return cnt;
+  }
+  function buildHomocodeBadge(ch, c98, c86) {
+    const n98 = getHomocodeCount('98', c98, ch);
+    const n86 = getHomocodeCount('86', c86, ch);
+    if (!n98 && !n86) return { html: '', tip: '', n98: 0, n86: 0 };
+    if (n98 && n86 && n98 === n86) {
+      const tip = `98/86 版各有 ${n98} 个重码字`;
+      return { html: `<span class="hc-badge same" title="${tip}">${n98}</span>`, tip, n98, n86 };
+    }
+    if (n98 && !n86) {
+      const tip = `98 版有 ${n98} 个重码字（86 版无重码）`;
+      return { html: `<span class="hc-badge v98" title="${tip}">${n98}</span>`, tip, n98, n86 };
+    }
+    if (!n98 && n86) {
+      const tip = `86 版有 ${n86} 个重码字（98 版无重码）`;
+      return { html: `<span class="hc-badge v86" title="${tip}">${n86}</span>`, tip, n98, n86 };
+    }
+    const tip = `98 版有 ${n98} 个重码字 · 86 版有 ${n86} 个重码字`;
+    return {
+      html: `<span class="hc-badge both" title="${tip}"><span class="v98">${n98}</span><span class="sep">/</span><span class="v86">${n86}</span></span>`,
+      tip,
+      n98,
+      n86
+    };
   }
   function renderHomocodeStrip(ver, codeUpper, selfCh) {
     const list = getHomocodes(ver, codeUpper, selfCh);
@@ -2077,7 +2198,7 @@
       for (let i = 0; i < vf.code.length && i * 2 + 1 < vf.enc.length; i++) {
         const idx = parseInt(vf.enc.slice(i * 2, i * 2 + 2), 36);
         const rid = RID_LIST_86[idx] || '';
-        const isRecog = vf.recog && i === vf.code.length - 1;
+        const isRecog = (vf.recog || Boolean(RECOG_RIDS_86[rid])) && i === vf.code.length - 1 && vf.code.length >= 2;
         steps.push({ key: vf.code[i].toUpperCase(), id: rid, label: '', isRecog });
       }
       return { code: vf.code.toUpperCase(), struct: vf.struct, steps, isVector: true };
@@ -2429,7 +2550,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=40`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=41`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -3018,8 +3139,8 @@
     if (strokeSeq) badges.push(`<span class="badge">${strokeSeq.length} 画</span>`);
 
     // Always display both traditional structure and Wubi shape; prefer exact recognition-code shape when present
-    const r98Key = (d98 && d98.steps.length >= 2 && RECOG_RIDS_98[d98.steps[d98.steps.length - 1].id]) ? d98.steps[d98.steps.length - 1].key : '';
-    const r86Key = (d86 && d86.steps.length >= 2 && d86.steps[d86.steps.length - 1].isRecog) ? d86.steps[d86.steps.length - 1].key : '';
+    const r98Key = getRecogKey98(d98);
+    const r86Key = getRecogKey86(ch, d86, c86, d98);
     const rInfo = RECOG_MAP[r98Key || r86Key] || '';
     const wubiFromRecog = rInfo ? (rInfo.split('·')[1] || '').trim() + '型' : '';
     const tradKey = STRUCT_MAP[ch] || ((d86 && d86.struct) ? d86.struct : '') || 'sg';
@@ -3479,7 +3600,7 @@
     const summaryTxt = hasPh
       ? `主字根 + ${realCount} 个例字（其中 ${diffCount} 字在 98/86 版有差异，橙点标出）`
       : `共 ${state.chars.length} 字（其中 ${diffCount} 字在 98/86 版有差异，橙点标出）`;
-    document.getElementById('ribbon-summary').innerHTML = `${esc(summaryTxt)} <span class="cat-legend"><span><i class="cat-swatch kn"></i>主键键名</span><span><i class="cat-swatch rt"></i>非主键字根</span><span><i class="cat-swatch ot"></i>键外字</span><span><i class="cat-dot od98"></i>98 拆字≠笔顺</span><span><i class="cat-dot od86"></i>86 拆字≠笔顺</span><span><i class="cat-dot df"></i>98/86 差异</span></span>`;
+    document.getElementById('ribbon-summary').innerHTML = `${esc(summaryTxt)} <span class="cat-legend"><span><i class="cat-swatch kn"></i>主键键名</span><span><i class="cat-swatch rt"></i>非主键字根</span><span><i class="cat-swatch ot"></i>键外字</span><span><i class="cat-dot od98"></i>98 拆字≠笔顺</span><span><i class="cat-dot od86"></i>86 拆字≠笔顺</span><span><i class="cat-dot df"></i>98/86 差异</span><span><i class="cat-hc">2</i>右下角重码数（<span class="c98">98</span>/<span class="c86">86</span>）</span></span>`;
 
     const ribbon = document.getElementById('ribbon');
     ribbon.innerHTML = state.chars.map((ch, idx) => {
@@ -3495,9 +3616,11 @@
       const { c98, c86, d98, d86 } = getCodes(ch);
       const isDiff = c98 && c86 && c98 !== c86;
       const orderDiff = getOrderDiffInfo(ch, d98, d86);
+      const hcBadge = buildHomocodeBadge(ch, c98, c86);
       const catCls = charCatClass(ch);
       const catTip = [
         catCls === 'cls-keyname' ? '主键键名（连击 4 下）' : (catCls === 'cls-root' ? '非主键字根 / 成字字根' : ''),
+        hcBadge.tip,
         orderDiff && orderDiff.v98 ? '98 版拆字≠笔顺：' + orderDiff.reason98 : '',
         orderDiff && orderDiff.v86 ? '86 版拆字≠笔顺：' + orderDiff.reason86 : ''
       ].filter(Boolean).join(' · ');
@@ -3509,6 +3632,7 @@
         ${isDiff ? '<span class="diff-dot" title="98/86 编码不同"></span>' : ''}
         <div class="ch" data-glyph-char="${esc(ch)}">${esc(ch)}</div>
         <div class="cd">${esc(c98 || c86 || '----')}</div>
+        ${hcBadge.html}
       </button>`;
     }).join('');
     ribbon.querySelectorAll('.char-pill').forEach(btn => {
@@ -3569,7 +3693,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=40`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=41`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
