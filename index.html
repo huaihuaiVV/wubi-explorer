@@ -161,6 +161,21 @@
   .font-msg { margin-top: 7px; font-size: 11.5px; color: var(--accent); line-height: 1.4; }
 
   .search-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+  .return-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: var(--accent-soft); border: 1px solid rgba(0, 113, 227, 0.28);
+    border-radius: 13px; padding: 9px 14px; margin-bottom: 12px;
+  }
+  [data-theme="dark"] .return-banner { border-color: rgba(41, 151, 255, 0.36); }
+  .return-banner-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .return-back-btn {
+    border: 0; background: var(--accent); color: #fff; font-weight: 600; font-size: 13px;
+    padding: 6px 13px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    transition: opacity .15s, transform .12s; white-space: nowrap;
+  }
+  .return-back-btn:hover { opacity: 0.9; transform: translateX(-1px); }
+  .return-banner-meta { font-size: 12.5px; color: var(--text-2); }
+  .return-banner-meta strong { color: var(--text); }
   .search-row { position: relative; display: flex; align-items: center; gap: 8px; }
   .search-input-wrap { position: relative; flex: 1; display: flex; }
   .search-input {
@@ -664,6 +679,63 @@
   .dual-ex-link { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 6px; padding: 1.5px 6px; font: inherit; font-size: 12px; cursor: pointer; margin: 1px 2px 1px 0; display: inline-flex; align-items: baseline; gap: 3px; }
   .dual-ex-link:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   .dual-ex-link span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--text-3); }
+
+  /* Missing characters explorer tab */
+  .missing-header-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px 16px; box-shadow: var(--shadow-sm); margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .missing-header-card h2 { margin: 0 0 3px; font-size: 16px; }
+  .missing-header-card .sub { font-size: 12.5px; color: var(--text-3); }
+  .missing-filter-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 12px 14px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
+  }
+  .az-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .az-btn {
+    position: relative; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 9px; padding: 5px 8px; min-width: 38px; font: inherit; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: baseline; justify-content: center; gap: 3px;
+    transition: all .14s;
+  }
+  .az-btn .az-cnt { font-size: 10px; font-weight: 600; color: var(--text-3); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .az-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .az-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 2px 8px var(--accent-soft); }
+  .az-btn.active .az-cnt { color: rgba(255, 255, 255, 0.86); }
+  .az-btn.is-empty { opacity: 0.42; font-weight: 500; }
+  .az-btn.is-empty:hover { opacity: 0.78; }
+  .missing-subbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  .missing-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; flex: 1; min-width: 200px; }
+  .missing-sub-chip {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+    border-radius: 999px; padding: 2.5px 9px; font: inherit; font-size: 12px; cursor: pointer; transition: all .12s;
+  }
+  .missing-sub-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .missing-sub-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .missing-search {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 999px; padding: 5px 12px; font-size: 12.5px; width: 200px; outline: none;
+  }
+  .missing-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .missing-summary { font-size: 12.5px; color: var(--text-3); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .missing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .missing-char-card {
+    border: 1px solid var(--border); background: var(--surface); border-radius: 12px;
+    padding: 9px 6px 8px; text-align: center; cursor: pointer; transition: all .14s;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--text);
+  }
+  .missing-char-card:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .missing-char-card .mc-ch { font-family: var(--font-hero); font-size: 28px; line-height: 1.15; font-weight: 500; }
+  .missing-char-card .mc-py { font-size: 11.5px; color: var(--accent); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .missing-char-card .mc-cp { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--text-3); }
+  .missing-char-card .mc-codes { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 1px; }
+  .missing-char-card .mc-cd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; padding: 1px 4px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); }
+  .missing-empty { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 16px; text-align: center; color: var(--text-3); font-size: 13.5px; }
+  .missing-more-wrap { text-align: center; margin-top: 14px; }
 
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px); background: var(--text); color: var(--surface); padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 99; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -1206,7 +1278,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.60</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.61</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1227,7 +1299,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.60</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.61</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1237,6 +1309,7 @@
         <button id="tab-poster" type="button">高清字根图</button>
         <button id="tab-chart" type="button">三版口诀表</button>
         <button id="tab-learn" type="button">五笔知识学习</button>
+        <button id="tab-missing" type="button">未收录字</button>
         <button id="tab-game" type="button">游戏练习</button>
       </div>
       <div class="font-pop-wrap">
@@ -1262,6 +1335,7 @@
   </header>
 
   <main id="view-lookup">
+    <div id="return-banner" class="return-banner hidden"></div>
     <section class="search-card">
       <div class="search-row">
         <div class="search-input-wrap">
@@ -1441,7 +1515,33 @@
     </div>
   </section>
 
-  <!-- VIEW 5: WUBI COASTAL DEFENSE GAME (游戏练习) -->
+  <!-- VIEW 5: MISSING CHARACTERS BY VERSION (A-Z PINYIN) -->
+  <section id="view-missing" class="hidden">
+    <div class="missing-header-card">
+      <div>
+        <h2>98 / 86 / 新世纪 未收录汉字总览</h2>
+        <div id="missing-head-sub" class="sub">GB2312（6,763 字）与基本区（20,992 字）三版均已 100% 收录；以下按拼音 A–Z 汇总全库 103,366 字中各版本尚未收录的汉字，点击任意字查看另两版拆解。</div>
+      </div>
+      <div class="seg">
+        <button id="missing-v86" class="active" type="button">86 版未收录</button>
+        <button id="missing-v98" type="button">98 版未收录</button>
+        <button id="missing-v06" type="button">新世纪未收录</button>
+      </div>
+    </div>
+
+    <div class="missing-filter-card">
+      <div id="missing-az-bar" class="az-bar"></div>
+      <div class="missing-subbar">
+        <div id="missing-sub-chips" class="missing-chips"></div>
+        <input id="missing-search" class="missing-search" type="text" placeholder="按拼音、汉字或 U+ 码位过滤…" autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+
+    <div id="missing-summary" class="missing-summary"></div>
+    <div id="missing-body"></div>
+  </section>
+
+  <!-- VIEW 6: WUBI COASTAL DEFENSE GAME (游戏练习) -->
   <section id="view-game" class="hidden">
     <div class="game-toolbar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1635,14 +1735,16 @@
 
 <script id="wubi-data" type="application/json"></script>
 <script id="wubi-dict" type="application/json"></script>
+<script id="wubi-missing" type="application/json"></script>
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.60';
-  const DATA_URL = './wubi-core.json?v=60';
+  const APP_VERSION = 'v1.61';
+  const DATA_URL = './wubi-core.json?v=61';
   const DATA_BYTES = 1117575;
-  const DICT_URL = './wubi-core-dict.json?v=60';
+  const DICT_URL = './wubi-core-dict.json?v=61';
+  const MISSING_URL = './wubi-missing.json?v=61';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2414,9 +2516,11 @@
   }
   const state = {
     chars: [], selectedChar: '养', kbVersion: '98', inspectedKey: null, inspectedRid: null,
+    returnTarget: null,
     placeholderRoot: null,
     chartVersion: '98', activeTab: 'lookup',
     learnVersion: '98', learnChapter98: 0, learnChapter86: 0, learnChapter06: 0,
+    missingVersion: '86', missingLetter: 'A', missingSubFilter: '', missingQuery: '', missingPageSize: 240,
     posterVersion: '98',
     posterZoom: 0.92, posterShowMnemonic: true, posterSoftStyle: false,
     posterHighlightDual: false,
@@ -3053,7 +3157,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=60`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=61`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -3167,6 +3271,13 @@
     '⿻⺕⿰丨丨': { src: '兼', slice: [3, 8] },
     '⿻了叹': { src: '丞', slice: [0, 5] },
     '⿻冂⿱一一': { src: '月', slice: [0, 4] },
+    '⿺⿱𠃊大圭': {
+      parts: [
+        { ch: '圭', ratio: [0.25, 0.04, 0.57, 0.48], useBBox: true },
+        { ch: '𠃊', ratio: [0.16, 0.08, 0.70, 0.52], useBBox: true },
+        { ch: '大', ratio: [0.10, 0.58, 0.80, 0.39], useBBox: true }
+      ]
+    },
   };
   const IDS_THIN_TOP_SUBTREES = new Set(['⿲丶丶㇒', '⿰口口', '⿰丨丨']);
 
@@ -3197,7 +3308,19 @@
           if (Object.prototype.hasOwnProperty.call(IDS_SUBTREE_TEMPLATES, subStr)) {
             const tpl = IDS_SUBTREE_TEMPLATES[subStr];
             pos += subLen;
-            leaves.push({ ch: tpl.src, box: curBox, slice: tpl.slice, useBBox: true });
+            if (tpl.parts) {
+              for (const part of tpl.parts) {
+                const [rx, ry, rw, rh] = part.ratio;
+                leaves.push({
+                  ch: part.ch,
+                  box: [curBox[0] + curBox[2] * rx, curBox[1] + curBox[3] * ry, curBox[2] * rw, curBox[3] * rh],
+                  slice: part.slice,
+                  useBBox: Boolean(part.useBBox)
+                });
+              }
+            } else {
+              leaves.push({ ch: tpl.src, box: curBox, slice: tpl.slice, useBBox: true });
+            }
             return true;
           }
         }
@@ -4736,7 +4859,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=60`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=61`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
@@ -5181,10 +5304,10 @@
     document.getElementById('pdb-close').onclick = () => { state.posterSelectedRoot = null; renderPosterDetailBar(); };
     bar.querySelectorAll('[data-jump-char]').forEach(btn => {
       btn.onclick = () => {
-        document.getElementById('q').value = btn.dataset.jumpChar;
-        state.selectedChar = btn.dataset.jumpChar;
-        switchTab('lookup');
-        handleInput();
+        jumpToLookupChar(btn.dataset.jumpChar, {
+          tab: 'poster',
+          label: `高清字根图（${verPillLbl} · ${sel.key} 键）`
+        });
       };
     });
     if (exChars.length) ensureDynExtFontsForChars(exChars, UI_FONT_FAM);
@@ -5272,7 +5395,10 @@
       </div>
     </div>`;
     box.querySelectorAll('[data-chart-char]').forEach(btn => {
-      btn.onclick = () => { switchTab('lookup'); document.getElementById('q').value = btn.dataset.chartChar; handleInput(); };
+      btn.onclick = () => {
+        const vLbl = activeVer === '86' ? '86 版' : (activeVer === '06' ? '新世纪版' : '98 版');
+        jumpToLookupChar(btn.dataset.chartChar, { tab: 'chart', label: `三版口诀表（${vLbl}）` });
+      };
     });
   }
 
@@ -5339,7 +5465,10 @@
     }).join('');
 
     el.querySelectorAll('[data-chart-char]').forEach(chip => {
-      chip.onclick = () => { switchTab('lookup'); document.getElementById('q').value = chip.dataset.chartChar; handleInput(); };
+      chip.onclick = () => {
+        const vLbl = is98 ? '98 版' : (is06 ? '新世纪版' : '86 版');
+        jumpToLookupChar(chip.dataset.chartChar, { tab: 'chart', label: `三版口诀表（${vLbl}）` });
+      };
     });
   }
 
@@ -6015,42 +6144,384 @@
         btn.onclick = () => {
           const targetCh = btn.dataset.learnChar;
           if (!targetCh) return;
-          switchTab('lookup');
-          document.getElementById('q').value = targetCh;
-          state.selectedChar = Array.from(targetCh)[0] || '';
-          handleInput();
+          const vLbl = ver === '86' ? '86 版' : (ver === '06' ? '新世纪版' : '98 版');
+          jumpToLookupChar(targetCh, { tab: 'learn', label: `五笔知识学习（${vLbl}）` });
         };
       });
     }
   }
 
+  function renderReturnBanner() {
+    const el = document.getElementById('return-banner');
+    if (!el) return;
+    const ret = state.returnTarget;
+    if (!ret || state.activeTab !== 'lookup') {
+      el.classList.add('hidden');
+      el.innerHTML = '';
+      return;
+    }
+    el.classList.remove('hidden');
+    el.innerHTML = `
+      <div class="return-banner-left">
+        <button id="return-back-btn" class="return-back-btn" type="button">← 返回${esc(ret.label)}</button>
+        <span class="return-banner-meta">正在查看从 <strong>${esc(ret.label)}</strong> 跳转的「<strong>${esc(ret.ch)}</strong>」（支持浏览器后退 / ⌘+[ 返回）</span>
+      </div>
+      <button id="return-dismiss-btn" class="copy-mini" type="button">关闭</button>
+    `;
+    document.getElementById('return-back-btn').onclick = () => performReturnBack();
+    document.getElementById('return-dismiss-btn').onclick = () => {
+      state.returnTarget = null;
+      renderReturnBanner();
+    };
+  }
+
+  function jumpToLookupChar(ch, source = {}) {
+    if (!ch) return;
+    const fromTab = source.tab || state.activeTab;
+    if (fromTab && fromTab !== 'lookup') {
+      const stage = document.getElementById('poster-stage');
+      state.returnTarget = {
+        tab: fromTab,
+        label: source.label || (fromTab === 'poster' ? '高清字根图' : (fromTab === 'chart' ? '三版口诀表' : (fromTab === 'learn' ? '五笔知识学习' : '游戏练习'))),
+        ch,
+        scrollY: window.scrollY || 0,
+        posterScrollLeft: stage ? stage.scrollLeft : 0,
+        posterScrollTop: stage ? stage.scrollTop : 0,
+        pushedHistory: false
+      };
+      try {
+        if (window.history && typeof window.history.pushState === 'function') {
+          window.history.pushState({ wubiReturnTab: fromTab }, '');
+          state.returnTarget.pushedHistory = true;
+        }
+      } catch (_) {}
+    }
+    switchTab('lookup', { keepReturnTarget: true });
+    document.getElementById('q').value = ch;
+    state.selectedChar = Array.from(ch)[0] || '';
+    handleInput();
+    renderReturnBanner();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function performReturnBack(opts = {}) {
+    const ret = state.returnTarget;
+    if (!ret) return;
+    state.returnTarget = null;
+    renderReturnBanner();
+    if (!opts.fromPopState && ret.pushedHistory) {
+      try {
+        if (window.history && window.history.state && window.history.state.wubiReturnTab) {
+          window.history.replaceState(null, '');
+        }
+      } catch (_) {}
+    }
+    switchTab(ret.tab);
+    requestAnimationFrame(() => {
+      if (ret.tab === 'poster') {
+        renderPosterDetailBar();
+        const stage = document.getElementById('poster-stage');
+        if (stage) {
+          stage.scrollLeft = ret.posterScrollLeft || 0;
+          stage.scrollTop = ret.posterScrollTop || 0;
+        }
+      }
+      window.scrollTo({ top: ret.scrollY || 0, behavior: 'instant' });
+    });
+  }
+
+  window.addEventListener('popstate', () => {
+    if (state.returnTarget && state.activeTab === 'lookup') {
+      performReturnBack({ fromPopState: true });
+    }
+  });
+
   let posterInited = false;
   let gameInited = false;
-  function switchTab(tab) {
+  function switchTab(tab, opts = {}) {
     if (state.activeTab === 'game' && tab !== 'game' && typeof pauseGameIfRunning === 'function') {
       pauseGameIfRunning();
+    }
+    if (!opts.keepReturnTarget && tab !== 'lookup') {
+      state.returnTarget = null;
     }
     state.activeTab = tab;
     document.getElementById('tab-lookup').classList.toggle('active', tab === 'lookup');
     document.getElementById('tab-poster').classList.toggle('active', tab === 'poster');
     document.getElementById('tab-chart').classList.toggle('active', tab === 'chart');
     document.getElementById('tab-learn').classList.toggle('active', tab === 'learn');
+    const tabMissingEl = document.getElementById('tab-missing');
+    if (tabMissingEl) tabMissingEl.classList.toggle('active', tab === 'missing');
     document.getElementById('tab-game').classList.toggle('active', tab === 'game');
     document.getElementById('view-lookup').classList.toggle('hidden', tab !== 'lookup');
     document.getElementById('view-poster').classList.toggle('hidden', tab !== 'poster');
     document.getElementById('view-chart').classList.toggle('hidden', tab !== 'chart');
     document.getElementById('view-learn').classList.toggle('hidden', tab !== 'learn');
+    const viewMissingEl = document.getElementById('view-missing');
+    if (viewMissingEl) viewMissingEl.classList.toggle('hidden', tab !== 'missing');
     document.getElementById('view-game').classList.toggle('hidden', tab !== 'game');
+    renderReturnBanner();
     if (tab === 'poster') {
       renderPoster();
       if (!posterInited) { posterInited = true; requestAnimationFrame(() => fitPosterToStage()); }
     }
     if (tab === 'chart') renderChart();
     if (tab === 'learn') renderLearn();
+    if (tab === 'missing') renderMissingTab();
     if (tab === 'game') {
       if (!gameInited) { gameInited = true; initGameTab(); }
       requestAnimationFrame(() => resizeGameCanvas());
     }
+  }
+
+  /* =========================================================
+     VIEW 5: MISSING CHARACTERS BY VERSION (98 / 86 / 06 · A-Z PINYIN)
+     ========================================================= */
+  let MISSING_DATA = null;
+  let MISSING_LOADING = null;
+  const AZ_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+  function unicodeBlockLabel(cp) {
+    if (cp >= 0x2E80 && cp <= 0x2FDF) return '部首扩展';
+    if (cp >= 0x31C0 && cp <= 0x31EF) return 'CJK笔画';
+    if (cp === 0x3007 || cp === 0x32FF) return '符号合字';
+    if (cp >= 0x3400 && cp <= 0x4DBF) return '扩展A';
+    if (cp >= 0x4E00 && cp <= 0x9FFF) return '基本区';
+    if ((cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0x2F800 && cp <= 0x2FA1F)) return '兼容表意字';
+    if (cp >= 0x20000 && cp <= 0x2A6DF) return '扩展B';
+    if (cp >= 0x2A700 && cp <= 0x2B73F) return '扩展C';
+    if (cp >= 0x2B740 && cp <= 0x2B81F) return '扩展D';
+    if (cp >= 0x2B820 && cp <= 0x2CEAF) return '扩展E';
+    if (cp >= 0x2CEB0 && cp <= 0x2EBEF) return '扩展F';
+    if (cp >= 0x2EBF0 && cp <= 0x2EE5F) return '扩展I';
+    if (cp >= 0x30000 && cp <= 0x3134F) return '扩展G';
+    if (cp >= 0x31350 && cp <= 0x323AF) return '扩展H';
+    if (cp >= 0x323B0 && cp <= 0x3347F) return '扩展J';
+    return '其他区';
+  }
+
+  function stripTone(py) {
+    return String(py || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ü/g, 'v').replace(/Ü/g, 'v').toLowerCase().replace(/[^a-z]/g, '');
+  }
+
+  function parseMissingPayload(raw) {
+    const parseVer = (str, lblA, lblB) => {
+      const items = [];
+      const byLetter = Object.create(null);
+      AZ_LETTERS.forEach(L => { byLetter[L] = []; });
+      byLetter['#'] = [];
+      const blockCounts = Object.create(null);
+      let withPyCount = 0;
+      for (const ln of (str || '').split('\n')) {
+        if (!ln) continue;
+        const p = ln.split('\t');
+        const ch = p[0];
+        if (!ch) continue;
+        const py = p[1] || '';
+        const cA = (p[2] || '').toUpperCase();
+        const cB = (p[3] || '').toUpperCase();
+        const cp = ch.codePointAt(0);
+        const cpHex = 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
+        const block = unicodeBlockLabel(cp);
+        blockCounts[block] = (blockCounts[block] || 0) + 1;
+        const readings = py ? py.split(/\s*[·,/]\s*/).filter(Boolean) : [];
+        const initials = [];
+        const syllables = [];
+        const plainReadings = [];
+        for (const r of readings) {
+          const pl = stripTone(r);
+          if (!pl) continue;
+          plainReadings.push(pl);
+          const init = pl[0].toUpperCase();
+          if (byLetter[init] && !initials.includes(init)) initials.push(init);
+          if (!syllables.includes(pl)) syllables.push(pl);
+        }
+        const item = { ch, py, readings, plainReadings, initials, syllables, cA, cB, lblA, lblB, cp, cpHex, block };
+        items.push(item);
+        if (initials.length) {
+          withPyCount++;
+          for (const init of initials) byLetter[init].push(item);
+        } else {
+          byLetter['#'].push(item);
+        }
+      }
+      return { items, byLetter, blockCounts, withPyCount, total: items.length };
+    };
+    return {
+      totalUnion: raw.totalUnion || 103366,
+      '98': parseVer(raw.v98, '86', '06'),
+      '86': parseVer(raw.v86, '98', '06'),
+      '06': parseVer(raw.v06, '98', '86')
+    };
+  }
+
+  async function ensureMissingData() {
+    if (MISSING_DATA) return MISSING_DATA;
+    if (MISSING_LOADING) return MISSING_LOADING;
+    MISSING_LOADING = (async () => {
+      const inlineEl = document.getElementById('wubi-missing');
+      const inlineTxt = inlineEl ? inlineEl.textContent.trim() : '';
+      let raw = null;
+      if (inlineTxt) {
+        raw = JSON.parse(inlineTxt);
+      } else if (MISSING_URL) {
+        raw = await fetchJsonRetry(MISSING_URL, 3);
+      }
+      if (raw) MISSING_DATA = parseMissingPayload(raw);
+      return MISSING_DATA;
+    })();
+    return MISSING_LOADING;
+  }
+
+  async function renderMissingTab() {
+    const bodyEl = document.getElementById('missing-body');
+    const summaryEl = document.getElementById('missing-summary');
+    const azEl = document.getElementById('missing-az-bar');
+    const subEl = document.getElementById('missing-sub-chips');
+    if (!bodyEl || !azEl) return;
+
+    const ver = state.missingVersion === '98' ? '98' : (state.missingVersion === '06' ? '06' : '86');
+    document.getElementById('missing-v86').classList.toggle('active', ver === '86');
+    document.getElementById('missing-v98').classList.toggle('active', ver === '98');
+    document.getElementById('missing-v06').classList.toggle('active', ver === '06');
+
+    if (!MISSING_DATA) {
+      bodyEl.innerHTML = '<div class="missing-empty">正在按需加载三版未收录汉字全量索引…</div>';
+      try {
+        await ensureMissingData();
+      } catch (_) {
+        bodyEl.innerHTML = '<div class="missing-empty">加载未收录字索引失败，请刷新重试。</div>';
+        return;
+      }
+    }
+    if (!MISSING_DATA) return;
+
+    document.getElementById('missing-v86').textContent = `86 版未收录 (${MISSING_DATA['86'].total.toLocaleString()})`;
+    document.getElementById('missing-v98').textContent = `98 版未收录 (${MISSING_DATA['98'].total.toLocaleString()})`;
+    document.getElementById('missing-v06').textContent = `新世纪未收录 (${MISSING_DATA['06'].total.toLocaleString()})`;
+
+    const dataV = MISSING_DATA[ver];
+    const verLbl = ver === '98' ? '98 版' : (ver === '06' ? '新世纪版' : '86 版');
+    const curLetter = state.missingLetter || 'ALL';
+
+    // 1. Render A-Z letter bar
+    const azBtns = [];
+    azBtns.push(`<button type="button" class="az-btn ${curLetter === 'ALL' ? 'active' : ''}" data-az="ALL">全部<span class="az-cnt">${dataV.total}</span></button>`);
+    for (const L of AZ_LETTERS) {
+      const cnt = dataV.byLetter[L].length;
+      azBtns.push(`<button type="button" class="az-btn ${curLetter === L ? 'active' : ''} ${cnt === 0 ? 'is-empty' : ''}" data-az="${L}" title="${cnt ? `查看 ${verLbl} 未收录中以 ${L} 开头注音的 ${cnt} 个字` : `${verLbl}未收录字中暂无以 ${L} 开头注音的字`}">${L}<span class="az-cnt">${cnt}</span></button>`);
+    }
+    const noPyCnt = dataV.byLetter['#'].length;
+    azBtns.push(`<button type="button" class="az-btn ${curLetter === '#' ? 'active' : ''} ${noPyCnt === 0 ? 'is-empty' : ''}" data-az="#" title="尚无普通话注音的扩展/部首/笔画字符"># 无注音<span class="az-cnt">${noPyCnt}</span></button>`);
+    azEl.innerHTML = azBtns.join('');
+    azEl.querySelectorAll('.az-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.missingLetter = btn.dataset.az;
+        state.missingSubFilter = '';
+        state.missingPageSize = 240;
+        renderMissingTab();
+      };
+    });
+
+    // 2. Base list by letter
+    let list = curLetter === 'ALL' ? dataV.items : (dataV.byLetter[curLetter] || []);
+
+    // 3. Render secondary chips (syllables when A-Z selected; Unicode blocks when ALL / # selected)
+    if (curLetter !== 'ALL' && curLetter !== '#') {
+      const sylMap = Object.create(null);
+      for (const it of list) {
+        for (const s of it.syllables) {
+          if (s[0].toUpperCase() === curLetter) sylMap[s] = (sylMap[s] || 0) + 1;
+        }
+      }
+      const syls = Object.keys(sylMap).sort();
+      if (syls.length) {
+        subEl.innerHTML = `<button type="button" class="missing-sub-chip ${!state.missingSubFilter ? 'active' : ''}" data-sub="">全部 ${curLetter} (${list.length})</button>` +
+          syls.map(s => `<button type="button" class="missing-sub-chip ${state.missingSubFilter === s ? 'active' : ''}" data-sub="${esc(s)}">${esc(s)} (${sylMap[s]})</button>`).join('');
+      } else {
+        subEl.innerHTML = `<span style="font-size:12px;color:var(--text-3);">${verLbl}未收录字中，含拼音注音的共 ${dataV.withPyCount} 字${dataV.withPyCount === 0 ? '（全部为无注音扩展/笔画字符，可点「全部」或「# 无注音」浏览）' : ''}</span>`;
+      }
+      if (state.missingSubFilter) {
+        list = list.filter(it => it.syllables.includes(state.missingSubFilter));
+      }
+    } else {
+      const blkMap = Object.create(null);
+      for (const it of list) blkMap[it.block] = (blkMap[it.block] || 0) + 1;
+      const blks = Object.keys(blkMap).sort((a, b) => blkMap[b] - blkMap[a]);
+      subEl.innerHTML = `<button type="button" class="missing-sub-chip ${!state.missingSubFilter ? 'active' : ''}" data-sub="">全部区块 (${list.length})</button>` +
+        blks.map(b => `<button type="button" class="missing-sub-chip ${state.missingSubFilter === b ? 'active' : ''}" data-sub="${esc(b)}">${esc(b)} (${blkMap[b]})</button>`).join('');
+      if (state.missingSubFilter) {
+        list = list.filter(it => it.block === state.missingSubFilter);
+      }
+    }
+    subEl.querySelectorAll('.missing-sub-chip').forEach(chip => {
+      chip.onclick = () => {
+        state.missingSubFilter = chip.dataset.sub || '';
+        state.missingPageSize = 240;
+        renderMissingTab();
+      };
+    });
+
+    // 4. Filter by search query
+    const qRaw = (state.missingQuery || '').trim();
+    if (qRaw) {
+      const qLower = qRaw.toLowerCase();
+      const qPlain = stripTone(qRaw);
+      list = list.filter(it =>
+        it.ch.includes(qRaw) ||
+        it.cpHex.toLowerCase().includes(qLower) ||
+        it.py.toLowerCase().includes(qLower) ||
+        (qPlain && it.plainReadings.some(pr => pr.startsWith(qPlain))) ||
+        it.block.includes(qRaw)
+      );
+    }
+
+    // 5. Summary & render visible page
+    const letterLbl = curLetter === 'ALL' ? '全部' : (curLetter === '#' ? '无注音' : `拼音 ${curLetter}`);
+    summaryEl.innerHTML = `<span>当前：<strong>${verLbl}未收录 · ${letterLbl}</strong>${state.missingSubFilter ? ` · ${esc(state.missingSubFilter)}` : ''} — 共 <strong>${list.length.toLocaleString()}</strong> 字（点击任意汉字查看另两版拆解并可一键返回）</span><span>含拼音注音：${dataV.withPyCount.toLocaleString()} 字 · 无注音扩展/笔画：${noPyCnt.toLocaleString()} 字</span>`;
+
+    if (!list.length) {
+      const extraHint = (curLetter !== 'ALL' && curLetter !== '#' && dataV.withPyCount === 0)
+        ? `<div style="margin-top:8px;font-size:12.5px;">说明：${verLbl}已 100% 收录全部带普通话注音的汉字（含 GB2312 与基本区）；未收录的 ${dataV.total.toLocaleString()} 字均为尚无注音的 Unicode 扩展区/笔画字符，请点击上方 <strong>全部</strong> 或 <strong># 无注音</strong> 查看。</div>`
+        : '';
+      bodyEl.innerHTML = `<div class="missing-empty">当前筛选条件下暂无未收录汉字。${extraHint}</div>`;
+      return;
+    }
+
+    const visible = list.slice(0, state.missingPageSize);
+    const cardsHtml = visible.map(it => {
+      const cdHtml = [
+        it.cA ? `<span class="mc-cd">${it.lblA}:${esc(it.cA)}</span>` : '',
+        it.cB ? `<span class="mc-cd">${it.lblB}:${esc(it.cB)}</span>` : ''
+      ].filter(Boolean).join('');
+      return `<button type="button" class="missing-char-card" data-miss-ch="${esc(it.ch)}" title="点击查看「${esc(it.ch)}」(${it.cpHex} · ${it.block}${it.py ? ' · ' + it.py : ''}) 的另两版拆解">
+        <span class="mc-ch" data-glyph-char="${esc(it.ch)}">${esc(it.ch)}</span>
+        ${it.py ? `<span class="mc-py">${esc(it.py)}</span>` : `<span class="mc-cp">${it.cpHex}</span>`}
+        <div class="mc-codes">${cdHtml || `<span class="mc-cp">${esc(it.block)}</span>`}</div>
+      </button>`;
+    }).join('');
+    const remain = list.length - visible.length;
+    const moreHtml = remain > 0
+      ? `<div class="missing-more-wrap"><button id="missing-load-more" class="copy-mini" type="button" style="padding:7px 18px;font-size:13px;">继续加载更多（剩余 ${remain.toLocaleString()} 字）</button></div>`
+      : '';
+    bodyEl.innerHTML = `<div class="missing-grid">${cardsHtml}</div>${moreHtml}`;
+
+    bodyEl.querySelectorAll('[data-miss-ch]').forEach(btn => {
+      btn.onclick = () => {
+        jumpToLookupChar(btn.dataset.missCh, {
+          tab: 'missing',
+          label: `未收录字（${verLbl} · ${letterLbl}）`
+        });
+      };
+    });
+    const moreBtn = document.getElementById('missing-load-more');
+    if (moreBtn) {
+      moreBtn.onclick = () => {
+        state.missingPageSize += 240;
+        renderMissingTab();
+      };
+    }
+    ensureDynExtFontsForChars(visible.map(it => it.ch), HERO_FONT_FAM);
   }
 
   /* =========================================================
@@ -6359,7 +6830,28 @@
   document.getElementById('tab-poster').onclick = () => switchTab('poster');
   document.getElementById('tab-chart').onclick = () => switchTab('chart');
   document.getElementById('tab-learn').onclick = () => switchTab('learn');
+  document.getElementById('tab-missing').onclick = () => switchTab('missing');
   document.getElementById('tab-game').onclick = () => switchTab('game');
+  const setMissingVer = (v) => {
+    state.missingVersion = v;
+    state.missingSubFilter = '';
+    state.missingPageSize = 240;
+    if (MISSING_DATA && MISSING_DATA[v]) {
+      const curL = state.missingLetter;
+      if (curL !== 'ALL' && curL !== '#' && !(MISSING_DATA[v].byLetter[curL] || []).length) {
+        state.missingLetter = MISSING_DATA[v].withPyCount > 0 ? 'A' : 'ALL';
+      }
+    }
+    renderMissingTab();
+  };
+  document.getElementById('missing-v86').onclick = () => setMissingVer('86');
+  document.getElementById('missing-v98').onclick = () => setMissingVer('98');
+  document.getElementById('missing-v06').onclick = () => setMissingVer('06');
+  document.getElementById('missing-search').addEventListener('input', (e) => {
+    state.missingQuery = e.target.value;
+    state.missingPageSize = 240;
+    renderMissingTab();
+  });
   document.getElementById('learn-v98').onclick = () => { state.learnVersion = '98'; renderLearn(); };
   document.getElementById('learn-v86').onclick = () => { state.learnVersion = '86'; renderLearn(); };
   document.getElementById('learn-v06').onclick = () => { state.learnVersion = '06'; renderLearn(); };
@@ -7404,11 +7896,8 @@
       } catch (_) {}
     }
     pauseGameIfRunning();
-    switchTab('lookup');
-    qInput.value = ch;
-    state.selectedChar = ch;
+    jumpToLookupChar(ch, { tab: 'game', label: '游戏练习' });
     recordHistory(ch);
-    handleInput();
     showToast(`已反查「${ch}」的 98/86 码元拆解`);
   }
 
