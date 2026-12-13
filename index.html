@@ -1104,7 +1104,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.45</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.46</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1125,7 +1125,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.45</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.46</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1520,10 +1520,10 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.45';
-  const DATA_URL = './wubi-core.json?v=45';
+  const APP_VERSION = 'v1.46';
+  const DATA_URL = './wubi-core.json?v=46';
   const DATA_BYTES = 921270;
-  const DICT_URL = './wubi-core-dict.json?v=45';
+  const DICT_URL = './wubi-core-dict.json?v=46';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2867,9 +2867,18 @@
         if (!walk(childBoxes[i])) return false;
         childLeafGroups.push(leaves.splice(before));
       }
-      // For ⿺ with 辶/廴 outer surround, write inner part first and 辶/廴 last
+      // Surround stroke order fixes:
+      // 1) ⿺ with 辶/廴: write inner part first, then 辶/廴 last
+      // 2) ⿷ with 匚/匸: write top stroke [0..1], then inner part, then bottom-left turn [1..2]
+      // 3) ⿴ with 囗: write left+top-right frame [0..2], then inner part, then closing bottom [2..3]
       if (t === '⿺' && childLeafGroups[0].length === 1 && (childLeafGroups[0][0].ch === '辶' || childLeafGroups[0][0].ch === '廴')) {
         leaves.push(...childLeafGroups[1], ...childLeafGroups[0]);
+      } else if (t === '⿷' && childLeafGroups[0].length === 1 && (childLeafGroups[0][0].ch === '匚' || childLeafGroups[0][0].ch === '匸')) {
+        const o = childLeafGroups[0][0];
+        leaves.push({ ch: o.ch, box: o.box, slice: [0, 1] }, ...childLeafGroups[1], { ch: o.ch, box: o.box, slice: [1, 2] });
+      } else if (t === '⿴' && childLeafGroups[0].length === 1 && childLeafGroups[0][0].ch === '囗') {
+        const o = childLeafGroups[0][0];
+        leaves.push({ ch: o.ch, box: o.box, slice: [0, 2] }, ...childLeafGroups[1], { ch: o.ch, box: o.box, slice: [2, 3] });
       } else {
         for (const g of childLeafGroups) leaves.push(...g);
       }
@@ -2897,7 +2906,9 @@
             const [bx, by, bw, bh] = leaves[i].box;
             const tf = `translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${(bw / 200).toFixed(4)},${(bh / 200).toFixed(4)})`;
             const [cs, cm] = compDatas[i];
-            for (let j = 0; j < cs.length; j++) {
+            const s0 = leaves[i].slice ? leaves[i].slice[0] : 0;
+            const s1 = leaves[i].slice ? Math.min(cs.length, leaves[i].slice[1]) : cs.length;
+            for (let j = s0; j < s1; j++) {
               strokes.push(cs[j]);
               medians.push((cm && cm[j]) || '');
               transforms.push(tf);
@@ -3119,10 +3130,13 @@
     strokeAnimState.strokeLabels = strokeLabels || [];
     strokeAnimState.idx = 0;
 
-    const ghostHtml = isFiveStrokeDemo ? '' : strokes.map((d, i) => {
-      const tf = transforms[i] ? ` transform="${transforms[i]}"` : '';
-      return `<path d="${d}"${tf} fill="currentColor" opacity="0.14"/>`;
-    }).join('');
+    const hasTrueFontGhost = (isComposed || isFiveStrokeDemo) && !isFontGlyphMissing(ch, HERO_FONT_FAM);
+    const ghostHtml = hasTrueFontGhost
+      ? `<text x="100" y="102" text-anchor="middle" dominant-baseline="central" font-size="162" fill="currentColor" opacity="0.15" style="font-family:var(--font-hero);user-select:none;pointer-events:none;">${esc(ch)}</text>`
+      : (isFiveStrokeDemo ? '' : strokes.map((d, i) => {
+          const tf = transforms[i] ? ` transform="${transforms[i]}"` : '';
+          return `<path d="${d}"${tf} fill="currentColor" opacity="0.14"/>`;
+        }).join(''));
     const headTitle = isFiveStrokeDemo
       ? '笔顺演示动画（五笔画示教）'
       : (isComposed ? '笔顺书写动画（部件拼合）' : '笔顺书写动画');
@@ -3151,9 +3165,12 @@
         <button type="button" class="sa-btn icon" id="sa-next" title="下一笔">›</button>
         <button type="button" class="sa-btn" id="sa-speed" title="切换书写速度">${strokeAnimState.speed}×</button>
       </div>
+      ${isComposed
+        ? `<div style="font-size:11px;color:var(--text-3);text-align:center;">${hasTrueFontGhost ? '淡灰底纹为真实字形，逐笔轨迹按标准部件笔顺拼合' : '字体不含分笔轨迹，逐笔动画按标准部件笔顺拼合'}</div>`
+        : ''}
       ${isFiveStrokeDemo ? (fetchMeta.failed
         ? '<div style="font-size:11px;color:var(--text-3);text-align:center;">整字笔画数据下载失败，暂按五笔画示教 <button type="button" class="sa-btn" id="sa-retry" style="height:22px;padding:0 7px;font-size:11px;margin-left:4px;">重试下载</button></div>'
-        : '<div style="font-size:11px;color:var(--text-3);text-align:center;">极生僻构件暂无整字轮廓，按标准笔顺单笔示教</div>') : ''}
+        : `<div style="font-size:11px;color:var(--text-3);text-align:center;">${hasTrueFontGhost ? '淡灰底纹为真实字形，极生僻构件按标准笔顺单笔示教' : '极生僻构件暂无整字轮廓，按标准笔顺单笔示教'}</div>`) : ''}
     `;
     wrap.classList.remove('hidden');
     const retryFallbackBtn = document.getElementById('sa-retry');
