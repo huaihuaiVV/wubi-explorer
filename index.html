@@ -41,7 +41,7 @@
     --order-diff-98: #0284c7; --order-diff-98-bg: rgba(2, 132, 199, 0.11); --order-diff-98-bd: rgba(2, 132, 199, 0.34);
     --order-diff-86: #db2777; --order-diff-86-bg: rgba(219, 39, 119, 0.11); --order-diff-86-bd: rgba(219, 39, 119, 0.34);
     --font-cjk-user: "WubiUserExt0", "WubiUserExt1", "WubiUserExt2", "WubiUserExt3", "WubiUserExt4", "WubiUserExt5";
-    --font-cjk-ext: "Plangothic P1", "Plangothic P2", "PlangothicP1", "PlangothicP2", "Jigmo", "Jigmo2", "Jigmo3", "TH-Tshyn-P0", "TH-Tshyn-P1", "TH-Tshyn-P2", "HanaMinA", "HanaMinB", "BabelStone Han", "SimSun-ExtB", "SimSun-ExtG";
+    --font-cjk-ext: "Plangothic P1", "Plangothic P2", "PlangothicP1", "PlangothicP2", "Jigmo", "Jigmo2", "Jigmo3", "TH-Tshyn-P0", "TH-Tshyn-P1", "TH-Tshyn-P2", "HanaMinA", "HanaMinB", "BabelStone Han", "SimSun-ExtB", "SimSun-ExtG", "WubiDynExt";
     --font-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "SF Pro Text", "Microsoft YaHei", var(--font-cjk-user), var(--font-cjk-ext), sans-serif;
     --font-hero: "PingFang SC", "Songti SC", "Hiragino Sans GB", var(--font-cjk-user), var(--font-cjk-ext), serif;
   }
@@ -1124,7 +1124,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.42</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.43</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1143,7 +1143,7 @@
             <span>生僻字字体回退</span>
             <button id="font-pop-close" class="copy-mini" type="button">关闭</button>
           </div>
-          <div class="font-pop-desc">已自动优先回退本机安装的 <strong>Plangothic（遍黑体）</strong>、Jigmo、天珩、花园明朝等超大字集字体。若 Safari / App 隐私策略屏蔽了系统已装字体，可在下方直接导入本地 TTF/OTF（仅存本机浏览器缓存，永久离线生效）。</div>
+          <div class="font-pop-desc">已内置 <strong>131 个 WOFF2 按需生僻字分片</strong>（基于 SIL OFL 1.1 遍黑体，覆盖全部 71,190 个扩展 B–I 及罕见字）：系统字体支持时 0 加载，缺字时自动按码位动态回退加载。同时优先回退本机字体并支持手动导入本地 TTF/OTF。</div>
           <div id="font-status-list" class="font-status-list"></div>
           <div class="font-actions">
             <button id="font-import-btn" class="font-btn-primary" type="button">导入本地字体（可多选 P1/P2）</button>
@@ -1516,14 +1516,16 @@
 <script id="wubi-data" type="application/json"></script>
 <script id="wubi-dict" type="application/json"></script>
 <script id="wubi-anim-gz" type="text/plain"></script>
+<script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.42';
-  const DATA_URL = './wubi-core.json?v=42';
+  const APP_VERSION = 'v1.43';
+  const DATA_URL = './wubi-core.json?v=43';
   const DATA_BYTES = 921270;
-  const DICT_URL = './wubi-core-dict.json?v=42';
+  const DICT_URL = './wubi-core-dict.json?v=43';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
+  const DYN_FONT_BASE = './fonts/';
   const verEl = document.getElementById('app-ver');
   if (verEl) verEl.textContent = APP_VERSION;
 
@@ -1958,6 +1960,7 @@
     const list = getHomocodes(ver, codeUpper, selfCh);
     if (!list.length) return '';
     const limit = 16;
+    ensureDynExtFontsForChars(list.slice(0, limit), UI_FONT_FAM);
     const chips = list.map((c, i) => `<button type="button" class="hc-chip${i >= limit ? ' hc-hidden' : ''}" data-pick-homocode="${esc(c)}" data-glyph-char="${esc(c)}" title="查看「${esc(c)}」拆解（${ver} 版重码 ${esc(codeUpper)}）">${esc(c)}</button>`).join('');
     const moreBtn = list.length > limit
       ? `<button type="button" class="hc-more" data-hc-expand="1">展开全部（共 ${list.length} 字）</button>`
@@ -2412,7 +2415,7 @@
      MISSING-GLYPH / LASTRESORT DETECTOR & VECTOR GLYPH FALLBACK
      ========================================================= */
   const USER_EXT_FONT_SLOTS = ['WubiUserExt0', 'WubiUserExt1', 'WubiUserExt2', 'WubiUserExt3', 'WubiUserExt4', 'WubiUserExt5'];
-  const CJK_EXT_FONT_LIST = '"WubiUserExt0", "WubiUserExt1", "WubiUserExt2", "WubiUserExt3", "WubiUserExt4", "WubiUserExt5", "Plangothic P1", "Plangothic P2", "PlangothicP1", "PlangothicP2", "Jigmo", "Jigmo2", "Jigmo3", "TH-Tshyn-P0", "TH-Tshyn-P1", "TH-Tshyn-P2", "HanaMinA", "HanaMinB", "BabelStone Han", "SimSun-ExtB", "SimSun-ExtG"';
+  const CJK_EXT_FONT_LIST = '"WubiUserExt0", "WubiUserExt1", "WubiUserExt2", "WubiUserExt3", "WubiUserExt4", "WubiUserExt5", "Plangothic P1", "Plangothic P2", "PlangothicP1", "PlangothicP2", "Jigmo", "Jigmo2", "Jigmo3", "TH-Tshyn-P0", "TH-Tshyn-P1", "TH-Tshyn-P2", "HanaMinA", "HanaMinB", "BabelStone Han", "SimSun-ExtB", "SimSun-ExtG", "WubiDynExt"';
   const HERO_FONT_FAM = `"PingFang SC", "Songti SC", "Hiragino Sans GB", ${CJK_EXT_FONT_LIST}, serif`;
   const UI_FONT_FAM = `-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "SF Pro Text", "Microsoft YaHei", ${CJK_EXT_FONT_LIST}, sans-serif`;
   let glyphTestCtx = null;
@@ -2511,6 +2514,7 @@
     const heroEl = document.getElementById('hero-glyph');
     if (!heroEl || state.selectedChar !== ch) return;
     if (!isFontGlyphMissing(ch, HERO_FONT_FAM)) return;
+    ensureDynExtFontsForChars([ch], HERO_FONT_FAM);
     const svg = buildVectorGlyphSvg(data, 'hero-glyph-svg', ch);
     if (svg) {
       heroEl.innerHTML = svg;
@@ -2536,11 +2540,14 @@
   function upgradeMissingGlyphNodes(container, selector, cls, fontFam) {
     if (!container) return;
     const nodes = Array.from(container.querySelectorAll(selector));
+    const missingChars = [];
     for (const el of nodes) {
       const ch = el.dataset.glyphChar;
       if (!ch || !isFontGlyphMissing(ch, fontFam)) continue;
+      missingChars.push(ch);
       getStrokeAnimDataWithExt(ch).then(data => {
         if (!el.isConnected || el.dataset.glyphChar !== ch) return;
+        if (!isFontGlyphMissing(ch, fontFam)) return;
         const svg = buildVectorGlyphSvg(data, cls, ch);
         if (svg) {
           el.innerHTML = svg;
@@ -2548,6 +2555,120 @@
         }
       });
     }
+    if (missingChars.length) ensureDynExtFontsForChars(missingChars, fontFam);
+  }
+
+  /* =========================================================
+     ON-DEMAND WOFF2 RARE-CJK DYNAMIC FONT FALLBACK (131 SHARDS)
+     ========================================================= */
+  const DYN_FONT_RANGES = [[13362,13366,"00"],[13505,64217,"01"],[131072,131631,"02"],[131632,132191,"03"],[132192,132751,"04"],[132752,133311,"05"],[133312,133871,"06"],[133872,134430,"07"],[134431,134989,"08"],[134990,135548,"09"],[135549,136107,"0a"],[136108,136666,"0b"],[136667,137225,"0c"],[137226,137784,"0d"],[137785,138343,"0e"],[138344,138902,"0f"],[138903,139461,"10"],[139462,140020,"11"],[140021,140579,"12"],[140580,141138,"13"],[141139,141697,"14"],[141698,142256,"15"],[142257,142815,"16"],[142816,143374,"17"],[143375,143933,"18"],[143934,144492,"19"],[144493,145051,"1a"],[145052,145610,"1b"],[145611,146169,"1c"],[146170,146728,"1d"],[146729,147287,"1e"],[147288,147846,"1f"],[147847,148405,"20"],[148406,148964,"21"],[148965,149523,"22"],[149524,150082,"23"],[150083,150641,"24"],[150642,151200,"25"],[151201,151759,"26"],[151760,152318,"27"],[152319,152877,"28"],[152878,153436,"29"],[153437,153995,"2a"],[153996,154554,"2b"],[154555,155113,"2c"],[155114,155672,"2d"],[155673,156231,"2e"],[156232,156790,"2f"],[156791,157349,"30"],[157350,157908,"31"],[157909,158467,"32"],[158468,159026,"33"],[159027,159585,"34"],[159586,160144,"35"],[160145,160703,"36"],[160704,161262,"37"],[161263,161821,"38"],[161822,162380,"39"],[162381,162939,"3a"],[162940,163498,"3b"],[163499,164057,"3c"],[164058,164616,"3d"],[164617,165175,"3e"],[165176,165734,"3f"],[165735,166293,"40"],[166294,166852,"41"],[166853,167411,"42"],[167412,167970,"43"],[167971,168529,"44"],[168530,169088,"45"],[169089,169647,"46"],[169648,170206,"47"],[170207,170765,"48"],[170766,171324,"49"],[171325,171883,"4a"],[171884,172442,"4b"],[172443,173001,"4c"],[173002,173560,"4d"],[173561,174151,"4e"],[174152,174710,"4f"],[174711,175269,"50"],[175270,175828,"51"],[175829,176387,"52"],[176388,176946,"53"],[176947,177505,"54"],[177506,178070,"55"],[178071,178631,"56"],[178632,179190,"57"],[179191,179749,"58"],[179750,180308,"59"],[180309,180867,"5a"],[180868,181426,"5b"],[181427,181985,"5c"],[181986,182544,"5d"],[182545,183103,"5e"],[183104,183662,"5f"],[183663,184235,"60"],[184236,184794,"61"],[184795,185353,"62"],[185354,185912,"63"],[185913,186471,"64"],[186472,187030,"65"],[187031,187589,"66"],[187590,188148,"67"],[188149,188707,"68"],[188708,189266,"69"],[189267,189825,"6a"],[189826,190384,"6b"],[190385,190943,"6c"],[190944,191517,"6d"],[191518,192076,"6e"],[192077,195101,"6f"],[196608,197158,"70"],[197159,197709,"71"],[197710,198260,"72"],[198261,198811,"73"],[198812,199361,"74"],[199362,199911,"75"],[199912,200461,"76"],[200462,201011,"77"],[201012,201566,"78"],[201567,202116,"79"],[202117,202666,"7a"],[202667,202667,"7b"],[202668,203244,"7c"],[203245,203820,"7d"],[203821,203821,"7e"],[203822,204411,"7f"],[204412,204412,"80"],[204413,205078,"81"],[205079,205743,"82"]];
+  const DYN_FONT_LOADED = new Set();
+  const DYN_FONT_FAILED = new Set();
+  const DYN_FONT_PROMISES = Object.create(null);
+  let dynFontInlineMap = undefined;
+  let dynFontFailStreak = 0;
+  let dynFontUnavailable = false;
+  let dynFontRefreshTimer = 0;
+
+  function hasInlineFontShards() {
+    if (dynFontInlineMap !== undefined) return Boolean(dynFontInlineMap);
+    const el = document.getElementById('wubi-fonts-inline');
+    return Boolean(el && el.textContent && el.textContent.length > 2);
+  }
+
+  function getInlineFontShardBytes(id) {
+    if (dynFontInlineMap === undefined) {
+      const el = document.getElementById('wubi-fonts-inline');
+      const txt = el ? el.textContent.trim() : '';
+      if (txt.length > 2) {
+        try { dynFontInlineMap = JSON.parse(txt); } catch (_) { dynFontInlineMap = null; }
+      } else {
+        dynFontInlineMap = null;
+      }
+    }
+    if (!dynFontInlineMap || !dynFontInlineMap[id]) return null;
+    const bin = atob(dynFontInlineMap[id]);
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function isDynFontAvailable() {
+    return Boolean((hasInlineFontShards() || DYN_FONT_BASE) && !dynFontUnavailable);
+  }
+
+  function findDynFontShard(cp) {
+    let lo = 0, hi = DYN_FONT_RANGES.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const r = DYN_FONT_RANGES[mid];
+      if (cp < r[0]) hi = mid - 1;
+      else if (cp > r[1]) lo = mid + 1;
+      else return r;
+    }
+    return null;
+  }
+
+  function scheduleDynFontRefresh() {
+    if (dynFontRefreshTimer) return;
+    dynFontRefreshTimer = setTimeout(() => {
+      dynFontRefreshTimer = 0;
+      if (typeof refreshUiAfterFontChange === 'function') refreshUiAfterFontChange();
+    }, 35);
+  }
+
+  function loadDynFontShard(range) {
+    if (!isDynFontAvailable() || !range || typeof FontFace === 'undefined' || !document.fonts) return Promise.resolve(false);
+    const id = range[2];
+    if (DYN_FONT_LOADED.has(id)) return Promise.resolve(true);
+    if (DYN_FONT_FAILED.has(id)) return Promise.resolve(false);
+    if (DYN_FONT_PROMISES[id]) return DYN_FONT_PROMISES[id];
+    const sHex = range[0].toString(16).toUpperCase();
+    const eHex = range[1].toString(16).toUpperCase();
+    const inlineBytes = getInlineFontShardBytes(id);
+    if (!inlineBytes && !DYN_FONT_BASE) return Promise.resolve(false);
+    const source = inlineBytes || `url("${DYN_FONT_BASE}cjk-${id}.woff2") format("woff2")`;
+    const face = new FontFace('WubiDynExt', source, {
+      unicodeRange: `U+${sHex}-${eHex}`
+    });
+    const p = face.load().then(loaded => {
+      document.fonts.add(loaded);
+      DYN_FONT_LOADED.add(id);
+      dynFontFailStreak = 0;
+      scheduleDynFontRefresh();
+      return true;
+    }).catch(() => {
+      DYN_FONT_FAILED.add(id);
+      dynFontFailStreak++;
+      if (dynFontFailStreak >= 2 && DYN_FONT_LOADED.size === 0 && !hasInlineFontShards()) {
+        dynFontUnavailable = true;
+        if (typeof updateExtFontUi === 'function') updateExtFontUi();
+      }
+      return false;
+    }).finally(() => {
+      delete DYN_FONT_PROMISES[id];
+    });
+    DYN_FONT_PROMISES[id] = p;
+    return p;
+  }
+
+  function ensureDynExtFontsForChars(chars, fontFam) {
+    if (!isDynFontAvailable() || !chars || !chars.length) return;
+    const fam = fontFam || UI_FONT_FAM;
+    const needed = new Map();
+    for (const ch of chars) {
+      if (!ch || ch === ROOT_PH) continue;
+      const cp = ch.codePointAt(0);
+      if (cp < 0x3400) continue;
+      const range = findDynFontShard(cp);
+      if (!range) continue;
+      const id = range[2];
+      if (DYN_FONT_LOADED.has(id) || DYN_FONT_FAILED.has(id) || DYN_FONT_PROMISES[id] || needed.has(id)) continue;
+      if (!isFontGlyphMissing(ch, fam)) continue;
+      needed.set(id, range);
+    }
+    needed.forEach(range => { loadDynFontShard(range); });
   }
 
   /* =========================================================
@@ -2606,7 +2727,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=42`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=43`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -3186,6 +3307,7 @@
 
     heroEl.textContent = ch;
     heroEl.title = '';
+    ensureDynExtFontsForChars([ch, ...(CHAR_IDS[ch] ? Array.from(CHAR_IDS[ch]) : [])], HERO_FONT_FAM);
     renderDictInfo(ch);
     const badges = [];
     if (charCat === 'keyname') badges.push('<span class="badge cat-keyname" title="25 个主键键名汉字（连击所在键 4 下）">主键键名</span>');
@@ -3391,7 +3513,12 @@
       cardEl.querySelectorAll('.hc-more[data-hc-expand]').forEach(btn => {
         btn.onclick = () => {
           const listEl = btn.parentElement;
-          if (listEl) listEl.querySelectorAll('.hc-chip.hc-hidden').forEach(el => el.classList.remove('hc-hidden'));
+          const revealed = [];
+          if (listEl) listEl.querySelectorAll('.hc-chip.hc-hidden').forEach(el => {
+            el.classList.remove('hc-hidden');
+            if (el.dataset.glyphChar) revealed.push(el.dataset.glyphChar);
+          });
+          if (revealed.length) ensureDynExtFontsForChars(revealed, UI_FONT_FAM);
           btn.remove();
         };
       });
@@ -3640,6 +3767,7 @@
     panel.querySelectorAll('[data-pick-char]').forEach(btn => {
       btn.onclick = () => { document.getElementById('q').value = btn.dataset.pickChar; handleInput(); };
     });
+    ensureDynExtFontsForChars([...m98.map(x => x[0]), ...m86.map(x => x[0])], UI_FONT_FAM);
   }
 
   function renderRibbon() {
@@ -3749,7 +3877,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=42`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=43`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
@@ -3802,6 +3930,7 @@
     renderRibbon();
     renderDetail(state.selectedChar);
     ensureExtCharsLoaded(chars);
+    ensureDynExtFontsForChars(chars, UI_FONT_FAM);
   }
 
   /* =========================================================
@@ -8075,23 +8204,33 @@
   function updateExtFontUi() {
     const hasExtB = !isFontGlyphMissing('\u{2067F}', UI_FONT_FAM);
     const hasExtG = !isFontGlyphMissing('\u{30000}', UI_FONT_FAM);
+    const dynInline = hasInlineFontShards();
+    const dynReady = isDynFontAvailable();
+    const dynCount = DYN_FONT_LOADED.size;
     const dot = document.getElementById('font-dot');
     const btn = document.getElementById('font-btn');
     if (dot) {
       dot.classList.remove('ok', 'partial');
-      if (hasExtB && hasExtG) dot.classList.add('ok');
+      if ((hasExtB && hasExtG) || dynReady) dot.classList.add('ok');
       else if (hasExtB || hasExtG) dot.classList.add('partial');
     }
     if (btn) {
-      btn.title = hasExtB
-        ? (hasExtG ? '生僻字字体已就绪（支持扩展 B–I）' : '生僻字字体已部分就绪（支持扩展 B–F）')
-        : '点击查看生僻字字体状态或导入本地遍黑体（解决 Safari / App 屏蔽用户字体）';
+      btn.title = (hasExtB && hasExtG)
+        ? '生僻字字体已就绪（支持扩展 B–I）'
+        : (dynReady
+          ? `内置 131 个 WOFF2 按需分片已就绪（${dynInline ? '单文件内嵌' : '分片按需'} · 已动态载入 ${dynCount} 片），缺字时自动回退`
+          : '点击查看生僻字字体状态或导入本地遍黑体');
     }
     const listEl = document.getElementById('font-status-list');
     if (listEl) {
+      const dynPillCls = dynReady ? 'ok' : 'miss';
+      const dynPillTxt = dynReady
+        ? (dynCount > 0 ? `已动态载入 ${dynCount}/${DYN_FONT_RANGES.length} 片` : `${dynInline ? '内嵌' : '按需'}待命（${DYN_FONT_RANGES.length} 片）`)
+        : '未检测到分片目录';
       listEl.innerHTML = [
-        `<div class="font-status-row"><span><span class="font-status-sample">\u{2067F}</span>扩展 B–F（如 𠙿 / 𠂠）</span><span class="font-pill ${hasExtB ? 'ok' : 'miss'}">${hasExtB ? '字体已显示' : '未命中本地字体'}</span></div>`,
-        `<div class="font-status-row"><span><span class="font-status-sample">\u{30000}</span>扩展 G–I（如 𰀀 / 𱍐）</span><span class="font-pill ${hasExtG ? 'ok' : 'miss'}">${hasExtG ? '字体已显示' : '未命中本地字体'}</span></div>`
+        `<div class="font-status-row"><span>内置动态字库（${dynInline ? '单文件内嵌 · ' : ''}71,190 字）</span><span class="font-pill ${dynPillCls}">${dynPillTxt}</span></div>`,
+        `<div class="font-status-row"><span><span class="font-status-sample">\u{2067F}</span>扩展 B–F（如 𠙿 / 𠂠）</span><span class="font-pill ${hasExtB ? 'ok' : (dynReady ? 'ok' : 'miss')}">${hasExtB ? '字体已显示' : (dynReady ? '缺字时按需加载' : '未命中本地字体')}</span></div>`,
+        `<div class="font-status-row"><span><span class="font-status-sample">\u{30000}</span>扩展 G–I（如 𰀀 / 𱍐）</span><span class="font-pill ${hasExtG ? 'ok' : (dynReady ? 'ok' : 'miss')}">${hasExtG ? '字体已显示' : (dynReady ? '缺字时按需加载' : '未命中本地字体')}</span></div>`
       ].join('');
     }
     const fileListEl = document.getElementById('font-file-list');
@@ -8129,6 +8268,7 @@
         updateExtFontUi();
         fontPop.classList.remove('hidden');
         fontBtn.classList.add('on');
+        ensureDynExtFontsForChars(['\u{2067F}', '\u{30000}'], UI_FONT_FAM);
       } else {
         closePop();
       }

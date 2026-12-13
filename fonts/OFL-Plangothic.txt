@@ -1,0 +1,10 @@
+Plangothic (遍黑体) Font Subsets — SIL Open Font License 1.1
+===========================================================
+
+Copyright (c) 2024 by Fitzgerald P. Köeingsegg. All rights reserved.
+Original Font Software: Plangothic P1 & Plangothic P2 (Version 6.400)
+License: SIL Open Font License, Version 1.1 (http://scripts.sil.org/OFL)
+
+These WOFF2 files (cjk-*.woff2) are subsetted Modified Versions named
+WubiDynExt-* generated exclusively for on-demand rare CJK glyph fallback
+in Wubi Explorer, distributed in compliance with SIL OFL 1.1.

@@ -1,9 +1,10 @@
-const CACHE_NAME = 'wubi-explorer-pwa-v42';
+const CACHE_NAME = 'wubi-explorer-pwa-v43';
+const FONT_CACHE_NAME = 'wubi-explorer-fonts-v1';
 const ASSETS = [
   './',
   './index.html',
-  './wubi-core.json?v=42',
-  './wubi-core-dict.json?v=42',
+  './wubi-core.json?v=43',
+  './wubi-core-dict.json?v=43',
   './manifest.json',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
@@ -21,7 +22,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== FONT_CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -31,6 +32,24 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   const isHtml = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+
+  // Immutable cache-first for on-demand WOFF2 rare-CJK font shards (survives app version bumps)
+  if (url.pathname.includes('/fonts/') && url.pathname.endsWith('.woff2')) {
+    event.respondWith(
+      caches.open(FONT_CACHE_NAME).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((resp) => {
+            if (resp && resp.status === 200 && resp.type === 'basic') {
+              cache.put(req, resp.clone());
+            }
+            return resp;
+          });
+        })
+      )
+    );
+    return;
+  }
 
   // Network-first for HTML/navigation so new deployments appear on the very first refresh while keeping offline support
   if (isHtml) {
