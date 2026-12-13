@@ -1116,7 +1116,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.50</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.51</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1137,7 +1137,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.50</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.51</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1543,10 +1543,10 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.50';
-  const DATA_URL = './wubi-core.json?v=50';
+  const APP_VERSION = 'v1.51';
+  const DATA_URL = './wubi-core.json?v=51';
   const DATA_BYTES = 1104076;
-  const DICT_URL = './wubi-core-dict.json?v=50';
+  const DICT_URL = './wubi-core-dict.json?v=51';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2817,7 +2817,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=50`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=51`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -3022,6 +3022,22 @@
           }
           const h1 = 1 - gap - h0;
           subRatios = [[0.00, 0.00, 1.00, h0], [0.00, h0 + gap, 1.00, h1]];
+        }
+      } else if (t === '⿻') {
+        const l0 = idsSubtreeLen(toks, pos);
+        const l1 = l0 ? idsSubtreeLen(toks, pos + l0) : 0;
+        if (l0 && l1) {
+          const c0 = l0 === 1 ? toks[pos] : '';
+          const c1 = l1 === 1 ? toks[pos + l0] : '';
+          if (c1 === '丨') {
+            subRatios = [[0.02, 0.11, 0.96, 0.78], [0.00, 0.00, 1.00, 1.00]];
+          } else if (c0 === '丨') {
+            subRatios = [[0.00, 0.00, 1.00, 1.00], [0.02, 0.11, 0.96, 0.78]];
+          } else if (c1 === '一') {
+            subRatios = [[0.05, 0.03, 0.90, 0.94], [0.00, 0.00, 1.00, 1.00]];
+          } else if (c0 === '一') {
+            subRatios = [[0.00, 0.00, 1.00, 1.00], [0.05, 0.03, 0.90, 0.94]];
+          }
         }
       } else if (t === '⿺') {
         const firstTok = toks[pos];
@@ -4267,7 +4283,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=50`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=51`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
