@@ -1104,7 +1104,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span class="app-ver">v1.38</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.45</span></div>
         <div class="boot-sub">常用 7,607 字秒开 · 99,063 扩展字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1125,7 +1125,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.44</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.45</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1520,15 +1520,14 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.44';
-  const DATA_URL = './wubi-core.json?v=44';
+  const APP_VERSION = 'v1.45';
+  const DATA_URL = './wubi-core.json?v=45';
   const DATA_BYTES = 921270;
-  const DICT_URL = './wubi-core-dict.json?v=44';
+  const DICT_URL = './wubi-core-dict.json?v=45';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
-  const verEl = document.getElementById('app-ver');
-  if (verEl) verEl.textContent = APP_VERSION;
+  document.querySelectorAll('.app-ver').forEach(el => { el.textContent = APP_VERSION; });
 
   const bootEl = document.getElementById('boot-loader');
   const bootFill = document.getElementById('boot-fill');
