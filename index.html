@@ -213,6 +213,15 @@
   .examples-label { font-size: 12px; color: var(--text-3); margin-right: 2px; }
   .chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12.5px; cursor: pointer; transition: all .15s; }
   .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .examples-special { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .chip.chip-special { font-weight: 600; }
+  .chip.chip-diff { background: var(--diff-bg); border-color: rgba(217, 119, 6, 0.36); color: var(--diff); }
+  .chip.chip-diff:hover { background: rgba(217, 119, 6, 0.22); border-color: var(--diff); color: var(--diff); }
+  .chip.chip-reverse { background: var(--cat-keyname-bg); border-color: var(--cat-keyname-bd); color: var(--cat-keyname); }
+  .chip.chip-reverse:hover { background: rgba(124, 58, 237, 0.20); border-color: var(--cat-keyname); color: var(--cat-keyname); }
+  [data-theme="dark"] .chip.chip-diff { border-color: rgba(251, 191, 36, 0.42); }
+  [data-theme="dark"] .chip.chip-diff:hover { background: rgba(251, 191, 36, 0.26); }
+  [data-theme="dark"] .chip.chip-reverse:hover { background: rgba(167, 139, 250, 0.26); }
 
   .ribbon-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
   .ribbon-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: var(--text-3); gap: 8px; flex-wrap: wrap; }
@@ -454,8 +463,15 @@
   .ki-root-item { position: relative; display: flex; flex-direction: column; align-items: center; padding: 7px 8px 6px; min-width: 84px; max-width: 118px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; transition: border-color .12s, background .12s; }
   .ki-root-item:hover { border-color: var(--accent); background: var(--accent-soft); }
   .ki-root-item.is-ext-var { border-style: dashed; border-color: rgba(217, 119, 6, 0.55); }
+  .ki-root-item.is-dual-core { border-color: rgba(190, 24, 93, 0.58); background: linear-gradient(180deg, rgba(190, 24, 93, 0.06), var(--surface-2)); }
+  .ki-root-item.is-dual-part { border-color: rgba(109, 40, 217, 0.45); }
   .ki-root-item .ki-ext-tag { position: absolute; top: 3px; right: 3px; font-size: 9px; font-weight: 700; line-height: 1; padding: 2px 4px; border-radius: 999px; background: rgba(217, 119, 6, 0.14); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.35); pointer-events: none; }
   [data-theme="dark"] .ki-root-item .ki-ext-tag { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+  .ki-root-item .ki-dual-tag { position: absolute; top: 3px; left: 3px; font-size: 9px; font-weight: 800; line-height: 1; padding: 2px 4.5px; border-radius: 999px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; pointer-events: none; letter-spacing: 0.02em; }
+  .ki-root-item .ki-dual-tag.core { background: rgba(190, 24, 93, 0.15); color: #be185d; border: 1px solid rgba(190, 24, 93, 0.42); }
+  .ki-root-item .ki-dual-tag.part { background: rgba(109, 40, 217, 0.12); color: #6d28d9; border: 1px solid rgba(109, 40, 217, 0.35); }
+  [data-theme="dark"] .ki-root-item .ki-dual-tag.core { background: rgba(244, 114, 182, 0.22); color: #f9a8d4; border-color: rgba(244, 114, 182, 0.5); }
+  [data-theme="dark"] .ki-root-item .ki-dual-tag.part { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.45); }
   .ki-root-item svg { width: 34px; height: 34px; color: var(--text); }
   .ki-root-item .ex { font-size: 11.5px; line-height: 1.45; color: var(--text-2); margin-top: 3px; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px 2px; }
   .ki-ex-ch { padding: 0 2px; border-radius: 4px; transition: background .1s, color .1s; }
@@ -557,9 +573,32 @@
   .p-roots.c4 .p-root .ext-tag { font-size: 6.5px; padding: 0.5px 2px; }
   .p-roots.c5 .p-root .ext-tag { font-size: 6px; padding: 0.5px 1.5px; bottom: -2px; right: -2px; }
   .p-root.spot-root .ext-tag { background: rgba(17, 24, 39, 0.86); }
+  .p-root .dual-tag { position: absolute; top: -2px; left: -2px; color: #fff; font-size: 6.8px; font-weight: 800; line-height: 1; padding: 1px 2.2px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.78); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; pointer-events: none; letter-spacing: -0.02em; }
+  .p-root .dual-tag.core { background: rgba(190, 24, 93, 0.94); }
+  .p-root .dual-tag.part { background: rgba(109, 40, 217, 0.88); }
+  .p-roots.c4 .p-root .dual-tag { font-size: 6px; padding: 0.5px 1.8px; }
+  .p-roots.c5 .p-root .dual-tag { font-size: 5.5px; padding: 0.5px 1.4px; }
+  .p-root.dual-hl { background: rgba(190, 24, 93, 0.22); box-shadow: 0 0 0 1.8px #be185d; border-radius: 6px; z-index: 4; transform: scale(1.1); }
+  .p-root.dual-hl.part-hl { background: rgba(109, 40, 217, 0.18); box-shadow: 0 0 0 1.6px #6d28d9; }
+  .p-root.dual-dim { opacity: 0.24; }
   .ext-pill-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; line-height: 1.1; padding: 2px 7px; border-radius: 999px; background: rgba(217, 119, 6, 0.14); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.38); vertical-align: middle; }
   [data-theme="dark"] .ext-pill-badge { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245, 158, 11, 0.48); }
   .ext-legend-chip { display: inline-flex; align-items: center; justify-content: center; background: rgba(180, 83, 9, 0.9); color: #fff; font-size: 9px; font-weight: 800; line-height: 1; padding: 2px 4px; border-radius: 4px; }
+  .dual-pill-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; line-height: 1.1; padding: 2px 7px; border-radius: 999px; vertical-align: middle; }
+  .dual-pill-badge.core { background: rgba(190, 24, 93, 0.14); color: #be185d; border: 1px solid rgba(190, 24, 93, 0.4); }
+  .dual-pill-badge.part { background: rgba(109, 40, 217, 0.12); color: #6d28d9; border: 1px solid rgba(109, 40, 217, 0.36); }
+  [data-theme="dark"] .dual-pill-badge.core { background: rgba(244, 114, 182, 0.2); color: #f9a8d4; border-color: rgba(244, 114, 182, 0.48); }
+  [data-theme="dark"] .dual-pill-badge.part { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.46); }
+  .dual-legend-chip { display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; padding: 2px 4.5px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .dual-legend-chip.core { background: rgba(190, 24, 93, 0.94); }
+  .dual-legend-chip.part { background: rgba(109, 40, 217, 0.88); }
+  .dual-step-note { margin-top: 8px; padding: 7px 11px; border-radius: 10px; font-size: 12px; line-height: 1.5; background: rgba(190, 24, 93, 0.07); border: 1px solid rgba(190, 24, 93, 0.26); color: var(--text-2); display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+  [data-theme="dark"] .dual-step-note { background: rgba(244, 114, 182, 0.11); border-color: rgba(244, 114, 182, 0.3); }
+  .root-box .rb-dual-pill { font-size: 9.5px; font-weight: 800; padding: 1px 4.5px; border-radius: 999px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-left: 3px; }
+  .root-box .rb-dual-pill.core { background: rgba(190, 24, 93, 0.16); color: #be185d; }
+  .root-box .rb-dual-pill.part { background: rgba(109, 40, 217, 0.14); color: #6d28d9; }
+  [data-theme="dark"] .root-box .rb-dual-pill.core { background: rgba(244, 114, 182, 0.24); color: #f9a8d4; }
+  [data-theme="dark"] .root-box .rb-dual-pill.part { background: rgba(167, 139, 250, 0.22); color: #c4b5fd; }
 
   .p-mnemonic { font-size: 9.5px; line-height: 1.25; text-align: center; margin-top: 3px; padding-top: 3px; border-top: 1px dashed rgba(0,0,0,0.22); opacity: 0.85; }
   .p-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; margin-top: 4px; padding-top: 3px; border-top: 1px solid rgba(0, 0, 0, 0.16); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 13.5px; letter-spacing: 0.02em; }
@@ -590,8 +629,35 @@
   .chart-svg-chip { position: relative; width: 32px; height: 32px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .chart-svg-chip:hover { border-color: var(--accent); }
   .chart-svg-chip.is-ext-var { border-style: dashed; border-color: rgba(217, 119, 6, 0.55); }
+  .chart-svg-chip.is-dual-core { border-color: rgba(190, 24, 93, 0.6); background: rgba(190, 24, 93, 0.06); }
+  .chart-svg-chip.is-dual-part { border-color: rgba(109, 40, 217, 0.45); }
   .chart-svg-chip .ext-tag { position: absolute; bottom: -2px; right: -2px; background: rgba(180, 83, 9, 0.9); color: #fff; font-size: 7.5px; font-weight: 800; line-height: 1; padding: 1px 2.5px; border-radius: 3px; border: 1px solid var(--surface); pointer-events: none; }
+  .chart-svg-chip .dual-tag { position: absolute; top: -3px; left: -3px; color: #fff; font-size: 7px; font-weight: 800; line-height: 1; padding: 1px 2.5px; border-radius: 3px; border: 1px solid var(--surface); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; pointer-events: none; }
+  .chart-svg-chip .dual-tag.core { background: rgba(190, 24, 93, 0.94); }
+  .chart-svg-chip .dual-tag.part { background: rgba(109, 40, 217, 0.88); }
   .chart-svg-chip svg { width: 26px; height: 26px; color: var(--text); }
+
+  .dual-ref-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+  .dual-ref-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .dual-ref-head h3 { margin: 0; font-size: 14.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dual-ref-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  .dual-ref-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .dual-ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 680px; }
+  .dual-ref-table th, .dual-ref-table td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  .dual-ref-table th { font-size: 11.5px; font-weight: 700; color: var(--text-3); background: var(--surface-2); white-space: nowrap; }
+  .dual-ref-table tr:last-child td { border-bottom: 0; }
+  .dual-ref-glyph { font-family: var(--font-hero); font-size: 20px; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; gap: 5px; }
+  .dual-code-chip { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 12px; padding: 2px 6px; border-radius: 6px; letter-spacing: 0.03em; }
+  .dual-code-chip.c-dual-core { background: rgba(190, 24, 93, 0.14); color: #be185d; border: 1px solid rgba(190, 24, 93, 0.35); }
+  .dual-code-chip.c-dual-part { background: rgba(109, 40, 217, 0.12); color: #6d28d9; border: 1px solid rgba(109, 40, 217, 0.32); }
+  .dual-code-chip.c-single { background: rgba(16, 185, 129, 0.12); color: #047857; border: 1px solid rgba(16, 185, 129, 0.3); }
+  .dual-code-chip.c-multi { background: var(--surface-2); color: var(--text-3); border: 1px solid var(--border); font-weight: 600; }
+  [data-theme="dark"] .dual-code-chip.c-dual-core { background: rgba(244, 114, 182, 0.2); color: #f9a8d4; border-color: rgba(244, 114, 182, 0.45); }
+  [data-theme="dark"] .dual-code-chip.c-dual-part { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.42); }
+  [data-theme="dark"] .dual-code-chip.c-single { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.38); }
+  .dual-ex-link { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 6px; padding: 1.5px 6px; font: inherit; font-size: 12px; cursor: pointer; margin: 1px 2px 1px 0; display: inline-flex; align-items: baseline; gap: 3px; }
+  .dual-ex-link:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .dual-ex-link span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--text-3); }
 
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px); background: var(--text); color: var(--surface); padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 99; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -1134,7 +1200,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.55</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.57</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1155,7 +1221,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.55</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.57</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1193,7 +1259,7 @@
     <section class="search-card">
       <div class="search-row">
         <div class="search-input-wrap">
-          <input id="q" class="search-input" type="text" value="养万军车春卷美赢" placeholder="输入任意汉字、整段文字，或 1–4 位五笔编码（a–y）反查…" autocomplete="off" spellcheck="false" />
+          <input id="q" class="search-input" type="text" value="养万军车春卷美赢" placeholder="输入任意汉字、整段文字，或 1–4 位五笔编码（a–y，z 为万能键）反查…" autocomplete="off" spellcheck="false" />
         </div>
         <button id="hist-btn" class="btn-clear" type="button" title="展开/收起完整查询历史">历史 <span id="hist-count" class="hist-count">0</span> ▾</button>
         <button id="clear-btn" class="btn-clear" type="button">清空</button>
@@ -1219,8 +1285,10 @@
         <button class="chip" data-sample="载">载</button>
         <button class="chip" data-sample="凹">凹</button>
         <button class="chip" data-sample="垂">垂</button>
-        <button class="chip" data-sample="养万我载垂凹建赢">三版差异全集</button>
-        <button id="chip-reverse" class="chip" type="button" title="进入五笔编码反查模式">反查</button>
+        <span class="examples-special">
+          <button class="chip chip-special chip-diff" data-sample="养万我载垂凹建赢" title="一键载入 8 个三版编码差异典型字">三版差异全集</button>
+          <button id="chip-reverse" class="chip chip-special chip-reverse" type="button" title="进入五笔编码反查模式">反查</button>
+        </span>
       </div>
       <div id="recent-row" class="recent-row hidden"></div>
     </section>
@@ -1295,6 +1363,7 @@
         </div>
         <button id="z-fit" class="icon-btn" type="button">适应窗口</button>
         <button id="poster-mnemonic-btn" class="icon-btn" type="button">显示口诀</button>
+        <button id="poster-dual-btn" class="icon-btn" type="button" title="高亮当前版本所有双码字根（补码/二码偏旁）">高亮双码</button>
         <button id="poster-style-btn" class="icon-btn" type="button">柔和配色</button>
         <button id="poster-export-btn" class="icon-btn" type="button" title="导出当前版本高清无损矢量字根图（SVG）">导出高清图</button>
       </div>
@@ -1309,7 +1378,7 @@
         <div id="poster-sheet" class="poster-sheet">
           <div class="poster-banner">
             <div id="poster-title" class="poster-title">五笔字型 98 版全码元（字根）高清矢量图</div>
-            <div id="poster-subtitle" class="poster-subtitle">完整收录 286 个 98 版矢量码元 · 任意放大不模糊 · ⌘+滚轮/双指缩放 · 拖拽平移 · 点击码元看例字</div>
+            <div id="poster-subtitle" class="poster-subtitle">完整收录 286 个 98 版官方码元 + 23 个扩展/繁体变体 · 任意放大不模糊 · 点击码元看例字与双码规则</div>
           </div>
           <div id="poster-rows" class="poster-rows"></div>
           <div class="poster-legend-bar">
@@ -1318,7 +1387,8 @@
             <span><i style="background:#0ea5e9;"></i>3区 撇区 (31T–35Q)</span>
             <span><i style="background:#84cc16;"></i>4区 捺区 (41Y–45P)</span>
             <span><i style="background:#fb923c;"></i>5区 折区 (51N–55X)</span>
-            <span id="poster-legend-ext" class="hidden"><em class="ext-legend-chip" style="font-style:normal;">扩</em>扩展/繁体变体字根（27个，非官方简体表主根）</span>
+            <span id="poster-legend-dual"><em class="dual-legend-chip core" style="font-style:normal;">QT</em>补码双码 <em class="dual-legend-chip part" style="font-style:normal;">CG</em>缺笔双码</span>
+            <span id="poster-legend-ext" class="hidden"><em class="ext-legend-chip" style="font-style:normal;">扩</em><span id="poster-legend-ext-txt">扩展/繁体变体字根</span></span>
           </div>
         </div>
       </div>
@@ -1333,15 +1403,16 @@
       <div class="kb-top" style="margin-bottom:0;">
         <div>
           <h2 style="margin-bottom:2px;">98 / 86 / 新世纪 分区口诀与字根表</h2>
-          <div class="sub">按五大区对比 98 版 286 码元、86 版字根口诀与新世纪（06）版 296 矢量字根，点击字根可直达例字拆解</div>
+          <div class="sub">按五大区对比三版完整字根、双码/补码字根与扩展变体，点击任意字根或例字可直达拆解</div>
         </div>
         <div class="seg">
-          <button id="chart-v98" class="active" type="button">98 版 286 码元</button>
-          <button id="chart-v86" type="button">86 版口诀对照</button>
+          <button id="chart-v98" class="active" type="button">98 版码元（含扩展）</button>
+          <button id="chart-v86" type="button">86 版口诀与字根</button>
           <button id="chart-v06" type="button">新世纪 296 字根</button>
         </div>
       </div>
     </div>
+    <div id="dual-code-reference"></div>
     <div id="chart-body" class="chart-zones"></div>
   </section>
 
@@ -1562,10 +1633,10 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.55';
-  const DATA_URL = './wubi-core.json?v=55';
-  const DATA_BYTES = 1117524;
-  const DICT_URL = './wubi-core-dict.json?v=55';
+  const APP_VERSION = 'v1.57';
+  const DATA_URL = './wubi-core.json?v=57';
+  const DATA_BYTES = 1117575;
+  const DICT_URL = './wubi-core-dict.json?v=57';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2147,7 +2218,7 @@
     'U+E0AF': '繁体「婁」中部变体',
     'U+E0BD': '繁体「貝」字根变体',
     'U+E0C4': '「凹/兕」细分折框变体',
-    'U+E116': '繁体「飠」食旁变体',
+    'U+E116': '繁体「飠」食旁变体（双码 WY）',
     'U+E123': '繁体「釒」金旁变体',
     'U+E1D6': '「乁/亪」罕用笔画变体',
     'U+E162': '繁体「門」字根变体',
@@ -2160,14 +2231,186 @@
     'U+E1C9': '「巛/巜」罕用折笔变体',
     'U+E1C6': '「凹/兕」罕用折笔变体',
     'U+E1D8': '罕用复合折笔变体',
-    'U+E1EC': '繁体「齒」字根变体',
+    'U+E1EC': '繁体「齒」字根变体（双码 HB）',
     'U+E1E0': '繁体「兪」字根变体',
-    'U+E215': '繁体「馬」字根变体',
+    'U+E215': '繁体「馬」字根变体（双码 CO）',
     'U+E222': '繁体「糹」绞丝旁变体',
     'U+E228': '繁体「黽」字根变体',
     'U+E22C': '繁体「龜」字根变体',
     'U+E22D': '「毌/毐」罕用字根变体'
   };
+
+  // 98 版大字集（Unicode 扩展/繁体）高频扩展码元（共 23 个，补齐官方 286 简体码元未单列的繁体/双码部件）
+  const EXT_VARIANT_98_LIST = [
+    { rid: 'U+F0071', key: 'W', note: '繁体「飠」食旁变体（双码 WV）', svg86Ref: 'U+E116', ex: '飯飲飽餓館飾' },
+    { rid: 'U+F000B', key: 'C', note: '繁体「馬」无四点变体（双码 CO）', svg86Ref: 'U+E215', ex: '馬媽嗎瑪碼馭' },
+    { rid: 'U+F005F', key: 'Q', note: '繁体「鳥」无四点变体（双码 QO）', glyph: '鳥', ex: '鳥鳴鴨鵝鴉鵬' },
+    { rid: 'U+F005E', key: 'Q', note: '繁体「烏」无四点变体（双码 QO）', glyph: '烏', ex: '烏嗚塢鎢鄔熓' },
+    { rid: 'U+F000D', key: 'D', note: '繁体「長」上部变体（双码 DE）', svg86Ref: 'U+E037', ex: '長張帳脹悵萇' },
+    { rid: 'U+F0034', key: 'Y', note: '繁体「齊」上部变体（双码 YJ）', glyph: '齊', ex: '齊劑濟擠臍儕' },
+    { rid: 'U+F0033', key: 'J', note: '繁体「齊」下部变体（配 Y 组成 YJ）', svg86Ref: 'U+E08A', ex: '齊劑濟擠臍斉' },
+    { rid: 'U+F0006', key: 'B', note: '繁体「齒」下部变体（配 H 组成 HB）', svg86Ref: 'U+E1EC', ex: '齒齡嚙囓齓齔' },
+    { rid: 'U+F0032', key: 'J', note: '繁体「肅/淵」片爿变体', svg86Ref: 'U+E08D', ex: '肅淵嘯瀟橚奫' },
+    { rid: 'U+F00DB', key: 'M', note: '繁体「貝」字根变体', svg86Ref: 'U+E0BD', ex: '貝財貨貧貴費' },
+    { rid: 'U+F00F6', key: 'Q', note: '繁体「釒」金旁变体', svg86Ref: 'U+E123', ex: '鐵銀銅錢針鐘' },
+    { rid: 'U+F012B', key: 'X', note: '繁体「糹」绞丝旁变体', svg86Ref: 'U+E222', ex: '紅綠經紀線組' },
+    { rid: 'U+F00D7', key: 'L', note: '繁体「車」字根变体', svg86Ref: 'U+E0AB', ex: '車輕輪軍載轉' },
+    { rid: 'U+F011A', key: 'U', note: '繁体「門」字根变体', svg86Ref: 'U+E162', ex: '門問間開關聞' },
+    { rid: 'U+F0134', key: 'Y', note: '繁体「言」偏旁变体', svg86Ref: 'U+E140', ex: '語說請誰計論' },
+    { rid: 'U+F0046', key: 'N', note: '繁体「韋」偏旁变体', svg86Ref: 'U+E1BE', ex: '韋偉圍緯違韓' },
+    { rid: 'U+F001A', key: 'F', note: '繁体「亞」字根变体', svg86Ref: 'U+E020', ex: '亞惡啞壺堊婭' },
+    { rid: 'U+F003B', key: 'L', note: '繁体「婁」中部「肀」变体', svg86Ref: 'U+E0AF', ex: '婁樓屢數縷嶁' },
+    { rid: 'U+F0131', key: 'X', note: '繁体「黽」字根变体', svg86Ref: 'U+E228', ex: '黽繩蠅竈澠鼉' },
+    { rid: 'U+F0075', key: 'X', note: '繁体「龜」字根变体', svg86Ref: 'U+E22C', ex: '龜鬮龝龞櫷䶯' },
+    { rid: 'U+F0058', key: 'O', note: '繁体「鹵/鬯」四点框变体', svg86Ref: 'U+E190', ex: '鹵滷鬯儍磠樐' },
+    { rid: 'U+F013D', key: 'B', note: '繁体「兪」底「巜」变体', svg86Ref: 'U+E1E0', ex: '兪偸喩婾楡巜' },
+    { rid: 'U+F014C', key: 'U', note: '繁体「鬥」字根变体', glyph: '鬥', ex: '鬥鬧鬩鬬鬭鬨' }
+  ];
+  const EXT_VARIANT_98_MAP = Object.create(null);
+  const EXT_98_SVG86_REF = {
+    'U+F0141': 'U+E116' // ⻞ 异体食旁同样复用 飠 矢量轮廓
+  };
+  const EXT_98_SVG98_REF = {
+    'U+F015E': 'U+F0123', // 飠第二码「艮」复用 98 艮矢量轮廓
+    'U+F015F': 'U+F0123'
+  };
+  // 修正原始 fallback 表中 U+F0058（实际为鹵/鬯四点框）误标为「麥」的问题
+  if (FALLBACK_GLYPHS_98['U+F0058'] === '麥') FALLBACK_GLYPHS_98['U+F0058'] = '鹵';
+  (function injectExtRoots98() {
+    for (const item of EXT_VARIANT_98_LIST) {
+      EXT_VARIANT_98_MAP[item.rid] = item.note;
+      if (item.svg86Ref) EXT_98_SVG86_REF[item.rid] = item.svg86Ref;
+      if (item.glyph && !FALLBACK_GLYPHS_98[item.rid]) FALLBACK_GLYPHS_98[item.rid] = item.glyph;
+      if (!KEY_ROOTS_98[item.key]) KEY_ROOTS_98[item.key] = [];
+      if (!KEY_ROOTS_98[item.key].includes(item.rid)) KEY_ROOTS_98[item.key].push(item.rid);
+      if (!ROOT_EX_98[item.rid]) ROOT_EX_98[item.rid] = item.ex;
+    }
+  })();
+
+  // 三版「双码字根（补码双码 tier='core' / 缺笔合形双码 tier='part'）」精确映射
+  const DUAL_ROOTS_98 = {
+    'U+F00FB': { code: 'QT', tag: 'QT', tier: 'core', name: '犭（反犬旁）', secondKeys: ['T'], detail: '98 版画作完整「犭」在 Q 键，实打需补撇 T（QT）', compare: '86/98/新世纪三版均为 QT' },
+    'U+F00F2': { code: 'PY', tag: 'PY', tier: 'core', name: '礻（示字旁）', secondKeys: ['Y'], detail: '98 版画作完整「礻」在 P 键，实打需补点 Y（PY）', compare: '86/98/新世纪三版均为 PY' },
+    'U+F00F3': { code: 'PU', tag: 'PU', tier: 'core', name: '衤（衣字旁）', secondKeys: ['U'], detail: '98 版画作完整「衤」在 P 键，实打需补两点 U（PU）', compare: '86/98/新世纪三版均为 PU' },
+    'U+F0071': { code: 'WV', tag: 'WV', tier: 'core', name: '飠（繁体食旁）', secondKeys: ['V'], detail: '98 版拆作「飠(W) + 艮(V)」两码（WV）', compare: '98 版 WV · 新世纪版 WY · 86 版三码 WYV' },
+    'U+F0141': { code: 'WV', tag: 'WV', tier: 'core', name: '⻞（异体食旁）', secondKeys: ['V'], detail: '98 版异体食旁同「飠」，拆作 WV 两码', compare: '98 版 WV · 新世纪版 WY · 86 版三码 WYV' },
+    'U+F000A': { code: 'CG', tag: 'CG', tier: 'part', name: '马（简体马）', secondKeys: ['G'], detail: '98 版 C 键仅收「𢎘」，完整「马/提马旁」需补底横/提 G（CG）', compare: '86 版单码 C · 98/新世纪版双码 CG' },
+    'U+F000B': { code: 'CO', tag: 'CO', tier: 'part', name: '馬（繁体馬）', secondKeys: ['O'], detail: '98 版 C 键收「馬无四点」，完整「馬」需补四点底 灬 O（CO）', compare: '86 版单码 C · 98/新世纪版双码 CO' },
+    'U+F0060': { code: 'QG', tag: 'QG', tier: 'part', name: '鸟（简体鸟）', secondKeys: ['G'], detail: '98 版 Q 键收「鸟无底横」，完整「鸟」需补底横 G（QG）', compare: '98 版双码 QG · 86/新世纪版四码 QYNG' },
+    'U+F005F': { code: 'QO', tag: 'QO', tier: 'part', name: '鳥（繁体鳥）', secondKeys: ['O'], detail: '98 版 Q 键收「鳥无四点」，完整「鳥」需补 灬 O（QO）', compare: '98 版双码 QO · 86/新世纪版四码 WVGO' },
+    'U+F005E': { code: 'QO', tag: 'QO', tier: 'part', name: '烏（繁体烏）', secondKeys: ['O'], detail: '98 版 Q 键收「烏无四点」，完整「烏」需补 灬 O（QO）', compare: '98 版双码 QO · 86/新世纪版四码 WNGO' },
+    'U+F0062': { code: 'QG/QO', tag: 'QG/O', tier: 'part', name: '鱼 / 魚（无尾鱼）', secondKeys: ['G', 'O'], detail: 'Q 键收「无尾鱼」：简体「鱼」补横 G（QG），繁体「魚」补 灬 O（QO）', compare: '86/98/新世纪三版均为 鱼QG / 魚QO' },
+    'U+F0034': { code: 'YJ', tag: 'YJ', tier: 'part', name: '齊（繁体齐）', secondKeys: ['J'], detail: '98 版专拆「齊上(Y) + 齊下(J)」两码（YJ）', compare: '98 版双码 YJ · 86 版 YVUF · 新世纪版 YUHJ' },
+    'U+F000D': { code: 'DE', tag: 'DE', tier: 'part', name: '長（繁体长）', secondKeys: ['E'], detail: 'D 键收「長上部」，完整「長」需补下部「𧘇」E（DE）', compare: '86/98/新世纪三版均为 DE' },
+    'U+F009E': { code: 'DE', tag: 'DE', tier: 'part', name: '髟（髟字头）', secondKeys: ['E'], detail: '98 版「髟」拆作「镸(D) + 彡(E)」两码（DE）', compare: '86/98 版 DE · 新世纪版三码 DCE' },
+    'U+F0107': { code: 'SG', tag: 'SG', tier: 'part', name: '酉（配西旁）', secondKeys: ['G'], detail: '「西」为单码 S；多一横的「酉」拆作「西(S) + 一(G)」（SG）', compare: '86/98/新世纪三版均为 SG' },
+    'U+F0010': { code: 'EG', tag: 'EG', tier: 'part', name: '且', secondKeys: ['G'], detail: 'E 键收「且无底横」，完整「且」需补底横 G（EG）', compare: '86/98/新世纪三版均为 EG' },
+    'U+F0023': { code: 'HW', tag: 'HW', tier: 'part', name: '具', secondKeys: ['W'], detail: 'H 键收「具上」，完整「具」需补底「八」W（HW）', compare: '86/98/新世纪三版均为 HW' },
+    'U+F003E': { code: 'ME', tag: 'ME', tier: 'part', name: '骨', secondKeys: ['E'], detail: 'M 键收「骨头」，完整「骨」需补「月」E（ME）', compare: '86/98/新世纪三版均为 ME' },
+    'U+F005A': { code: 'QA', tag: 'QA', tier: 'part', name: '氏', secondKeys: ['A'], detail: 'Q 键收「氏去斜钩」，完整「氏」需补斜钩 A（QA）', compare: '86/98/新世纪三版均为 QA' },
+    'U+F0042': { code: 'NA', tag: 'NA', tier: 'part', name: '民', secondKeys: ['A'], detail: 'N 键收「民去斜钩」，完整「民」需补斜钩 A（NA）', compare: '86/98/新世纪三版均为 NA' },
+    'U+F0096': { code: 'BY', tag: 'BY', tier: 'part', name: '及（乃+捺）', secondKeys: ['Y'], detail: '「乃」单码 B；「及」拆作「乃(B) + 捺(Y)」（BY）', compare: '86 版 EY · 98/新世纪版 BY' },
+    'U+F0074': { code: 'XX', tag: 'XX', tier: 'part', name: '比', secondKeys: ['X'], detail: '「比」由左右两个「匕」构成，连打两码 XX', compare: '86/98/新世纪三版均为 XX' }
+  };
+
+  const DUAL_ROOTS_06 = {
+    'U+E128': { code: 'QT', tag: 'QT', tier: 'core', name: '犭（反犬旁）', secondKeys: ['T'], detail: '新世纪版画作完整「犭」在 Q 键，实打需补撇 T（QT）', compare: '86/98/新世纪三版均为 QT' },
+    'U+E1A1': { code: 'PY', tag: 'PY', tier: 'core', name: '礻（示字旁）', secondKeys: ['Y'], detail: '新世纪版画作完整「礻」在 P 键，实打需补点 Y（PY）', compare: '86/98/新世纪三版均为 PY' },
+    'U+E1A2': { code: 'PU', tag: 'PU', tier: 'core', name: '衤（衣字旁）', secondKeys: ['U'], detail: '新世纪版画作完整「衤」在 P 键，实打需补两点 U（PU）', compare: '86/98/新世纪三版均为 PU' },
+    'U+E116': { code: 'WY', tag: 'WY', tier: 'core', name: '飠（繁体食旁）', secondKeys: ['Y'], detail: '新世纪版收「飠」在 W 键，实打需补点 Y（WY）', compare: '新世纪版 WY · 98 版 WV · 86 版三码 WYV' },
+    'U+E214': { code: 'CG', tag: 'CG', tier: 'part', name: '马（简体马）', secondKeys: ['G'], detail: '新世纪版 C 键收「𢎘」，完整「马/提马旁」需补底横/提 G（CG）', compare: '86 版单码 C · 98/新世纪版双码 CG' },
+    'U+E215': { code: 'CO', tag: 'CO', tier: 'part', name: '馬（繁体馬）', secondKeys: ['O'], detail: '新世纪版 C 键收「馬无四点」，完整「馬」需补 灬 O（CO）', compare: '86 版单码 C · 98/新世纪版双码 CO' },
+    'U+E131': { code: 'QG/QO', tag: 'QG/O', tier: 'part', name: '鱼 / 魚（无尾鱼）', secondKeys: ['G', 'O'], detail: 'Q 键收「无尾鱼」：简体「鱼」补横 G（QG），繁体「魚」补 灬 O（QO）', compare: '86/98/新世纪三版均为 鱼QG / 魚QO' },
+    'U+E076': { code: 'HA', tag: 'HA', tier: 'part', name: '虍（虎字头）', secondKeys: ['A'], detail: '新世纪版 H 键收「虍去七」，完整「虍」需补「七」A（HA）', compare: '86/新世纪版双码 HA · 98 版单码 H' },
+    'U+E077': { code: 'HC', tag: 'HC', tier: 'part', name: '皮', secondKeys: ['C'], detail: '新世纪版拆作「皮上(H) + 又(C)」两码（HC）', compare: '86/新世纪版双码 HC · 98 版单码 B' },
+    'U+E193': { code: 'OG', tag: 'OG', tier: 'part', name: '业', secondKeys: ['G'], detail: '新世纪版 O 键收「业无底横」，完整「业」需补底横 G（OG）', compare: '86/新世纪版双码 OG · 98 版单码 O' },
+    'U+E037': { code: 'DE', tag: 'DE', tier: 'part', name: '長（繁体长）', secondKeys: ['E'], detail: 'D 键收「長上部」，完整「長」需补下部「𧘇」E（DE）', compare: '86/98/新世纪三版均为 DE' },
+    'U+E045': { code: 'SG', tag: 'SG', tier: 'part', name: '酉（配西旁）', secondKeys: ['G'], detail: '「西」为单码 S；多一横的「酉」拆作「西(S) + 一(G)」（SG）', compare: '86/98/新世纪三版均为 SG' },
+    'U+E0FD': { code: 'EG', tag: 'EG', tier: 'part', name: '且', secondKeys: ['G'], detail: 'E 键收「且无底横」，完整「且」需补底横 G（EG）', compare: '86/98/新世纪三版均为 EG' },
+    'U+E06E': { code: 'HW', tag: 'HW', tier: 'part', name: '具', secondKeys: ['W'], detail: 'H 键收「具上」，完整「具」需补底「八」W（HW）', compare: '86/98/新世纪三版均为 HW' },
+    'U+E0C1': { code: 'ME', tag: 'ME', tier: 'part', name: '骨', secondKeys: ['E'], detail: 'M 键收「骨头」，完整「骨」需补「月」E（ME）', compare: '86/98/新世纪三版均为 ME' },
+    'U+E129': { code: 'QA', tag: 'QA', tier: 'part', name: '氏', secondKeys: ['A'], detail: 'Q 键收「氏去斜钩」，完整「氏」需补斜钩 A（QA）', compare: '86/98/新世纪三版均为 QA' },
+    'U+E1BA': { code: 'NA', tag: 'NA', tier: 'part', name: '民', secondKeys: ['A'], detail: 'N 键收「民去斜钩」，完整「民」需补斜钩 A（NA）', compare: '86/98/新世纪三版均为 NA' },
+    'U+E106': { code: 'BY', tag: 'BY', tier: 'part', name: '及', secondKeys: ['Y'], detail: '新世纪版「及」拆作「乃变体(B) + 捺(Y)」（BY）', compare: '86 版 EY · 98/新世纪版 BY' },
+    'U+E22B': { code: 'XX', tag: 'XX', tier: 'part', name: '比', secondKeys: ['X'], detail: '「比」由左右两个「匕」构成，连打两码 XX', compare: '86/98/新世纪三版均为 XX' }
+  };
+
+  const DUAL_ROOTS_86_RID = {
+    'U+E133': { code: 'QT', tag: 'QT', tier: 'core', name: '犭（反犬旁）', secondKeys: ['T'], detail: '86 口诀「犬旁留叉」：Q 键仅取上半叉，下撇另打 T（QT）', compare: '86/98/新世纪三版均为 QT' },
+    'U+E1A3': { code: 'PY/PU', tag: 'PY/U', tier: 'core', name: '礻 / 衤（摘礻衤）', secondKeys: ['Y', 'U'], detail: '86 口诀「摘礻衤」：去点后在 P，「礻」补点 Y（PY），「衤」补两点 U（PU）', compare: '86/98/新世纪三版均为 礻PY / 衤PU' },
+    'U+E131': { code: 'QG/QO', tag: 'QG/O', tier: 'part', name: '鱼 / 魚（无尾鱼）', secondKeys: ['G', 'O'], detail: '86 口诀「无尾鱼」：简体「鱼」补底横 G（QG），繁体「魚」补 灬 O（QO）', compare: '86/98/新世纪三版均为 鱼QG / 魚QO' },
+    'U+E107': { code: 'EE', tag: 'EE', tier: 'part', name: '豸（豸字旁）', secondKeys: ['E'], detail: '86 版「豸」并非单码 E，需拆「爫(E) + 豕无横(E)」连打 EE！', compare: '86 版双码 EE · 98/新世纪版单码 E' },
+    'U+E076': { code: 'HA', tag: 'HA', tier: 'part', name: '虍（虎字头）', secondKeys: ['A'], detail: '86 版 H 键收「虍去七」，完整「虍」需补「七」A（HA）', compare: '86/新世纪版双码 HA · 98 版单码 H' },
+    'U+E077': { code: 'HC', tag: 'HC', tier: 'part', name: '皮', secondKeys: ['C'], detail: '86 版拆作「皮上(H) + 又(C)」两码（HC）', compare: '86/新世纪版双码 HC · 98 版单码 B' },
+    'U+E193': { code: 'OG', tag: 'OG', tier: 'part', name: '业', secondKeys: ['G'], detail: '86 版 O 键收「业无底横」，完整「业」需补底横 G（OG）', compare: '86/新世纪版双码 OG · 98 版单码 O' },
+    'U+E037': { code: 'DE', tag: 'DE', tier: 'part', name: '長（繁体长）', secondKeys: ['E'], detail: 'D 键收「長上部」，完整「長」需补下部「𧘇」E（DE）', compare: '86/98/新世纪三版均为 DE' },
+    'U+E030': { code: 'DE', tag: 'DE', tier: 'part', name: '髟（髟字头）', secondKeys: ['E'], detail: '86 版「髟」拆作「镸(D) + 彡(E)」两码（DE）', compare: '86/98 版 DE · 新世纪版三码 DCE' },
+    'U+E045': { code: 'SG', tag: 'SG', tier: 'part', name: '酉（配西旁）', secondKeys: ['G'], detail: '「西」为单码 S；多一横的「酉」拆作「西(S) + 一(G)」（SG）', compare: '86/98/新世纪三版均为 SG' },
+    'U+E0FD': { code: 'EG', tag: 'EG', tier: 'part', name: '且', secondKeys: ['G'], detail: 'E 键收「且无底横」，完整「且」需补底横 G（EG）', compare: '86/98/新世纪三版均为 EG' },
+    'U+E06E': { code: 'HW', tag: 'HW', tier: 'part', name: '具', secondKeys: ['W'], detail: 'H 键收「具上」，完整「具」需补底「八」W（HW）', compare: '86/98/新世纪三版均为 HW' },
+    'U+E0C1': { code: 'ME', tag: 'ME', tier: 'part', name: '骨', secondKeys: ['E'], detail: 'M 键收「骨头」，完整「骨」需补「月」E（ME）', compare: '86/98/新世纪三版均为 ME' },
+    'U+E129': { code: 'QA', tag: 'QA', tier: 'part', name: '氏', secondKeys: ['A'], detail: 'Q 键收「氏去斜钩」，完整「氏」需补斜钩 A（QA）', compare: '86/98/新世纪三版均为 QA' },
+    'U+E1BA': { code: 'NA', tag: 'NA', tier: 'part', name: '民', secondKeys: ['A'], detail: 'N 键收「民去斜钩」，完整「民」需补斜钩 A（NA）', compare: '86/98/新世纪三版均为 NA' },
+    'U+E106': { code: 'EY', tag: 'EY', tier: 'part', name: '及', secondKeys: ['Y'], detail: '86 版「及」拆作「乃变体(E) + 捺(Y)」（EY）', compare: '86 版 EY · 98/新世纪版 BY' },
+    'U+E180': { code: 'IQ', tag: 'IQ', tier: 'part', name: '光', secondKeys: ['Q'], detail: '86 版 I 键收「⺌+一」，完整「光」需补「儿」Q（IQ）', compare: '86 版双码 IQ · 98/新世纪版三码 IGQ' },
+    'U+E22B': { code: 'XX', tag: 'XX', tier: 'part', name: '比', secondKeys: ['X'], detail: '「比」由左右两个「匕」构成，连打两码 XX', compare: '86/98/新世纪三版均为 XX' }
+  };
+
+  // 86 高清字根图（文本字根表 KEY_ROOTS_86）的双码索引
+  const DUAL_ROOTS_86_DISP = {
+    'Q:犭': DUAL_ROOTS_86_RID['U+E133'],
+    'P:礻': { code: 'PY', tag: 'PY', tier: 'core', name: '礻（示字旁）', secondKeys: ['Y'], detail: '86 口诀「摘礻衤」：去点后在 P，「礻」实打补点 Y（PY）', compare: '86/98/新世纪三版均为 PY' },
+    'P:衤': { code: 'PU', tag: 'PU', tier: 'core', name: '衤（衣字旁）', secondKeys: ['U'], detail: '86 口诀「摘礻衤」：去两点后在 P，「衤」实打补两点 U（PU）', compare: '86/98/新世纪三版均为 PU' },
+    'Q:鱼': DUAL_ROOTS_86_RID['U+E131'],
+    'E:豸': DUAL_ROOTS_86_RID['U+E107'],
+    'H:虍': DUAL_ROOTS_86_RID['U+E076'],
+    'H:皮': DUAL_ROOTS_86_RID['U+E077'],
+    'O:业': DUAL_ROOTS_86_RID['U+E193'],
+    'S:西': DUAL_ROOTS_86_RID['U+E045'],
+    'E:且头': DUAL_ROOTS_86_RID['U+E0FD'],
+    'H:具上': DUAL_ROOTS_86_RID['U+E06E'],
+    'M:骨头': DUAL_ROOTS_86_RID['U+E0C1'],
+    'Q:氏': DUAL_ROOTS_86_RID['U+E129'],
+    'I:⺌': DUAL_ROOTS_86_RID['U+E180']
+  };
+
+  // 三版双码字根全景对照清单（供口诀表双码专题速查表展示）
+  const DUAL_CODE_CATALOG = [
+    // 一、核心补码双码字根（字根图常作完整形态出现，但规范强制补打第 2 码）
+    { tier: 'core', glyph: '犭', name: '反犬旁', c86: 'QT', t86: 'dual-core', c98: 'QT', t98: 'dual-core', c06: 'QT', t06: 'dual-core', rule: 'Q + 补撇 T（86「犬旁留叉」；98/06 画整根补撇）', ex: [['犯','qtbn'],['狂','qtgg'],['狗','qtqk']] },
+    { tier: 'core', glyph: '礻', name: '示字旁', c86: 'PY', t86: 'dual-core', c98: 'PY', t98: 'dual-core', c06: 'PY', t06: 'dual-core', rule: 'P + 补右点 Y（86「摘礻衤」；98/06 画整根补点）', ex: [['礼','pynn'],['福','pygl'],['社','pyfg']] },
+    { tier: 'core', glyph: '衤', name: '衣字旁', c86: 'PU', t86: 'dual-core', c98: 'PU', t98: 'dual-core', c06: 'PU', t06: 'dual-core', rule: 'P + 补右两点 U（86「摘礻衤」；98/06 画整根补两点）', ex: [['补','puhy'],['初','puvt'],['被','puhc']] },
+    { tier: 'core', glyph: '飠', name: '繁体食旁', c86: 'WYV', t86: 'multi', c98: 'WV', t98: 'dual-core', c06: 'WY', t06: 'dual-core', rule: '98 拆 飠(W)+艮(V)=WV；06 飠(W)+补点(Y)=WY；86 拆三码 人+丶+彐', ex: [['飯','wvrc'],['飲','wvqw'],['飽','wvqn'],['館','wvpn']] },
+    // 二、三版单/双码变化的高频缺笔与繁简偏旁
+    { tier: 'part', glyph: '马', name: '简体马', c86: 'C', t86: 'single', c98: 'CG', t98: 'dual-part', c06: 'CG', t06: 'dual-part', rule: '86 整根单码 C；98/06 拆 𢎘(C)+底横/提(G)', ex: [['妈','vcgg'],['驭','cgcy'],['马','cgd']] },
+    { tier: 'part', glyph: '馬', name: '繁体馬', c86: 'C', t86: 'single', c98: 'CO', t98: 'dual-part', c06: 'CO', t06: 'dual-part', rule: '86 整根单码 C；98/06 拆 馬头(C)+灬(O)', ex: [['媽','vcoy'],['馭','cocy'],['馬','coi']] },
+    { tier: 'part', glyph: '鸟', name: '简体鸟', c86: 'QYNG', t86: 'multi', c98: 'QG', t98: 'dual-part', c06: 'QYNG', t06: 'multi', rule: '98 专收无底横「鸟(Q)」+ 一(G)；86/06 拆四码', ex: [['鸣','kqgg'],['鸡','cqgg'],['鸟','qgd']] },
+    { tier: 'part', glyph: '鳥/烏', name: '繁体鳥/烏', c86: 'WVGO', t86: 'multi', c98: 'QO', t98: 'dual-part', c06: 'WVGO', t06: 'multi', rule: '98 专收无四点「鳥/烏(Q)」+ 灬(O)；86/06 拆四码', ex: [['鳴','kqoy'],['鴨','lqoy'],['嗚','kqoy']] },
+    { tier: 'part', glyph: '豸', name: '豸字旁', c86: 'EE', t86: 'dual-part', c98: 'E', t98: 'single', c06: 'E', t06: 'single', rule: '86 拆 爫(E)+豕无横(E)=EE（易误作单码！）；98/06 升格单码 E', ex: [['豹','eqyy'],['豺','eftt'],['貌','erqn']] },
+    { tier: 'part', glyph: '虍', name: '虎字头', c86: 'HA', t86: 'dual-part', c98: 'H', t98: 'single', c06: 'HA', t06: 'dual-part', rule: '86/06 拆 虍去七(H)+七(A)；98 整根单码 H', ex: [['虚','hod'],['虐','hagd'],['虎','hwv']] },
+    { tier: 'part', glyph: '皮', name: '皮字旁', c86: 'HC', t86: 'dual-part', c98: 'B', t98: 'single', c06: 'HC', t06: 'dual-part', rule: '86/06 拆 皮上(H)+又(C)；98 整根单码 B', ex: [['坡','fby'],['披','rby'],['波','iby']] },
+    { tier: 'part', glyph: '业', name: '业字根', c86: 'OG', t86: 'dual-part', c98: 'O', t98: 'single', c06: 'OG', t06: 'dual-part', rule: '86/06 拆 业无底横(O)+一(G)；98 整根单码 O', ex: [['亚','god'],['业','ogd'],['显','jogf']] },
+    { tier: 'part', glyph: '齊', name: '繁体齐', c86: 'YVUF', t86: 'multi', c98: 'YJ', t98: 'dual-part', c06: 'YUHJ', t06: 'multi', rule: '98 专拆 齊上(Y)+齊下(J)；86/06 拆四码', ex: [['齊','yjf'],['劑','yjjh'],['濟','iyjg']] },
+    { tier: 'part', glyph: '齒', name: '繁体齿', c86: 'HWWB', t86: 'multi', c98: 'HB', t98: 'dual-part', c06: 'HB', t06: 'dual-part', rule: '98/06 拆 止(H)+齒下(B)；86 拆 HWWB', ex: [['齒','hbj'],['齡','hbwc']] },
+    { tier: 'part', glyph: '髟', name: '髟字头', c86: 'DE', t86: 'dual-part', c98: 'DE', t98: 'dual-part', c06: 'DCE', t06: 'multi', rule: '86/98 拆 镸(D)+彡(E)；06 拆 長上(D)+厶(C)+彡(E)', ex: [['髦','deeb'],['髮','dedc']] },
+    { tier: 'part', glyph: '光', name: '光字根', c86: 'IQ', t86: 'dual-part', c98: 'IGQ', t98: 'multi', c06: 'IGQ', t06: 'multi', rule: '86 拆 ⺌一(I)+儿(Q)；98/06 拆三码 ⺌+一+儿', ex: [['光','igqb'],['恍','nigq']] },
+    { tier: 'part', glyph: '及', name: '及字根', c86: 'EY', t86: 'dual-part', c98: 'BY', t98: 'dual-part', c06: 'BY', t06: 'dual-part', rule: '86 乃(E)+捺(Y)；98/06 乃移至 B 键拆 BY', ex: [['吸','kbyy'],['极','sbyy']] },
+    // 三、三版共同的经典双码偏旁
+    { tier: 'part', glyph: '鱼/魚', name: '简繁鱼旁', c86: 'QG/QO', t86: 'dual-part', c98: 'QG/QO', t98: 'dual-part', c06: 'QG/QO', t06: 'dual-part', rule: '三版 Q 键均为「无尾鱼」：简鱼补横 G，繁魚补 灬 O', ex: [['鱼','qgf'],['鲜','qguh'],['魚','qou'],['鮮','qouh']] },
+    { tier: 'part', glyph: '饣', name: '简体食旁', c86: 'QN', t86: 'dual-part', c98: 'QN', t98: 'dual-part', c06: 'QN', t06: 'dual-part', rule: '三版均拆 ⺈/勹(Q) + 乚(N)', ex: [['饭','qnrc'],['饮','qnqw']] },
+    { tier: 'part', glyph: '酉', name: '酉字旁', c86: 'SG', t86: 'dual-part', c98: 'SG', t98: 'dual-part', c06: 'SG', t06: 'dual-part', rule: '「西」单码 S，「酉」多一横拆 西(S)+一(G)', ex: [['酒','isgg'],['配','sgnn'],['酉','sgd']] },
+    { tier: 'part', glyph: '長', name: '繁体长', c86: 'DE', t86: 'dual-part', c98: 'DE', t98: 'dual-part', c06: 'DE', t06: 'dual-part', rule: '三版均拆 長上(D) + 𧘇(E)', ex: [['張','xdey'],['長','deu']] },
+    { tier: 'part', glyph: '且/具/骨', name: '缺底高频根', c86: 'EG/HW/ME', t86: 'dual-part', c98: 'EG/HW/ME', t98: 'dual-part', c06: 'EG/HW/ME', t06: 'dual-part', rule: '且=E+一(G)，具=具上(H)+八(W)，骨=骨头(M)+月(E)', ex: [['阻','begg'],['真','fhwu'],['滑','imeg']] },
+    { tier: 'part', glyph: '氏/民/比', name: '斜钩与双匕', c86: 'QA/NA/XX', t86: 'dual-part', c98: 'QA/NA/XX', t98: 'dual-part', c06: 'QA/NA/XX', t06: 'dual-part', rule: '氏=Q+斜钩(A)，民=N+斜钩(A)，比=匕(X)+匕(X)', ex: [['低','wqay'],['眠','hnan'],['批','rxxn']] }
+  ];
+
+  function getDualInfo(ver, rid, dispKey) {
+    if (ver === '98') return DUAL_ROOTS_98[rid] || null;
+    if (ver === '06') return DUAL_ROOTS_06[rid] || null;
+    if (rid && DUAL_ROOTS_86_RID[rid]) return DUAL_ROOTS_86_RID[rid];
+    if (dispKey && DUAL_ROOTS_86_DISP[dispKey]) return DUAL_ROOTS_86_DISP[dispKey];
+    return null;
+  }
 
   const ZONE_NAMES = { 1: '横区', 2: '竖区', 3: '撇区', 4: '捺区', 5: '折区' };
   const ZONE_KEYS = {
@@ -2245,6 +2488,7 @@
     learnVersion: '98', learnChapter98: 0, learnChapter86: 0, learnChapter06: 0,
     posterVersion: '98',
     posterZoom: 0.92, posterShowMnemonic: true, posterSoftStyle: false,
+    posterHighlightDual: false,
     posterSpotQuery: '', posterSelectedRoot: null
   };
 
@@ -2340,8 +2584,16 @@
   }
   function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
+  function getSvg98Info(rid) {
+    if (SVGS98[rid]) return SVGS98[rid];
+    const ref98 = EXT_98_SVG98_REF[rid];
+    if (ref98 && SVGS98[ref98]) return SVGS98[ref98];
+    const ref86 = EXT_98_SVG86_REF[rid];
+    if (ref86 && SVGS86[ref86]) return SVGS86[ref86];
+    return null;
+  }
   function svgForRoot98(rid, key) {
-    const info = SVGS98[rid];
+    const info = getSvg98Info(rid);
     if (info) {
       const [tr, d] = info;
       return `<svg viewBox="0 0 152 152" aria-hidden="true"><g fill="currentColor" ${tr ? `transform="${esc(tr)}"` : ''}><path d="${esc(d)}"/></g></svg>`;
@@ -2869,7 +3121,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=55`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=57`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -3737,22 +3989,60 @@
     }
     initStrokeAnimForChar(ch);
 
+    const analyzeStepDuals = (ver, steps) => {
+      const firstDual = new Array(steps.length).fill(null);
+      const secondOf = new Array(steps.length).fill(null);
+      const matched = [];
+      const seen = new Set();
+      for (let i = 0; i < steps.length; i++) {
+        if (i > 0 && firstDual[i - 1]) {
+          secondOf[i] = firstDual[i - 1];
+          continue;
+        }
+        const st = steps[i];
+        const d = st && st.id ? getDualInfo(ver, st.id) : null;
+        if (d && i + 1 < steps.length && d.secondKeys.includes(steps[i + 1].key)) {
+          firstDual[i] = d;
+          const dk = `${d.code}:${d.name}`;
+          if (!seen.has(dk)) { seen.add(dk); matched.push(d); }
+        }
+      }
+      return { firstDual, secondOf, matched };
+    };
+    const renderDualStepNotes = (matched) => {
+      if (!matched || !matched.length) return '';
+      return matched.map(d => `<div class="dual-step-note">
+        <span class="dual-pill-badge ${d.tier}">双码 ${esc(d.code)}</span>
+        <strong>${esc(d.name)}</strong>
+        <span>${esc(d.detail)}</span>
+        <span style="color:var(--text-3);">（${esc(d.compare)}）</span>
+      </div>`).join('');
+    };
+
     const card98 = document.getElementById('card-98');
     let body98 = '';
     if (d98 && d98.steps.length) {
+      const { firstDual, secondOf, matched } = analyzeStepDuals('98', d98.steps);
       body98 = '<div class="steps-flow">' + d98.steps.map((st, idx) => {
         const m = KEYS_META[st.key] || {};
         const ex = ROOT_EX_98[st.id] || '';
-        const isLastRecog = (idx === d98.steps.length - 1) && d98.steps.length >= 2 && Boolean(RECOG_RIDS_98[st.id]);
+        const fd = firstDual[idx];
+        const sd = secondOf[idx];
+        const isDualComp = Boolean(sd && sd.tier === 'core');
+        const isLastRecog = !isDualComp && (idx === d98.steps.length - 1) && d98.steps.length >= 2 && Boolean(RECOG_RIDS_98[st.id]);
         const exPreview = ex ? Array.from(ex).slice(0, 5).join('') : '';
-        const caption = isLastRecog ? `末笔识别码（${RECOG_MAP[st.key] || ''}）` : (exPreview ? `同根：${exPreview}` : `${m.pos || ''} ${ZONE_NAMES[m.zone] || ''}`);
+        const caption = isDualComp
+          ? `双码补码（配前根成 ${sd.code}）`
+          : (isLastRecog ? `末笔识别码（${RECOG_MAP[st.key] || ''}）` : (exPreview ? `同根：${exPreview}` : `${m.pos || ''} ${ZONE_NAMES[m.zone] || ''}`));
+        const stepLabel = isDualComp ? '双码补码' : (isLastRecog ? '识别码' : `第 ${idx+1} 码`);
+        const dualPill = fd ? `<span class="rb-dual-pill ${fd.tier}" title="${esc(fd.detail)}">${esc(fd.tag)}</span>` : '';
         const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
-        return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="98" title="点击查看 ${st.key} 键全部 98 版码元">
-          <div class="step-idx"><span>${isLastRecog ? '识别码' : `第 ${idx+1} 码`}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
+        return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="98" title="点击查看 ${st.key} 键全部 98 版码元${fd ? ' · 双码：' + fd.detail : ''}">
+          <div class="step-idx"><span>${stepLabel}${dualPill}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
           <div class="root-svg-wrap">${svgForRoot98(st.id, st.key)}</div>
           <div class="root-caption">${escWithRareGlyphSpans(caption)}</div>
         </div>`;
-      }).join('') + '</div>';
+      }).join('') + '</div>' + renderDualStepNotes(matched);
     } else if (c98) {
       body98 = '<div class="steps-flow">' + Array.from(c98).map((k, idx) => {
         const m = KEYS_META[k] || {};
@@ -3790,17 +4080,26 @@
     let sub86 = c98 && c86 && c98 !== c86 ? '与 98 版拆法/编码不同（橙框标出差异码位）' : '对照视图';
     if (d86 && d86.isVector && d86.steps.length) {
       if (c98 === c86 || !c98) sub86 = '矢量字根精确拆解';
+      const { firstDual, secondOf, matched } = analyzeStepDuals('86', d86.steps);
       body86 = '<div class="steps-flow">' + d86.steps.map((st, idx) => {
         const m = KEYS_META[st.key] || {};
         const h86 = ROOTS86[st.key.toLowerCase()]?.hint || '';
+        const fd = firstDual[idx];
+        const sd = secondOf[idx];
+        const isDualComp = Boolean(sd && sd.tier === 'core');
+        const isLastRecog = !isDualComp && Boolean(st.isRecog);
         const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
-        const caption = st.isRecog ? `末笔识别码（${RECOG_MAP[st.key] || ''}）` : (h86.slice(0, 12) || `${m.pos || ''} ${ZONE_NAMES[m.zone] || ''}`);
-        return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="86" title="点击查看 ${st.key} 键 86 版口诀">
-          <div class="step-idx"><span>${st.isRecog ? '识别码' : `第 ${idx+1} 码`}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
+        const caption = isDualComp
+          ? `双码补码（配前根成 ${sd.code}）`
+          : (isLastRecog ? `末笔识别码（${RECOG_MAP[st.key] || ''}）` : (h86.slice(0, 12) || `${m.pos || ''} ${ZONE_NAMES[m.zone] || ''}`));
+        const stepLabel = isDualComp ? '双码补码' : (isLastRecog ? '识别码' : `第 ${idx+1} 码`);
+        const dualPill = fd ? `<span class="rb-dual-pill ${fd.tier}" title="${esc(fd.detail)}">${esc(fd.tag)}</span>` : '';
+        return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="86" title="点击查看 ${st.key} 键 86 版口诀${fd ? ' · 双码：' + fd.detail : ''}">
+          <div class="step-idx"><span>${stepLabel}${dualPill}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
           <div class="root-svg-wrap">${svgForRoot86(st.id, st.key)}</div>
           <div class="root-caption">${esc(caption)}</div>
         </div>`;
-      }).join('') + '</div>';
+      }).join('') + '</div>' + renderDualStepNotes(matched);
     } else if (d86 && d86.steps.length) {
       body86 = '<div class="steps-flow">' + d86.steps.map((st, idx) => {
         const m = KEYS_META[st.key] || {};
@@ -3864,20 +4163,29 @@
       let sub06 = diff06 ? '与 98/86 版存在差异（橙框标出差异码位）' : (d06 ? '矢量字根精确拆解' : '全码表匹配');
       if (d06 && d06.steps.length) {
         if (!diff06) sub06 = '矢量字根精确拆解';
+        const { firstDual, secondOf, matched } = analyzeStepDuals('06', d06.steps);
         body06 = '<div class="steps-flow">' + d06.steps.map((st, idx) => {
           const m = KEYS_META[st.key] || {};
           const ex = ROOT_EX_06[st.id] || '';
           const exPreview = ex ? Array.from(ex).slice(0, 5).join('') : '';
-          const caption = st.isRecog
-            ? `末笔识别码（${RECOG_MAP[st.key] || ''}）`
-            : (exPreview ? `同根：${exPreview}` : (m.hint06 || `${m.pos || ''} ${ZONE_NAMES[m.zone] || ''}`));
+          const fd = firstDual[idx];
+          const sd = secondOf[idx];
+          const isDualComp = Boolean(sd && sd.tier === 'core');
+          const isLastRecog = !isDualComp && Boolean(st.isRecog);
+          const caption = isDualComp
+            ? `双码补码（配前根成 ${sd.code}）`
+            : (isLastRecog
+              ? `末笔识别码（${RECOG_MAP[st.key] || ''}）`
+              : (exPreview ? `同根：${exPreview}` : (m.hint06 || `${m.pos || ''} ${ZONE_NAMES[m.zone] || ''}`)));
+          const stepLabel = isDualComp ? '双码补码' : (isLastRecog ? '识别码' : `第 ${idx+1} 码`);
+          const dualPill = fd ? `<span class="rb-dual-pill ${fd.tier}" title="${esc(fd.detail)}">${esc(fd.tag)}</span>` : '';
           const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
-          return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="06" title="点击查看 ${st.key} 键全部新世纪字根">
-            <div class="step-idx"><span>${st.isRecog ? '识别码' : `第 ${idx+1} 码`}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
+          return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="06" title="点击查看 ${st.key} 键全部新世纪字根${fd ? ' · 双码：' + fd.detail : ''}">
+            <div class="step-idx"><span>${stepLabel}${dualPill}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
             <div class="root-svg-wrap">${svgForRoot86(st.id, st.key)}</div>
             <div class="root-caption">${escWithRareGlyphSpans(caption)}</div>
           </div>`;
-        }).join('') + '</div>';
+        }).join('') + '</div>' + renderDualStepNotes(matched);
       } else if (c06) {
         body06 = '<div class="steps-flow">' + Array.from(c06).map((k, idx) => {
           const m = KEYS_META[k] || {};
@@ -4096,9 +4404,19 @@
         const ex = ROOT_EX_98[rid] || '';
         const mainCh = ROOT_MAIN_98[rid] || '';
         const batch = buildBatch(mainCh, ex);
-        const rootCls = mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root';
+        const extNote = EXT_VARIANT_98_MAP[rid] || '';
+        const dual = getDualInfo('98', rid);
+        const rootCls = (mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root')
+          + (extNote ? ' is-ext-var' : '')
+          + (dual ? ` is-dual-${dual.tier}` : '');
         const metaAttrs = mainCh ? '' : `data-ph-ver="98" data-ph-rid="${esc(rid)}" data-ph-key="${k}" data-ph-ex="${esc(ex)}"`;
-        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="点击导入输入框：${esc(batch)}">
+        const tipParts = [];
+        if (dual) tipParts.push(`【双码 ${dual.code}】${dual.detail}（${dual.compare}）`);
+        if (extNote) tipParts.push(`【扩展码元】${extNote}`);
+        tipParts.push(`点击导入输入框：${batch}`);
+        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipParts.join(' · '))}">
+          ${dual ? `<span class="ki-dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}
+          ${extNote ? '<span class="ki-ext-tag">扩展变体</span>' : ''}
           ${svgForRoot98(rid, k)}
           <div class="ex">${renderExSpans(ex, batch, metaAttrs, rid)}</div>
         </div>`;
@@ -4111,12 +4429,17 @@
         const mainCh = ROOT_MAIN_06[rid] || '';
         const batch = buildBatch(mainCh, ex);
         const extNote = EXT_VARIANT_06_MAP[rid] || '';
-        const rootCls = (mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root') + (extNote ? ' is-ext-var' : '');
+        const dual = getDualInfo('06', rid);
+        const rootCls = (mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root')
+          + (extNote ? ' is-ext-var' : '')
+          + (dual ? ` is-dual-${dual.tier}` : '');
         const metaAttrs = mainCh ? '' : `data-ph-ver="06" data-ph-rid="${esc(rid)}" data-ph-key="${k}" data-ph-ex="${esc(ex)}"`;
-        const tipText = extNote
-          ? `【扩展变体】${extNote}（开源全量字库收录，非王永民简体官方表主根）· 点击导入：${batch}`
-          : `点击导入输入框：${batch}`;
-        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipText)}">
+        const tipParts = [];
+        if (dual) tipParts.push(`【双码 ${dual.code}】${dual.detail}（${dual.compare}）`);
+        if (extNote) tipParts.push(`【扩展变体】${extNote}（开源全量字库收录，非王永民简体官方表主根）`);
+        tipParts.push(`点击导入输入框：${batch}`);
+        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipParts.join(' · '))}">
+          ${dual ? `<span class="ki-dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}
           ${extNote ? '<span class="ki-ext-tag">扩展变体</span>' : ''}
           ${svgForRoot86(rid, k)}
           <div class="ex">${renderExSpans(ex, batch, metaAttrs, rid)}</div>
@@ -4129,9 +4452,15 @@
       rootsHtml = items86.map(item => {
         const mainCh = ROOT_MAIN_86[item.rid] || '';
         const batch = buildBatch(mainCh, item.ex);
-        const rootCls = mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root';
+        const dual = getDualInfo('86', item.rid);
+        const rootCls = (mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root')
+          + (dual ? ` is-dual-${dual.tier}` : '');
         const metaAttrs = mainCh ? '' : `data-ph-ver="86" data-ph-rid="${esc(item.rid)}" data-ph-key="${k}" data-ph-ex="${esc(item.ex)}"`;
-        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="点击导入输入框：${esc(batch)}">
+        const tipText = dual
+          ? `【双码 ${dual.code}】${dual.detail}（${dual.compare}） · 点击导入输入框：${batch}`
+          : `点击导入输入框：${batch}`;
+        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipText)}">
+          ${dual ? `<span class="ki-dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}
           ${svgForRoot86(item.rid, k)}
           <div class="ex">${renderExSpans(item.ex, batch, metaAttrs, item.rid)}</div>
         </div>`;
@@ -4195,6 +4524,31 @@
     upgradeMissingGlyphNodes(el, '.ki-ex-ch[data-glyph-char]', 'ex-glyph-svg', UI_FONT_FAM);
   }
 
+  function lookupReverse(codeMap, revIndex, pattern, limit = 40) {
+    if (!pattern) return { list: [], total: 0 };
+    if (!pattern.includes('z')) {
+      const arr = revIndex[pattern] || [];
+      return { list: arr, total: arr.length, capped: arr.length >= limit };
+    }
+    const len = pattern.length;
+    const matches = [];
+    for (const [ch, code] of Object.entries(codeMap)) {
+      if (!code || code.length < len || !isPublicCjkChar(ch)) continue;
+      let ok = true;
+      for (let i = 0; i < len; i++) {
+        const p = pattern[i];
+        if (p !== 'z' && code[i] !== p) { ok = false; break; }
+      }
+      if (ok) matches.push([ch, code, code.length === len ? 0 : 1, homocodeRank(ch)]);
+    }
+    matches.sort((a, b) => (a[2] - b[2]) || (a[3] - b[3]) || (a[1] < b[1] ? -1 : (a[1] > b[1] ? 1 : 0)));
+    return {
+      list: matches.slice(0, limit).map(x => [x[0], x[1]]),
+      total: matches.length,
+      capped: matches.length > limit
+    };
+  }
+
   function renderReverseGuide() {
     const panel = document.getElementById('reverse-panel');
     panel.classList.remove('hidden');
@@ -4203,9 +4557,9 @@
         <div>
           <div class="ver-title-wrap" style="margin-bottom:4px;">
             <span class="ver-pill v98">编码反查</span>
-            <strong>直接键入 1–4 位五笔字母（a–y）即可实时反查 98 / 86 / 新世纪三版汉字</strong>
+            <strong>直接键入 1–4 位五笔字母（a–y，支持 z 万能学习键）即可实时反查 98 / 86 / 新世纪三版汉字</strong>
           </div>
-          <p>也可以在已有汉字后直接续打英文字母（如在中文后输入编码），下方会自动弹出反查提示。</p>
+          <p>用 <strong>z</strong> 可代替任意未知码位（如 <code>gqzz</code> 查 GQ 开头的四码字、<code>zgy</code> 查第 2–3 码为 GY 的字）；也可在已有汉字后直接续打编码，下方会自动弹出反查提示。</p>
         </div>
         <button type="button" class="copy-mini" id="rev-guide-close">收起</button>
       </div>
@@ -4217,8 +4571,12 @@
   function renderReverse(codeRaw, opts = {}) {
     ensureReverse();
     const inlineHint = Boolean(opts && opts.inlineHint);
-    const code = codeRaw.toLowerCase().replace(/[^a-y]/g, '').slice(0, 4);
-    const m98 = REV98[code] || [], m86 = REV86[code] || [], m06 = REV06[code] || [];
+    const code = codeRaw.toLowerCase().replace(/[^a-z]/g, '').slice(0, 4);
+    const hasZ = code.includes('z');
+    const r98 = lookupReverse(C98, REV98, code);
+    const r86 = lookupReverse(C86, REV86, code);
+    const r06 = lookupReverse(C06, REV06, code);
+    const m98 = r98.list, m86 = r86.list, m06 = r06.list;
     const panel = document.getElementById('reverse-panel');
     panel.classList.remove('hidden');
     if (!inlineHint) {
@@ -4226,13 +4584,26 @@
       document.getElementById('ribbon-wrap').classList.add('hidden');
     }
 
+    const formatCodeHtml = (c) => {
+      const up = c.toUpperCase();
+      if (!hasZ) return esc(up);
+      return Array.from(up).map((ch, idx) =>
+        code[idx] === 'z'
+          ? `<span style="color:var(--cat-keyname);font-weight:800;">${esc(ch)}</span>`
+          : esc(ch)
+      ).join('');
+    };
     const renderList = (arr) => arr.length
-      ? `<div class="rev-list">${arr.map(([ch, c]) => `<button type="button" class="rev-char" data-pick-char="${esc(ch)}"><span class="big" data-glyph-char="${esc(ch)}">${esc(ch)}</span><span class="sm">${c.toUpperCase()}</span></button>`).join('')}</div>`
+      ? `<div class="rev-list">${arr.map(([ch, c]) => `<button type="button" class="rev-char" data-pick-char="${esc(ch)}"><span class="big" data-glyph-char="${esc(ch)}">${esc(ch)}</span><span class="sm">${formatCodeHtml(c)}</span></button>`).join('')}</div>`
       : '<div style="color:var(--text-3);font-size:13px;margin-top:8px;">无匹配汉字</div>';
+    const formatCount = (r) => hasZ
+      ? (r.capped ? `共 ${r.total} 字，展示常用前 ${r.list.length} 字` : `匹配 ${r.total} 字`)
+      : `匹配 ${r.list.length}${r.capped ? '+' : ''} 字`;
+    const zTagHtml = hasZ ? ' <span class="badge" style="background:var(--cat-keyname-bg);color:var(--cat-keyname);border:1px solid var(--cat-keyname-bd);font-size:11px;padding:1px 6px;white-space:nowrap;flex-shrink:0;">Z 万能键</span>' : '';
 
     const hintBarHtml = inlineHint ? `
       <div class="rev-hint-bar">
-        <span>检测到末尾五笔编码 <strong>${code.toUpperCase()}</strong> — 自动弹出三版反查提示（点击候选字替换末尾编码并查看拆解）</span>
+        <span>检测到末尾五笔编码 <strong>${code.toUpperCase()}</strong>${zTagHtml} — 自动弹出三版反查提示（点击候选字替换末尾编码并查看拆解）</span>
         <div class="rev-hint-actions">
           <button type="button" class="copy-mini" id="rev-only-btn">仅反查 ${code.toUpperCase()}</button>
           <button type="button" class="copy-mini" id="rev-dismiss-btn">收起</button>
@@ -4244,15 +4615,15 @@
       ${hintBarHtml}
       <div class="rev-grid">
         <div class="card">
-          <div class="ver-title-wrap"><span class="ver-pill v98">98 版反查</span><strong>${code.toUpperCase()}</strong><span style="color:var(--text-3);font-size:12px;">（匹配 ${m98.length}${m98.length>=40?'+':''} 字，点击查看拆解）</span></div>
+          <div class="ver-title-wrap"><span class="ver-pill v98">98 版反查</span><strong>${code.toUpperCase()}</strong>${zTagHtml}<span style="color:var(--text-3);font-size:12px;">（${formatCount(r98)}，点击查看拆解）</span></div>
           ${renderList(m98)}
         </div>
         <div class="card">
-          <div class="ver-title-wrap"><span class="ver-pill v86">86 版反查</span><strong>${code.toUpperCase()}</strong><span style="color:var(--text-3);font-size:12px;">（匹配 ${m86.length}${m86.length>=40?'+':''} 字，点击查看拆解）</span></div>
+          <div class="ver-title-wrap"><span class="ver-pill v86">86 版反查</span><strong>${code.toUpperCase()}</strong>${zTagHtml}<span style="color:var(--text-3);font-size:12px;">（${formatCount(r86)}，点击查看拆解）</span></div>
           ${renderList(m86)}
         </div>
         <div class="card">
-          <div class="ver-title-wrap"><span class="ver-pill v06">新世纪反查</span><strong>${code.toUpperCase()}</strong><span style="color:var(--text-3);font-size:12px;">（匹配 ${m06.length}${m06.length>=40?'+':''} 字，点击查看拆解）</span></div>
+          <div class="ver-title-wrap"><span class="ver-pill v06">新世纪反查</span><strong>${code.toUpperCase()}</strong>${zTagHtml}<span style="color:var(--text-3);font-size:12px;">（${formatCount(r06)}，点击查看拆解）</span></div>
           ${renderList(m06)}
         </div>
       </div>
@@ -4275,7 +4646,7 @@
         const picked = btn.dataset.pickChar;
         const inp = document.getElementById('q');
         if (inlineHint) {
-          inp.value = inp.value.replace(/\s*[a-yA-Y]{1,4}\s*$/, '') + picked;
+          inp.value = inp.value.replace(/\s*[a-zA-Z]{1,4}\s*$/, '') + picked;
           state.selectedChar = picked;
           recordHistory(inp.value);
           handleInput();
@@ -4413,7 +4784,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=55`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=57`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
@@ -4456,9 +4827,9 @@
       document.getElementById('detail-section').classList.remove('hidden');
       state.chars = ['养']; renderDetail('养'); return;
     }
-    if (/^[a-yA-Y]{1,4}$/.test(val)) { renderReverse(val); return; }
+    if (/^[a-zA-Z]{1,4}$/.test(val)) { renderReverse(val); return; }
     const tailCodeMatch = !isComposing
-      ? val.match(/(?:^|[\s\u2E80-\u9FFF\uF900-\uFAFF\u{20000}-\u{323AF}])([a-yA-Y]{1,4})$/u)
+      ? val.match(/(?:^|[\s\u2E80-\u9FFF\uF900-\uFAFF\u{20000}-\u{323AF}])([a-zA-Z]{1,4})$/u)
       : null;
     if (tailCodeMatch) {
       renderReverse(tailCodeMatch[1], { inlineHint: true });
@@ -4509,17 +4880,21 @@
     if (pv06) pv06.classList.toggle('active', is06);
     document.getElementById('poster-style-btn').classList.toggle('on', state.posterSoftStyle);
     document.getElementById('poster-mnemonic-btn').classList.toggle('on', state.posterShowMnemonic);
+    const dualBtn = document.getElementById('poster-dual-btn');
+    if (dualBtn) dualBtn.classList.toggle('on', state.posterHighlightDual);
 
     document.getElementById('poster-title').textContent = is98
       ? '五笔字型 98 版全码元（字根）高清矢量图'
       : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图' : '五笔字型 86 版完整字根高清全图');
     document.getElementById('poster-subtitle').textContent = is98
-      ? '完整收录 286 个 98 版矢量码元 · 任意放大不模糊 · ⌘+滚轮/双指缩放 · 拖拽平移 · 点击码元看例字'
+      ? '完整收录 286 个官方码元 + 23 个扩展/繁体码元（角标「扩」· 左上标示双码）· ⌘+滚轮/双指缩放 · 点击码元看例字与双码规则'
       : (is06
-        ? '完整收录 296 个新世纪（06）版矢量字根（底角标「扩」为 27 个扩展/繁体变体字根）· ⌘+滚轮/双指缩放 · 点击字根看例字'
-        : '完整 86 版五区二十五键标准字根表 · 支持无极缩放、拖拽平移 · 点击任意字根看 86 版同根例字');
+        ? '完整收录 296 个新世纪（06）版矢量字根（角标「扩」为 27 个扩展/繁体变体 · 左上标示双码）· ⌘+滚轮/双指缩放 · 点击看例字'
+        : '完整 86 版五区二十五键标准字根表（左上角标示双码字根）· 支持无极缩放、拖拽平移 · 点击任意字根看 86 版同根例字与双码说明');
     const extLegendEl = document.getElementById('poster-legend-ext');
-    if (extLegendEl) extLegendEl.classList.toggle('hidden', !is06);
+    if (extLegendEl) extLegendEl.classList.toggle('hidden', ver === '86');
+    const extLegendTxt = document.getElementById('poster-legend-ext-txt');
+    if (extLegendTxt) extLegendTxt.textContent = is98 ? '扩展/繁体码元（23 个）' : '扩展/繁体变体字根（27 个）';
 
     const q = (state.posterSpotQuery || '').trim();
     document.getElementById('poster-find-clear').classList.toggle('hidden', !q);
@@ -4568,6 +4943,7 @@
       }
     }
     const hasSpot = spotKeys.size > 0;
+    const hlDual = !hasSpot && state.posterHighlightDual;
 
     const rowsEl = document.getElementById('poster-rows');
     rowsEl.innerHTML = POSTER_ROWS.map((row, rIdx) => {
@@ -4587,10 +4963,15 @@
           rootsHtml = rids.map(rid => {
             const ex = ROOT_EX_98[rid] || '';
             const spotNum = spotRootMap[rid] || '';
-            const tip = `${m.pos} ${k}（${m.name98}）${ex ? ' · 例字：' + ex : ''}`;
-            return `<div class="p-root ${spotNum ? 'spot-root' : ''}" data-ver="98" data-proot="${esc(rid)}" data-pkey="${k}" title="${esc(tip)}">
+            const extNote = EXT_VARIANT_98_MAP[rid] || '';
+            const dual = getDualInfo('98', rid);
+            const hlCls = hlDual ? (dual ? `dual-hl ${dual.tier === 'part' ? 'part-hl' : ''}` : 'dual-dim') : '';
+            const tip = `${m.pos} ${k}（${m.name98}）${dual ? ' · 【双码 ' + dual.code + '】' + dual.detail : ''}${extNote ? ' · 【扩展码元】' + extNote : ''}${ex ? ' · 例字：' + ex : ''}`;
+            return `<div class="p-root ${spotNum ? 'spot-root' : ''} ${extNote ? 'is-ext-var' : ''} ${hlCls}" data-ver="98" data-proot="${esc(rid)}" data-pkey="${k}" title="${esc(tip)}">
               ${spotNum ? `<span class="spot-num">${spotNum}</span>` : ''}
-              ${svgForRoot98(rid)}
+              ${dual ? `<span class="dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}
+              ${extNote ? '<span class="ext-tag">扩</span>' : ''}
+              ${svgForRoot98(rid, k)}
             </div>`;
           }).join('');
         } else if (is06) {
@@ -4600,9 +4981,12 @@
             const ex = ROOT_EX_06[rid] || '';
             const spotNum = spotRootMap[rid] || '';
             const extNote = EXT_VARIANT_06_MAP[rid] || '';
-            const tip = `${m.pos} ${k}（${m.name06 || m.name98}）${extNote ? ' · 【扩展变体】' + extNote : ''}${ex ? ' · 例字：' + ex : ''}`;
-            return `<div class="p-root ${spotNum ? 'spot-root' : ''} ${extNote ? 'is-ext-var' : ''}" data-ver="06" data-proot="${esc(rid)}" data-pkey="${k}" title="${esc(tip)}">
+            const dual = getDualInfo('06', rid);
+            const hlCls = hlDual ? (dual ? `dual-hl ${dual.tier === 'part' ? 'part-hl' : ''}` : 'dual-dim') : '';
+            const tip = `${m.pos} ${k}（${m.name06 || m.name98}）${dual ? ' · 【双码 ' + dual.code + '】' + dual.detail : ''}${extNote ? ' · 【扩展变体】' + extNote : ''}${ex ? ' · 例字：' + ex : ''}`;
+            return `<div class="p-root ${spotNum ? 'spot-root' : ''} ${extNote ? 'is-ext-var' : ''} ${hlCls}" data-ver="06" data-proot="${esc(rid)}" data-pkey="${k}" title="${esc(tip)}">
               ${spotNum ? `<span class="spot-num">${spotNum}</span>` : ''}
+              ${dual ? `<span class="dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}
               ${extNote ? '<span class="ext-tag">扩</span>' : ''}
               ${svgForRoot86(rid, k)}
             </div>`;
@@ -4616,11 +5000,14 @@
             for (const a of aliases) {
               if (spotRootMap[`${k}:${a}`]) spotNum += spotRootMap[`${k}:${a}`];
             }
+            const dual = getDualInfo('86', null, `${k}:${disp}`);
+            const hlCls = hlDual ? (dual ? `dual-hl ${dual.tier === 'part' ? 'part-hl' : ''}` : 'dual-dim') : '';
             const exArr = examplesFor86Root(k, aliases);
-            const tip = `${m.pos} ${k}（${m.name86}）· ${disp}${exArr.length ? ' · 例字：' + exArr.slice(0, 6).join('') : ''}`;
+            const tip = `${m.pos} ${k}（${m.name86}）· ${disp}${dual ? ' · 【双码 ' + dual.code + '】' + dual.detail : ''}${exArr.length ? ' · 例字：' + exArr.slice(0, 6).join('') : ''}`;
             const isSmall = Array.from(disp).length > 1;
-            return `<div class="p-root ${spotNum ? 'spot-root' : ''}" data-ver="86" data-pidx="${idx86}" data-pkey="${k}" title="${esc(tip)}">
+            return `<div class="p-root ${spotNum ? 'spot-root' : ''} ${hlCls}" data-ver="86" data-pidx="${idx86}" data-pkey="${k}" title="${esc(tip)}">
               ${spotNum ? `<span class="spot-num">${spotNum}</span>` : ''}
+              ${dual ? `<span class="dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}
               <span class="p-txt ${isSmall ? 'sm' : ''}">${esc(disp)}</span>
             </div>`;
           }).join('');
@@ -4661,16 +5048,24 @@
     const W = 1600, H = 980;
     const tileW = 148, tileH = 248, gap = 10, startY = 124;
     const rowOffsets = [15, 58, 138];
-    const title = is98 ? '五笔字型 98 版全码元高清矢量字根图（286 码元）' : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图（296 字根）' : '五笔字型 86 版完整字根高清矢量图');
-    const subTitle = is06
-      ? '五区二十五键完整字根与助记口诀 · 底角标「扩」为 27 个扩展/繁体变体字根（非官方简体表主根）· Wubi Explorer 高清无损导出'
-      : '五区二十五键完整字根与助记口诀 · Wubi Explorer 高清无损导出';
+    const title = is98 ? '五笔字型 98 版全码元高清矢量字根图（286+23 扩展码元）' : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图（296 字根）' : '五笔字型 86 版完整字根高清矢量图');
+    const subTitle = is98
+      ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（玫红补码/紫缺笔）· 右下角标「扩」为 23 个繁体/扩展码元 · Wubi Explorer 导出'
+      : (is06
+        ? '五区二十五键完整字根与助记口诀 · 左上角标示双码字根 · 右下角标「扩」为 27 个扩展/繁体变体字根 · Wubi Explorer 导出'
+        : '五区二十五键完整字根与助记口诀 · 左上角标示双码字根（玫红补码/紫缺笔）· Wubi Explorer 高清无损导出');
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
       `<rect width="${W}" height="${H}" fill="#ffffff"/>`,
       `<text x="${W/2}" y="58" text-anchor="middle" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="34" font-weight="800" fill="#111827">${esc(title)}</text>`,
-      `<text x="${W/2}" y="92" text-anchor="middle" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="16" fill="#4b5563">${esc(subTitle)}</text>`
+      `<text x="${W/2}" y="92" text-anchor="middle" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15.5" fill="#4b5563">${esc(subTitle)}</text>`
     ];
+    const pushDualBadge = (bx, by, dual) => {
+      if (!dual) return;
+      const bw = Math.max(13, dual.tag.length * 5.2 + 4);
+      const fill = dual.tier === 'core' ? '#be185d' : '#6d28d9';
+      parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="9.5" rx="2.5" fill="${fill}" stroke="#ffffff" stroke-width="0.7"/><text x="${(bx + bw / 2).toFixed(1)}" y="${(by + 7.2).toFixed(1)}" text-anchor="middle" font-family="ui-monospace,Menlo,sans-serif" font-size="6.4" font-weight="800" fill="#ffffff">${esc(dual.tag)}</text>`);
+    };
     POSTER_ROWS.forEach((row, rIdx) => {
       const y = startY + rIdx * (tileH + 14);
       const x0 = rowOffsets[rIdx] || 15;
@@ -4684,22 +5079,26 @@
         const areaH = showMn ? 174 : 204;
         if (is98 || is06) {
           const rids = (is98 ? KEY_ROOTS_98[k] : KEY_ROOTS_06[k]) || [];
-          const svgs = is98 ? SVGS98 : SVGS86;
           const cols = rids.length > 20 ? 5 : (rids.length > 12 ? 4 : 3);
           const rows = Math.max(1, Math.ceil(rids.length / cols));
           const cellW = (tileW - 12) / cols;
           const cellH = Math.min(36, areaH / rows);
           const gSize = Math.min(cellW - 2, cellH - 2);
           rids.forEach((rid, idx) => {
-            const info = svgs[rid];
+            const info = is98 ? getSvg98Info(rid) : SVGS86[rid];
             const gx = x + 6 + (idx % cols) * cellW + (cellW - gSize) / 2;
             const gy = y + 8 + Math.floor(idx / cols) * cellH + (cellH - gSize) / 2;
             if (info) {
               const [tr, d] = info;
               const s = gSize / 152;
               parts.push(`<g transform="translate(${gx.toFixed(1)},${gy.toFixed(1)}) scale(${s.toFixed(4)})"><g fill="${fg}" ${tr ? `transform="${esc(tr)}"` : ''}><path d="${esc(d)}"/></g></g>`);
+            } else if (is98 && FALLBACK_GLYPHS_98[rid]) {
+              parts.push(`<text x="${(gx + gSize / 2).toFixed(1)}" y="${(gy + gSize * 0.78).toFixed(1)}" text-anchor="middle" font-family="PingFang SC,Songti SC,sans-serif" font-size="${(gSize * 0.76).toFixed(1)}" font-weight="700" fill="${fg}">${esc(FALLBACK_GLYPHS_98[rid])}</text>`);
             }
-            if (is06 && EXT_VARIANT_06_MAP[rid]) {
+            const dual = getDualInfo(ver, rid);
+            if (dual) pushDualBadge(gx - 1, gy - 1, dual);
+            const isExt = is98 ? Boolean(EXT_VARIANT_98_MAP[rid]) : Boolean(EXT_VARIANT_06_MAP[rid]);
+            if (isExt) {
               const bx = gx + gSize - 8.5, by = gy + gSize - 8.5;
               parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="9" height="9" rx="2" fill="#b45309" stroke="#ffffff" stroke-width="0.8"/><text x="${(bx + 4.5).toFixed(1)}" y="${(by + 7.1).toFixed(1)}" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="6.8" font-weight="800" fill="#ffffff">扩</text>`);
             }
@@ -4712,10 +5111,14 @@
           const cellH = Math.min(40, areaH / rows);
           list86.forEach((entry, idx) => {
             const disp = entry[0];
-            const tx = x + 6 + (idx % cols) * cellW + cellW / 2;
-            const ty = y + 10 + Math.floor(idx / cols) * cellH + cellH * 0.65;
+            const cx = x + 6 + (idx % cols) * cellW;
+            const cy = y + 10 + Math.floor(idx / cols) * cellH;
+            const tx = cx + cellW / 2;
+            const ty = cy + cellH * 0.65;
             const fs = Array.from(disp).length > 1 ? 13 : 22;
             parts.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="PingFang SC,Songti SC,sans-serif" font-size="${fs}" font-weight="700" fill="${fg}">${esc(disp)}</text>`);
+            const dual = getDualInfo('86', null, `${k}:${disp}`);
+            if (dual) pushDualBadge(cx + 1, cy - 1, dual);
           });
         }
         if (showMn) {
@@ -4770,17 +5173,18 @@
 
     let glyphHtml = '';
     let exChars = [];
+    let disp86 = '';
     if (is98) {
-      glyphHtml = svgForRoot98(sel.rid);
+      glyphHtml = svgForRoot98(sel.rid, sel.key);
       exChars = Array.from(ROOT_EX_98[sel.rid] || '');
     } else if (is06) {
       glyphHtml = svgForRoot86(sel.rid, sel.key);
       exChars = Array.from(ROOT_EX_06[sel.rid] || '');
     } else {
       const entry = (KEY_ROOTS_86[sel.key] || [])[sel.idx];
-      const disp = entry ? entry[0] : '';
+      disp86 = entry ? entry[0] : '';
       const aliases = entry ? entry[1] : [];
-      glyphHtml = `<span style="font-size:${Array.from(disp).length > 1 ? '16px' : '28px'};font-weight:700;font-family:var(--font-hero);">${esc(disp)}</span>`;
+      glyphHtml = `<span style="font-size:${Array.from(disp86).length > 1 ? '16px' : '28px'};font-weight:700;font-family:var(--font-hero);">${esc(disp86)}</span>`;
       exChars = examplesFor86Root(sel.key, aliases);
     }
 
@@ -4796,7 +5200,8 @@
     const verPillLbl = is98 ? '98 版' : (is06 ? '新世纪版' : '86 版');
     const keyNameLbl = is98 ? m.name98 : (is06 ? (m.name06 || m.name98) : m.name86);
     const hintLbl = is98 ? '98 口诀：' + esc(m.hint98) : (is06 ? '新世纪口诀：' + esc(m.hint06 || '') : '86 口诀：' + esc(h86));
-    const extNote = is06 ? (EXT_VARIANT_06_MAP[sel.rid] || '') : '';
+    const extNote = is98 ? (EXT_VARIANT_98_MAP[sel.rid] || '') : (is06 ? (EXT_VARIANT_06_MAP[sel.rid] || '') : '');
+    const dual = getDualInfo(ver, sel.rid, ver === '86' ? `${sel.key}:${disp86}` : '');
 
     bar.innerHTML = `
       <div class="pdb-left">
@@ -4806,10 +5211,12 @@
             <span class="ver-pill ${verPillCls}">${verPillLbl}</span>
             <span class="keycap ${zoneClass(sel.key)}" style="width:24px;height:24px;font-size:12px;">${sel.key}</span>
             <span>${m.pos} ${ZONE_NAMES[m.zone]} · 键名「${keyNameLbl}」</span>
+            ${dual ? `<span class="dual-pill-badge ${dual.tier}">双码 ${esc(dual.code)}</span>` : ''}
             ${extNote ? '<span class="ext-pill-badge">扩展变体</span>' : ''}
           </div>
           <div style="font-size:12px;color:var(--text-2);margin-top:2px;">${hintLbl}</div>
-          ${extNote ? `<div style="font-size:11.5px;color:#b45309;margin-top:2px;">扩展变体说明：${esc(extNote)}（开源全量字库收录，非王永民简体官方字根表主根）</div>` : ''}
+          ${dual ? `<div style="font-size:11.5px;color:${dual.tier === 'core' ? '#be185d' : '#6d28d9'};margin-top:2px;">双码规则（${esc(dual.name)}）：${esc(dual.detail)} · 三版对照：${esc(dual.compare)}</div>` : ''}
+          ${extNote ? `<div style="font-size:11.5px;color:#b45309;margin-top:2px;">扩展变体说明：${esc(extNote)}（${is98 ? '98 版大字集/繁体扩展码元，补齐官方 286 简体码元未单列的部件' : '开源全量字库收录，非王永民简体官方字根表主根'}）</div>` : ''}
         </div>
         <div class="pdb-examples">${exBtns}</div>
       </div>
@@ -4865,6 +5272,59 @@
     }, { passive: false });
   })();
 
+  function renderDualCodeReference(activeVer) {
+    const box = document.getElementById('dual-code-reference');
+    if (!box) return;
+    const renderCell = (code, type, isCur) =>
+      `<td style="${isCur ? 'background:var(--accent-soft);' : ''}"><span class="dual-code-chip c-${type}">${esc(code)}</span></td>`;
+    const rowsHtml = DUAL_CODE_CATALOG.map(row => {
+      const exHtml = row.ex.map(([ch]) => {
+        const codes = getCodes(ch);
+        const cd = activeVer === '86' ? codes.c86 : (activeVer === '06' ? codes.c06 : codes.c98);
+        return `<button type="button" class="dual-ex-link" data-chart-char="${esc(ch)}" title="查看「${esc(ch)}」三版详细拆解">${esc(ch)}${cd ? `<span>${esc(cd)}</span>` : ''}</button>`;
+      }).join('');
+      const tierBadge = row.tier === 'core'
+        ? '<span class="dual-pill-badge core">补码双码</span>'
+        : '<span class="dual-pill-badge part">缺笔/变体</span>';
+      return `<tr>
+        <td><span class="dual-ref-glyph">${esc(row.glyph)}</span><div style="font-size:11px;color:var(--text-3);margin-top:2px;">${esc(row.name)}</div></td>
+        <td>${tierBadge}</td>
+        ${renderCell(row.c86, row.t86, activeVer === '86')}
+        ${renderCell(row.c98, row.t98, activeVer === '98')}
+        ${renderCell(row.c06, row.t06, activeVer === '06')}
+        <td style="color:var(--text-2);line-height:1.45;">${esc(row.rule)}</td>
+        <td>${exHtml}</td>
+      </tr>`;
+    }).join('');
+    box.innerHTML = `<div class="dual-ref-card">
+      <div class="dual-ref-head">
+        <div>
+          <h3>三版双码字根与单/双码切换全景速查表 <span class="dual-pill-badge core">核心补码 4 组</span> <span class="dual-pill-badge part">高频缺笔/切换 19 组</span></h3>
+          <div class="dual-ref-sub">核查 86 / 98 / 新世纪（06）全量字库整理：玫红为「字根图画整根但须补打第 2 码」核心双码，紫色为缺笔合形双码，绿色为该版升格为单码，点击例字直达三版拆解。</div>
+        </div>
+      </div>
+      <div class="dual-ref-scroll">
+        <table class="dual-ref-table">
+          <thead>
+            <tr>
+              <th>部件</th>
+              <th>分类</th>
+              <th style="${activeVer === '86' ? 'color:var(--accent);' : ''}">86 版</th>
+              <th style="${activeVer === '98' ? 'color:var(--accent);' : ''}">98 版</th>
+              <th style="${activeVer === '06' ? 'color:var(--accent);' : ''}">新世纪(06)</th>
+              <th>拆法与版本演变说明</th>
+              <th>典型例字（点击拆解）</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    </div>`;
+    box.querySelectorAll('[data-chart-char]').forEach(btn => {
+      btn.onclick = () => { switchTab('lookup'); document.getElementById('q').value = btn.dataset.chartChar; handleInput(); };
+    });
+  }
+
   function renderChart() {
     const el = document.getElementById('chart-body');
     const ver = state.chartVersion === '06' ? '06' : (state.chartVersion === '86' ? '86' : '98');
@@ -4873,6 +5333,7 @@
     document.getElementById('chart-v86').classList.toggle('active', ver === '86');
     const cv06 = document.getElementById('chart-v06');
     if (cv06) cv06.classList.toggle('active', is06);
+    renderDualCodeReference(ver);
     el.innerHTML = [1,2,3,4,5].map(z => {
       const keys = ZONE_KEYS[z];
       const cards = keys.map(k => {
@@ -4885,7 +5346,10 @@
           svgsHtml = `<div class="chart-svg-list">${rids.map(rid => {
             const ex = ROOT_EX_98[rid] || '';
             const firstCh = ex ? Array.from(ex)[0] : '';
-            return `<div class="chart-svg-chip" ${firstCh ? `data-chart-char="${esc(firstCh)}"` : ''} title="${esc(ex ? '例字：' + ex : rid)}">${svgForRoot98(rid)}</div>`;
+            const extNote = EXT_VARIANT_98_MAP[rid] || '';
+            const dual = getDualInfo('98', rid);
+            const tip = `${dual ? '【双码 ' + dual.code + '】' + dual.detail + ' · ' : ''}${extNote ? '【扩展码元】' + extNote + ' · ' : ''}${ex ? '例字：' + ex : rid}`;
+            return `<div class="chart-svg-chip ${extNote ? 'is-ext-var' : ''} ${dual ? `is-dual-${dual.tier}` : ''}" ${firstCh ? `data-chart-char="${esc(firstCh)}"` : ''} title="${esc(tip)}">${dual ? `<span class="dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}${extNote ? '<span class="ext-tag">扩</span>' : ''}${svgForRoot98(rid, k)}</div>`;
           }).join('')}</div>`;
         } else if (is06) {
           const rids = KEY_ROOTS_06[k] || [];
@@ -4893,11 +5357,20 @@
             const ex = ROOT_EX_06[rid] || '';
             const firstCh = ex ? Array.from(ex)[0] : '';
             const extNote = EXT_VARIANT_06_MAP[rid] || '';
-            const tip = `${extNote ? '【扩展变体】' + extNote + ' · ' : ''}${ex ? '例字：' + ex : rid}`;
-            return `<div class="chart-svg-chip ${extNote ? 'is-ext-var' : ''}" ${firstCh ? `data-chart-char="${esc(firstCh)}"` : ''} title="${esc(tip)}">${extNote ? '<span class="ext-tag">扩</span>' : ''}${svgForRoot86(rid, k)}</div>`;
+            const dual = getDualInfo('06', rid);
+            const tip = `${dual ? '【双码 ' + dual.code + '】' + dual.detail + ' · ' : ''}${extNote ? '【扩展变体】' + extNote + ' · ' : ''}${ex ? '例字：' + ex : rid}`;
+            return `<div class="chart-svg-chip ${extNote ? 'is-ext-var' : ''} ${dual ? `is-dual-${dual.tier}` : ''}" ${firstCh ? `data-chart-char="${esc(firstCh)}"` : ''} title="${esc(tip)}">${dual ? `<span class="dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}${extNote ? '<span class="ext-tag">扩</span>' : ''}${svgForRoot86(rid, k)}</div>`;
           }).join('')}</div>`;
         } else {
-          svgsHtml = `<div style="font-size:13px;color:var(--text);font-weight:500;">${esc(hint)}</div>`;
+          ensureKeyRoots86Vec();
+          const items86 = KEY_ROOTS_86_VEC[k] || [];
+          const chips86 = items86.map(item => {
+            const firstCh = item.ex ? Array.from(item.ex)[0] : '';
+            const dual = getDualInfo('86', item.rid);
+            const tip = `${dual ? '【双码 ' + dual.code + '】' + dual.detail + ' · ' : ''}${item.ex ? '例字：' + item.ex : item.rid}`;
+            return `<div class="chart-svg-chip ${dual ? `is-dual-${dual.tier}` : ''}" ${firstCh ? `data-chart-char="${esc(firstCh)}"` : ''} title="${esc(tip)}">${dual ? `<span class="dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}${svgForRoot86(item.rid, k)}</div>`;
+          }).join('');
+          svgsHtml = `<div class="chart-key-hint">${esc(hint)}</div>${chips86 ? `<div class="chart-svg-list">${chips86}</div>` : ''}`;
         }
         return `<div class="chart-key-card">
           <div class="chart-key-head">
@@ -5726,8 +6199,8 @@
   function recordHistory(rawVal, isAuto = false) {
     const v = (rawVal || '').trim();
     if (!v) return;
-    // Only record meaningful Chinese chars/phrases or 2-4 char Wubi codes (avoid stray IME keystrokes)
-    const isCode = /^[a-yA-Y]{2,4}$/.test(v);
+    // Only record meaningful Chinese chars/phrases or 2-4 char Wubi codes (a-z, z=wildcard; avoid stray IME keystrokes)
+    const isCode = /^[a-zA-Z]{2,4}$/.test(v);
     const chars = extractChars(v).filter(c => c !== ROOT_PH);
     if (!isCode && !chars.length) return;
     const normalized = isCode ? v.toLowerCase() : chars.slice(0, 24).join('');
@@ -5789,7 +6262,7 @@
     listEl.innerHTML = historyList.map((item, idx) => {
       const q = item.q;
       for (const c of Array.from(q)) dropChars.push(c);
-      const isCode = /^[a-yA-Y]{1,4}$/.test(q);
+      const isCode = /^[a-zA-Z]{1,4}$/.test(q);
       let codesHtml = '';
       if (isCode) {
         codesHtml = `<span class="hist-c98">反查 ${esc(q.toUpperCase())}</span>`;
@@ -5964,6 +6437,7 @@
   document.getElementById('z-val').onclick = () => applyPosterZoom(1.0);
   document.getElementById('z-fit').onclick = () => fitPosterToStage();
   document.getElementById('poster-mnemonic-btn').onclick = () => { state.posterShowMnemonic = !state.posterShowMnemonic; renderPoster(); };
+  document.getElementById('poster-dual-btn').onclick = () => { state.posterHighlightDual = !state.posterHighlightDual; renderPoster(); };
   document.getElementById('poster-style-btn').onclick = () => {
     state.posterSoftStyle = !state.posterSoftStyle;
     document.getElementById('poster-style-btn').textContent = state.posterSoftStyle ? '经典五色' : '柔和配色';
@@ -6806,37 +7280,56 @@
 
     const { c98, c86, c06, d98, d86, d06 } = getCodes(ch);
     const stepsHtml = [];
+    const getCoreDualPrev = (v, steps, idx) => {
+      if (idx <= 0 || !steps[idx - 1] || !steps[idx - 1].id) return null;
+      const pd = getDualInfo(v, steps[idx - 1].id);
+      return (pd && pd.tier === 'core' && pd.secondKeys.includes(steps[idx].key)) ? pd : null;
+    };
     if (is98 && d98 && d98.steps.length) {
       d98.steps.forEach((st, idx) => {
         const zc = zoneClass(st.key);
-        const isRecog = Boolean(RECOG_RIDS_98[st.id]);
-        const svg = svgForRoot98(st.id);
+        const dualPrev = getCoreDualPrev('98', d98.steps, idx);
+        const isDualComp = Boolean(dualPrev);
+        const isRecog = !isDualComp && idx === d98.steps.length - 1 && d98.steps.length >= 2 && Boolean(RECOG_RIDS_98[st.id]);
+        const svg = svgForRoot98(st.id, st.key);
         const stateCls = idx < typedLen ? ' done' : (idx === typedLen ? ' next' : '');
-        stepsHtml.push(`<div class="game-hint-root-mini ${zc}${stateCls}" title="第${idx+1}码 ${st.key}${isRecog ? '（末笔识别码）' : ''}">
+        const tagSuffix = isDualComp ? '·补' : (isRecog ? '·识' : '');
+        const tipSuffix = isDualComp ? `（双码补码，与前码组成 ${dualPrev.code}）` : (isRecog ? '（末笔识别码）' : '');
+        stepsHtml.push(`<div class="game-hint-root-mini ${zc}${stateCls}" title="第${idx+1}码 ${st.key}${tipSuffix}">
           ${svg ? svg : `<span class="ht">${esc(KEYS_META[st.key]?.name98 || st.key)}</span>`}
-          <span class="hk">${st.key}${isRecog ? '·识' : ''}</span>
+          <span class="hk">${st.key}${tagSuffix}</span>
         </div>`);
       });
     } else if (is06 && d06 && d06.steps.length) {
       d06.steps.forEach((st, idx) => {
         const zc = zoneClass(st.key);
+        const dualPrev = getCoreDualPrev('06', d06.steps, idx);
+        const isDualComp = Boolean(dualPrev);
+        const isRecog = !isDualComp && Boolean(st.isRecog);
         const stateCls = idx < typedLen ? ' done' : (idx === typedLen ? ' next' : '');
-        const svg = st.id ? svgForRoot86(st.id) : '';
-        const lbl = st.isRecog ? '识别码' : (KEYS_META[st.key]?.name06 || KEYS_META[st.key]?.name98 || st.key);
-        stepsHtml.push(`<div class="game-hint-root-mini ${zc}${stateCls}" title="第${idx+1}码 ${st.key}${st.isRecog ? '（末笔识别码）' : ''}">
+        const svg = st.id ? svgForRoot86(st.id, st.key) : '';
+        const lbl = isRecog ? '识别码' : (KEYS_META[st.key]?.name06 || KEYS_META[st.key]?.name98 || st.key);
+        const tagSuffix = isDualComp ? '·补' : (isRecog ? '·识' : '');
+        const tipSuffix = isDualComp ? `（双码补码，与前码组成 ${dualPrev.code}）` : (isRecog ? '（末笔识别码）' : '');
+        stepsHtml.push(`<div class="game-hint-root-mini ${zc}${stateCls}" title="第${idx+1}码 ${st.key}${tipSuffix}">
           ${svg ? svg : `<span class="ht">${esc(lbl.slice(0, 3))}</span>`}
-          <span class="hk">${st.key}${st.isRecog ? '·识' : ''}</span>
+          <span class="hk">${st.key}${tagSuffix}</span>
         </div>`);
       });
     } else if (ver === '86' && d86 && d86.steps.length) {
       d86.steps.forEach((st, idx) => {
         const zc = zoneClass(st.key);
+        const dualPrev = d86.isVector ? getCoreDualPrev('86', d86.steps, idx) : null;
+        const isDualComp = Boolean(dualPrev);
+        const isRecog = !isDualComp && Boolean(st.isRecog);
         const stateCls = idx < typedLen ? ' done' : (idx === typedLen ? ' next' : '');
-        const svg = (d86.isVector && st.id) ? svgForRoot86(st.id) : '';
-        const lbl = st.isRecog ? '识别码' : (st.label || KEYS_META[st.key]?.name86 || st.key);
-        stepsHtml.push(`<div class="game-hint-root-mini ${zc}${stateCls}" title="第${idx+1}码 ${st.key}${st.isRecog ? '（末笔识别码）' : ''}">
+        const svg = (d86.isVector && st.id) ? svgForRoot86(st.id, st.key) : '';
+        const lbl = isRecog ? '识别码' : (st.label || KEYS_META[st.key]?.name86 || st.key);
+        const tagSuffix = isDualComp ? '·补' : (isRecog ? '·识' : '');
+        const tipSuffix = isDualComp ? `（双码补码，与前码组成 ${dualPrev.code}）` : (isRecog ? '（末笔识别码）' : '');
+        stepsHtml.push(`<div class="game-hint-root-mini ${zc}${stateCls}" title="第${idx+1}码 ${st.key}${tipSuffix}">
           ${svg ? svg : `<span class="ht">${esc(lbl.slice(0, 3))}</span>`}
-          <span class="hk">${st.key}${st.isRecog ? '·识' : ''}</span>
+          <span class="hk">${st.key}${tagSuffix}</span>
         </div>`);
       });
     } else {
