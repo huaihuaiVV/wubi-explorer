@@ -460,8 +460,14 @@
   .ki-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   .ki-hint { font-size: 13px; color: var(--text-2); }
   .ki-roots { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ki-root-item { position: relative; display: flex; flex-direction: column; align-items: center; padding: 7px 8px 6px; min-width: 84px; max-width: 118px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; transition: border-color .12s, background .12s; }
+  .ki-root-item { position: relative; display: flex; flex-direction: column; align-items: center; padding: 7px 8px 6px; min-width: 84px; max-width: 118px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; transition: border-color .12s, background .12s, box-shadow .15s, transform .15s; }
   .ki-root-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .ki-root-item.is-selected { border: 2px solid var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 16px rgba(0, 113, 227, 0.18); transform: translateY(-2px); z-index: 2; animation: kiSelectPulse .55s ease-out; }
+  [data-theme="dark"] .ki-root-item.is-selected { box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 18px rgba(41, 151, 255, 0.28); }
+  @keyframes kiSelectPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 113, 227, 0.45); transform: scale(1.06); }
+    100% { box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 16px rgba(0, 113, 227, 0.18); transform: translateY(-2px); }
+  }
   .ki-root-item.is-ext-var { border-style: dashed; border-color: rgba(217, 119, 6, 0.55); }
   .ki-root-item.is-dual-core { border-color: rgba(190, 24, 93, 0.58); background: linear-gradient(180deg, rgba(190, 24, 93, 0.06), var(--surface-2)); }
   .ki-root-item.is-dual-part { border-color: rgba(109, 40, 217, 0.45); }
@@ -1200,7 +1206,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.58</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.60</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1221,7 +1227,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.58</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.60</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1387,7 +1393,7 @@
             <span><i style="background:#0ea5e9;"></i>3区 撇区 (31T–35Q)</span>
             <span><i style="background:#84cc16;"></i>4区 捺区 (41Y–45P)</span>
             <span><i style="background:#fb923c;"></i>5区 折区 (51N–55X)</span>
-            <span id="poster-legend-dual"><em class="dual-legend-chip core" style="font-style:normal;">QT</em>双码字根（犭/礻/衤/飠）</span>
+            <span id="poster-legend-dual"><em class="dual-legend-chip core" style="font-style:normal;">双</em><span id="poster-legend-dual-txt">双码字根（犭QT / 礻PY / 衤PU / 飠WV）</span></span>
             <span id="poster-legend-ext" class="hidden"><em class="ext-legend-chip" style="font-style:normal;">扩</em><span id="poster-legend-ext-txt">扩展/繁体变体字根</span></span>
           </div>
         </div>
@@ -1633,10 +1639,10 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.58';
-  const DATA_URL = './wubi-core.json?v=58';
+  const APP_VERSION = 'v1.60';
+  const DATA_URL = './wubi-core.json?v=60';
   const DATA_BYTES = 1117575;
-  const DICT_URL = './wubi-core-dict.json?v=58';
+  const DICT_URL = './wubi-core-dict.json?v=60';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2407,7 +2413,7 @@
     return cat === 'keyname' ? 'cls-keyname' : (cat === 'root' ? 'cls-root' : '');
   }
   const state = {
-    chars: [], selectedChar: '养', kbVersion: '98', inspectedKey: null,
+    chars: [], selectedChar: '养', kbVersion: '98', inspectedKey: null, inspectedRid: null,
     placeholderRoot: null,
     chartVersion: '98', activeTab: 'lookup',
     learnVersion: '98', learnChapter98: 0, learnChapter86: 0, learnChapter06: 0,
@@ -3047,7 +3053,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=58`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=60`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -3769,7 +3775,7 @@
 
     const rootBoxHtml = `
       <div class="steps-flow">
-        <div class="root-box ${zoneClass(pr.key)}" data-inspect-key="${pr.key}" data-inspect-ver="${ver}">
+        <div class="root-box ${zoneClass(pr.key)}" data-inspect-key="${pr.key}" data-inspect-ver="${ver}" data-inspect-rid="${esc(pr.rid || '')}">
           <div class="step-idx"><span>主字根</span><span class="key-badge ${zoneClass(pr.key)}">${pr.key}</span></div>
           <div class="root-svg-wrap">${svgHtml}</div>
           <div class="root-caption">${escWithRareGlyphSpans(pr.ex ? '例字：' + Array.from(pr.ex).slice(0, 6).join('') : (m.pos || ''))}</div>
@@ -3811,14 +3817,23 @@
       };
     }
     document.querySelectorAll('[data-inspect-key]').forEach(box => {
-      box.onclick = () => {
-        state.kbVersion = box.dataset.inspectVer;
-        state.inspectedKey = box.dataset.inspectKey;
-        updateKbToggleUI();
-        renderKeyboard();
-      };
+      box.onclick = () => inspectRootFromBox(box);
     });
     renderKeyboard();
+  }
+
+  function inspectRootFromBox(box) {
+    state.kbVersion = box.dataset.inspectVer;
+    state.inspectedKey = box.dataset.inspectKey;
+    state.inspectedRid = box.dataset.inspectRid || null;
+    updateKbToggleUI();
+    renderKeyboard();
+    requestAnimationFrame(() => {
+      const ki = document.getElementById('key-inspector');
+      if (!ki || ki.classList.contains('hidden')) return;
+      const target = ki.querySelector('.ki-root-item.is-selected') || ki;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
   }
 
   function renderDetail(ch) {
@@ -3963,7 +3978,7 @@
         const stepLabel = isDualComp ? '双码补码' : (isLastRecog ? '识别码' : `第 ${idx+1} 码`);
         const dualPill = fd ? `<span class="rb-dual-pill ${fd.tier}" title="${esc(fd.detail)}">${esc(fd.tag)}</span>` : '';
         const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
-        return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="98" title="点击查看 ${st.key} 键全部 98 版码元${fd ? ' · 双码：' + fd.detail : ''}">
+        return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="98" data-inspect-rid="${esc(st.id || '')}" title="点击定位并选中 ${st.key} 键该 98 版码元${fd ? ' · 双码：' + fd.detail : ''}">
           <div class="step-idx"><span>${stepLabel}${dualPill}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
           <div class="root-svg-wrap">${svgForRoot98(st.id, st.key)}</div>
           <div class="root-caption">${escWithRareGlyphSpans(caption)}</div>
@@ -4020,7 +4035,7 @@
           : (isLastRecog ? `末笔识别码（${RECOG_MAP[st.key] || ''}）` : (h86.slice(0, 12) || `${m.pos || ''} ${ZONE_NAMES[m.zone] || ''}`));
         const stepLabel = isDualComp ? '双码补码' : (isLastRecog ? '识别码' : `第 ${idx+1} 码`);
         const dualPill = fd ? `<span class="rb-dual-pill ${fd.tier}" title="${esc(fd.detail)}">${esc(fd.tag)}</span>` : '';
-        return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="86" title="点击查看 ${st.key} 键 86 版口诀${fd ? ' · 双码：' + fd.detail : ''}">
+        return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="86" data-inspect-rid="${esc(st.id || '')}" title="点击定位并选中 ${st.key} 键该 86 版字根${fd ? ' · 双码：' + fd.detail : ''}">
           <div class="step-idx"><span>${stepLabel}${dualPill}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
           <div class="root-svg-wrap">${svgForRoot86(st.id, st.key)}</div>
           <div class="root-caption">${esc(caption)}</div>
@@ -4054,7 +4069,7 @@
           ? `<div class="root-svg-wrap">${resolved.ver === '86' ? svgForRoot86(resolved.id, k) : svgForRoot98(resolved.id, k)}</div>`
           : `<div class="root-text-glyph recog">${k} 键字根<br><span style="font-size:11px;font-weight:400;opacity:.75;">点此展开</span></div>`;
         const caption = isLastRecog ? `末笔识别码（${RECOG_MAP[k] || ''}）` : (h86.slice(0, 12) || '');
-        return `${plus}<div class="root-box ${zoneClass(k)}" data-inspect-key="${k}" data-inspect-ver="86" title="点击查看 ${k} 键 86 版口诀">
+        return `${plus}<div class="root-box ${zoneClass(k)}" data-inspect-key="${k}" data-inspect-ver="86" data-inspect-rid="${esc(resolved && resolved.ver === '86' ? (resolved.id || '') : '')}" title="点击查看 ${k} 键 86 版口诀与字根">
           <div class="step-idx"><span>${isLastRecog ? '识别码' : `第 ${idx+1} 码`}</span><span class="key-badge ${zoneClass(k)}">${k}</span></div>
           ${visualHtml}
           <div class="root-caption">${esc(caption)}</div>
@@ -4106,7 +4121,7 @@
           const stepLabel = isDualComp ? '双码补码' : (isLastRecog ? '识别码' : `第 ${idx+1} 码`);
           const dualPill = fd ? `<span class="rb-dual-pill ${fd.tier}" title="${esc(fd.detail)}">${esc(fd.tag)}</span>` : '';
           const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
-          return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="06" title="点击查看 ${st.key} 键全部新世纪字根${fd ? ' · 双码：' + fd.detail : ''}">
+          return `${plus}<div class="root-box ${zoneClass(st.key)}" data-inspect-key="${st.key}" data-inspect-ver="06" data-inspect-rid="${esc(st.id || '')}" title="点击定位并选中 ${st.key} 键该新世纪字根${fd ? ' · 双码：' + fd.detail : ''}">
             <div class="step-idx"><span>${stepLabel}${dualPill}</span><span class="key-badge ${zoneClass(st.key)}">${st.key}</span></div>
             <div class="root-svg-wrap">${svgForRoot86(st.id, st.key)}</div>
             <div class="root-caption">${escWithRareGlyphSpans(caption)}</div>
@@ -4206,12 +4221,7 @@
       };
     }
     document.querySelectorAll('[data-inspect-key]').forEach(box => {
-      box.onclick = () => {
-        state.kbVersion = box.dataset.inspectVer;
-        state.inspectedKey = box.dataset.inspectKey;
-        updateKbToggleUI();
-        renderKeyboard();
-      };
+      box.onclick = () => inspectRootFromBox(box);
     });
     renderKeyboard();
   }
@@ -4266,6 +4276,7 @@
     kbEl.querySelectorAll('.kb-key').forEach(btn => {
       btn.onclick = () => {
         state.inspectedKey = state.inspectedKey === btn.dataset.key ? null : btn.dataset.key;
+        state.inspectedRid = null;
         renderKeyboard();
       };
     });
@@ -4323,6 +4334,15 @@
       return chars.map(c => `<span class="ki-ex-ch ${charCatClass(c)}" data-pick-batch="${esc(batch)}" data-pick-char="${esc(c)}" ${metaAttrs} data-glyph-char="${esc(c)}" title="查看「${esc(c)}」拆解">${esc(c)}</span>`).join('');
     };
 
+    const matchSelectedRid = (rid, v) => {
+      const targetRid = state.inspectedRid;
+      if (!targetRid || !rid) return false;
+      if (rid === targetRid) return true;
+      if (v === '98' && EXT_98_SVG98_REF[targetRid] === rid) return true;
+      if (v === '98' && targetRid === 'U+F0141' && rid === 'U+F0071') return true;
+      return false;
+    };
+
     if (is98) {
       const rids = KEY_ROOTS_98[k] || [];
       rootCount = rids.length;
@@ -4332,15 +4352,17 @@
         const batch = buildBatch(mainCh, ex);
         const extNote = EXT_VARIANT_98_MAP[rid] || '';
         const dual = getDualInfo('98', rid);
+        const isSelRoot = matchSelectedRid(rid, '98');
         const rootCls = (mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root')
           + (extNote ? ' is-ext-var' : '')
-          + (dual ? ` is-dual-${dual.tier}` : '');
+          + (dual ? ` is-dual-${dual.tier}` : '')
+          + (isSelRoot ? ' is-selected' : '');
         const metaAttrs = mainCh ? '' : `data-ph-ver="98" data-ph-rid="${esc(rid)}" data-ph-key="${k}" data-ph-ex="${esc(ex)}"`;
         const tipParts = [];
         if (dual) tipParts.push(`【双码 ${dual.code}】${dual.detail}（${dual.compare}）`);
         if (extNote) tipParts.push(`【扩展码元】${extNote}`);
         tipParts.push(`点击导入输入框：${batch}`);
-        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipParts.join(' · '))}">
+        return `<div class="ki-root-item ${rootCls}" data-ki-rid="${esc(rid)}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipParts.join(' · '))}">
           ${dual ? `<span class="ki-dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}
           ${extNote ? '<span class="ki-ext-tag">扩展变体</span>' : ''}
           ${svgForRoot98(rid, k)}
@@ -4356,15 +4378,17 @@
         const batch = buildBatch(mainCh, ex);
         const extNote = EXT_VARIANT_06_MAP[rid] || '';
         const dual = getDualInfo('06', rid);
+        const isSelRoot = matchSelectedRid(rid, '06');
         const rootCls = (mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root')
           + (extNote ? ' is-ext-var' : '')
-          + (dual ? ` is-dual-${dual.tier}` : '');
+          + (dual ? ` is-dual-${dual.tier}` : '')
+          + (isSelRoot ? ' is-selected' : '');
         const metaAttrs = mainCh ? '' : `data-ph-ver="06" data-ph-rid="${esc(rid)}" data-ph-key="${k}" data-ph-ex="${esc(ex)}"`;
         const tipParts = [];
         if (dual) tipParts.push(`【双码 ${dual.code}】${dual.detail}（${dual.compare}）`);
         if (extNote) tipParts.push(`【扩展变体】${extNote}（开源全量字库收录，非王永民简体官方表主根）`);
         tipParts.push(`点击导入输入框：${batch}`);
-        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipParts.join(' · '))}">
+        return `<div class="ki-root-item ${rootCls}" data-ki-rid="${esc(rid)}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipParts.join(' · '))}">
           ${dual ? `<span class="ki-dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}
           ${extNote ? '<span class="ki-ext-tag">扩展变体</span>' : ''}
           ${svgForRoot86(rid, k)}
@@ -4379,13 +4403,15 @@
         const mainCh = ROOT_MAIN_86[item.rid] || '';
         const batch = buildBatch(mainCh, item.ex);
         const dual = getDualInfo('86', item.rid);
+        const isSelRoot = matchSelectedRid(item.rid, '86');
         const rootCls = (mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root')
-          + (dual ? ` is-dual-${dual.tier}` : '');
+          + (dual ? ` is-dual-${dual.tier}` : '')
+          + (isSelRoot ? ' is-selected' : '');
         const metaAttrs = mainCh ? '' : `data-ph-ver="86" data-ph-rid="${esc(item.rid)}" data-ph-key="${k}" data-ph-ex="${esc(item.ex)}"`;
         const tipText = dual
           ? `【双码 ${dual.code}】${dual.detail}（${dual.compare}） · 点击导入输入框：${batch}`
           : `点击导入输入框：${batch}`;
-        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipText)}">
+        return `<div class="ki-root-item ${rootCls}" data-ki-rid="${esc(item.rid)}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipText)}">
           ${dual ? `<span class="ki-dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}
           ${svgForRoot86(item.rid, k)}
           <div class="ex">${renderExSpans(item.ex, batch, metaAttrs, item.rid)}</div>
@@ -4414,7 +4440,7 @@
       <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;">${listTitle}（共 ${rootCount} 个，点击字根方框可将主字根与全部例字填入输入框）：</div>
       <div class="ki-roots">${rootsHtml}</div>
     `;
-    document.getElementById('close-ki').onclick = () => { state.inspectedKey = null; renderKeyboard(); };
+    document.getElementById('close-ki').onclick = () => { state.inspectedKey = null; state.inspectedRid = null; renderKeyboard(); };
     const setPhFromEl = (node) => {
       if (node.dataset.phRid) {
         state.placeholderRoot = {
@@ -4710,7 +4736,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=58`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=60`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
@@ -4817,6 +4843,10 @@
       : (is06
         ? '完整收录 296 个新世纪（06）版矢量字根（角标「扩」为 27 个扩展/繁体变体 · 左上标示双码）· ⌘+滚轮/双指缩放 · 点击看例字'
         : '完整 86 版五区二十五键标准字根表（左上角标示双码字根）· 支持无极缩放、拖拽平移 · 点击任意字根看 86 版同根例字与双码说明');
+    const dualLegendTxt = document.getElementById('poster-legend-dual-txt');
+    if (dualLegendTxt) dualLegendTxt.textContent = is98
+      ? '双码字根（犭QT / 礻PY / 衤PU / 飠WV）'
+      : (is06 ? '双码字根（犭QT / 礻PY / 衤PU / 飠WY）' : '双码字根（犭QT / 礻PY / 衤PU）');
     const extLegendEl = document.getElementById('poster-legend-ext');
     if (extLegendEl) extLegendEl.classList.toggle('hidden', ver === '86');
     const extLegendTxt = document.getElementById('poster-legend-ext-txt');
@@ -6322,9 +6352,9 @@
     };
   }
   loadHistory();
-  document.getElementById('kb-mode-98').onclick = () => { state.kbVersion = '98'; updateKbToggleUI(); renderKeyboard(); };
-  document.getElementById('kb-mode-86').onclick = () => { state.kbVersion = '86'; updateKbToggleUI(); renderKeyboard(); };
-  document.getElementById('kb-mode-06').onclick = () => { state.kbVersion = '06'; updateKbToggleUI(); renderKeyboard(); };
+  document.getElementById('kb-mode-98').onclick = () => { state.kbVersion = '98'; state.inspectedRid = null; updateKbToggleUI(); renderKeyboard(); };
+  document.getElementById('kb-mode-86').onclick = () => { state.kbVersion = '86'; state.inspectedRid = null; updateKbToggleUI(); renderKeyboard(); };
+  document.getElementById('kb-mode-06').onclick = () => { state.kbVersion = '06'; state.inspectedRid = null; updateKbToggleUI(); renderKeyboard(); };
   document.getElementById('tab-lookup').onclick = () => switchTab('lookup');
   document.getElementById('tab-poster').onclick = () => switchTab('poster');
   document.getElementById('tab-chart').onclick = () => switchTab('chart');
