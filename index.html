@@ -1116,7 +1116,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.51</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.52</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1137,7 +1137,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.51</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.52</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1543,10 +1543,10 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.51';
-  const DATA_URL = './wubi-core.json?v=51';
+  const APP_VERSION = 'v1.52';
+  const DATA_URL = './wubi-core.json?v=52';
   const DATA_BYTES = 1104076;
-  const DICT_URL = './wubi-core-dict.json?v=51';
+  const DICT_URL = './wubi-core-dict.json?v=52';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2817,7 +2817,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=51`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=52`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -2925,6 +2925,12 @@
     '⿻口丿': { src: '史', slice: [0, 4] },
     '⿻人口': { src: '史', slice: [0, 5] },
     '⿻⿰丨丨八': { src: '变', slice: [2, 6] },
+    '⿻⿰片爿一': { src: '淵', slice: [3, 12] },
+    '⿻⿵冂卄一': { src: '冊', slice: [0, 5] },
+    '⿻⿱㇒一乚': { src: '乇', slice: [0, 3] },
+    '⿻⺕⿰丨丨': { src: '兼', slice: [3, 8] },
+    '⿻了叹': { src: '丞', slice: [0, 5] },
+    '⿻冂⿱一一': { src: '月', slice: [0, 4] },
   };
   const IDS_THIN_TOP_SUBTREES = new Set(['⿲丶丶㇒', '⿰口口', '⿰丨丨']);
 
@@ -3037,6 +3043,12 @@
             subRatios = [[0.05, 0.03, 0.90, 0.94], [0.00, 0.00, 1.00, 1.00]];
           } else if (c0 === '一') {
             subRatios = [[0.00, 0.00, 1.00, 1.00], [0.05, 0.03, 0.90, 0.94]];
+          } else if (c0 === '大' && c1 === '丷') {
+            subRatios = [[0.00, 0.14, 1.00, 0.86], [0.14, 0.02, 0.72, 0.32]];
+          } else if (c0 === '⺕' && c1 === '米') {
+            subRatios = [[0.04, 0.04, 0.92, 0.36], [0.06, 0.42, 0.88, 0.56]];
+          } else if (c0 === '⺕' && c1 !== '亅') {
+            subRatios = [[0.06, 0.05, 0.88, 0.34], [0.00, 0.14, 1.00, 0.86]];
           }
         }
       } else if (t === '⿺') {
@@ -4283,7 +4295,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=51`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=52`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
