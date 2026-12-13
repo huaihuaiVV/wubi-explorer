@@ -1200,7 +1200,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.57</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.58</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1221,7 +1221,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.57</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.58</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1363,7 +1363,7 @@
         </div>
         <button id="z-fit" class="icon-btn" type="button">适应窗口</button>
         <button id="poster-mnemonic-btn" class="icon-btn" type="button">显示口诀</button>
-        <button id="poster-dual-btn" class="icon-btn" type="button" title="高亮当前版本所有双码字根（补码/二码偏旁）">高亮双码</button>
+        <button id="poster-dual-btn" class="icon-btn" type="button" title="高亮当前版本双码字根（犭/礻/衤/飠）">高亮双码</button>
         <button id="poster-style-btn" class="icon-btn" type="button">柔和配色</button>
         <button id="poster-export-btn" class="icon-btn" type="button" title="导出当前版本高清无损矢量字根图（SVG）">导出高清图</button>
       </div>
@@ -1387,7 +1387,7 @@
             <span><i style="background:#0ea5e9;"></i>3区 撇区 (31T–35Q)</span>
             <span><i style="background:#84cc16;"></i>4区 捺区 (41Y–45P)</span>
             <span><i style="background:#fb923c;"></i>5区 折区 (51N–55X)</span>
-            <span id="poster-legend-dual"><em class="dual-legend-chip core" style="font-style:normal;">QT</em>补码双码 <em class="dual-legend-chip part" style="font-style:normal;">CG</em>缺笔双码</span>
+            <span id="poster-legend-dual"><em class="dual-legend-chip core" style="font-style:normal;">QT</em>双码字根（犭/礻/衤/飠）</span>
             <span id="poster-legend-ext" class="hidden"><em class="ext-legend-chip" style="font-style:normal;">扩</em><span id="poster-legend-ext-txt">扩展/繁体变体字根</span></span>
           </div>
         </div>
@@ -1633,10 +1633,10 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.57';
-  const DATA_URL = './wubi-core.json?v=57';
+  const APP_VERSION = 'v1.58';
+  const DATA_URL = './wubi-core.json?v=58';
   const DATA_BYTES = 1117575;
-  const DICT_URL = './wubi-core-dict.json?v=57';
+  const DICT_URL = './wubi-core-dict.json?v=58';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2231,25 +2231,25 @@
     'U+E1C9': '「巛/巜」罕用折笔变体',
     'U+E1C6': '「凹/兕」罕用折笔变体',
     'U+E1D8': '罕用复合折笔变体',
-    'U+E1EC': '繁体「齒」字根变体（双码 HB）',
+    'U+E1EC': '繁体「齒」下部字根变体',
     'U+E1E0': '繁体「兪」字根变体',
-    'U+E215': '繁体「馬」字根变体（双码 CO）',
+    'U+E215': '繁体「馬」无四点字根变体',
     'U+E222': '繁体「糹」绞丝旁变体',
     'U+E228': '繁体「黽」字根变体',
     'U+E22C': '繁体「龜」字根变体',
     'U+E22D': '「毌/毐」罕用字根变体'
   };
 
-  // 98 版大字集（Unicode 扩展/繁体）高频扩展码元（共 23 个，补齐官方 286 简体码元未单列的繁体/双码部件）
+  // 98 版大字集（Unicode 扩展/繁体）高频扩展码元（共 23 个，补齐官方 286 简体码元未单列的繁体/大字集实际部件）
   const EXT_VARIANT_98_LIST = [
     { rid: 'U+F0071', key: 'W', note: '繁体「飠」食旁变体（双码 WV）', svg86Ref: 'U+E116', ex: '飯飲飽餓館飾' },
-    { rid: 'U+F000B', key: 'C', note: '繁体「馬」无四点变体（双码 CO）', svg86Ref: 'U+E215', ex: '馬媽嗎瑪碼馭' },
-    { rid: 'U+F005F', key: 'Q', note: '繁体「鳥」无四点变体（双码 QO）', glyph: '鳥', ex: '鳥鳴鴨鵝鴉鵬' },
-    { rid: 'U+F005E', key: 'Q', note: '繁体「烏」无四点变体（双码 QO）', glyph: '烏', ex: '烏嗚塢鎢鄔熓' },
-    { rid: 'U+F000D', key: 'D', note: '繁体「長」上部变体（双码 DE）', svg86Ref: 'U+E037', ex: '長張帳脹悵萇' },
-    { rid: 'U+F0034', key: 'Y', note: '繁体「齊」上部变体（双码 YJ）', glyph: '齊', ex: '齊劑濟擠臍儕' },
-    { rid: 'U+F0033', key: 'J', note: '繁体「齊」下部变体（配 Y 组成 YJ）', svg86Ref: 'U+E08A', ex: '齊劑濟擠臍斉' },
-    { rid: 'U+F0006', key: 'B', note: '繁体「齒」下部变体（配 H 组成 HB）', svg86Ref: 'U+E1EC', ex: '齒齡嚙囓齓齔' },
+    { rid: 'U+F000B', key: 'C', note: '繁体「馬」无四点变体', svg86Ref: 'U+E215', ex: '馬媽嗎瑪碼馭' },
+    { rid: 'U+F005F', key: 'Q', note: '繁体「鳥」无四点变体', ex: '鳥鳴鴨鵝鴉鵬' },
+    { rid: 'U+F005E', key: 'Q', note: '繁体「烏」无四点变体', ex: '烏嗚塢鎢鄔熓' },
+    { rid: 'U+F000D', key: 'D', note: '繁体「長」上部变体', svg86Ref: 'U+E037', ex: '長張帳脹悵萇' },
+    { rid: 'U+F0034', key: 'Y', note: '繁体「齊」上部变体', ex: '齊劑濟擠臍儕' },
+    { rid: 'U+F0033', key: 'J', note: '繁体「齊」下部变体', svg86Ref: 'U+E08A', ex: '齊劑濟擠臍斉' },
+    { rid: 'U+F0006', key: 'B', note: '繁体「齒」下部变体', svg86Ref: 'U+E1EC', ex: '齒齡嚙囓齓齔' },
     { rid: 'U+F0032', key: 'J', note: '繁体「肅/淵」片爿变体', svg86Ref: 'U+E08D', ex: '肅淵嘯瀟橚奫' },
     { rid: 'U+F00DB', key: 'M', note: '繁体「貝」字根变体', svg86Ref: 'U+E0BD', ex: '貝財貨貧貴費' },
     { rid: 'U+F00F6', key: 'Q', note: '繁体「釒」金旁变体', svg86Ref: 'U+E123', ex: '鐵銀銅錢針鐘' },
@@ -2264,8 +2264,14 @@
     { rid: 'U+F0075', key: 'X', note: '繁体「龜」字根变体', svg86Ref: 'U+E22C', ex: '龜鬮龝龞櫷䶯' },
     { rid: 'U+F0058', key: 'O', note: '繁体「鹵/鬯」四点框变体', svg86Ref: 'U+E190', ex: '鹵滷鬯儍磠樐' },
     { rid: 'U+F013D', key: 'B', note: '繁体「兪」底「巜」变体', svg86Ref: 'U+E1E0', ex: '兪偸喩婾楡巜' },
-    { rid: 'U+F014C', key: 'U', note: '繁体「鬥」字根变体', glyph: '鬥', ex: '鬥鬧鬩鬬鬭鬨' }
+    { rid: 'U+F014C', key: 'U', note: '繁体「鬥」字根变体', ex: '鬥鬧鬩鬬鬭鬨' }
   ];
+  const EXT_98_INLINE_SVGS = {
+    'U+F0034': ["translate(-2.22,31.56) scale(0.7345)", "M90,11q3,2 7,6 3,2 7,2 1,0 2,-3 1,-4-2,-9-2,-5-16,-6-3,0-4,1-1,1-1,3 1,2 7,6z M42,31q-5,1-2,4 7,6 14,4 37,-10 104,-10 4,0 5,-1 1,-3-2,-6-11,-7-18,-6-24,5-101,15z M72,46q6,10 12,11 2,0 4,-4 0,-2-1,-7-3,-5-13,-6-2,-1-3,2 0,1 1,4z M101,66q0,-1 0,-1 12,-13 18,-19 3,-1 2,-3-2,-3-6,-5-4,-2-8,-2-2,1-1,4 1,4-8,23c-2,5-1,7 3,3z M98,63q0,-1-1,-1-1,-1-4,-2-2,-1-4,0-1,1 0,3 4,13 1,28-2,10 4,17 2,3 3,1 3,-4 3,-13 1,-24 1,-25 1,-4 0,-5 0,-1 0,0l-3,-3z M52,73q8,-2 14,-3 2,0 3,0 1,2 1,7 0,12-3,18-3,5-7,5l-6,-2q-4,-1-1,3 6,6 9,11 2,3 5,0 7,-5 11,-25 1,-13 4,-17 2,-3 1,-4-1,-2-10,-5-3,-2-7,1-3,2-14,5-11,4-21,5-3,0-4,1 0,2 4,4 5,2 8,1 3,-2 6,-2l7,-3z M45,76q0,15-26,41-1,1-1,2 0,1 1,1 15,-4 33,-31 2,-5 4,-6 1,-2 0,-5-2,-3-4,-5c-4,-4-7,-3-7,3z M133,60q3,-3 13,-8 1,0 3,-1 4,-1 2,-4-2,-3-6,-6-4,-2-6,-2-2,0-2,3 0,4-14,20c-4,4-3,5 2,2q2,-1 4,-2l4,-2z M123,62q-3,-4-6,-4-2,-1-3,0-1,1 0,3 5,7 4,27-1,4-3,7-2,3 0,7 2,4 4,6 2,1 3,-2 4,-5 17,-19 3,-2 3,-3 0,-2-3,0-13,6-14,6-1,-1-1,-4 0,-16 1,-20 0,-1 0,-2c0,-1 0,-1-2,-2z M129,62q0,0 1,1 12,17 26,32 3,5 10,5 12,1 25,0 3,-1 3,-1 1,-2-2,-3-34,-14-46,-24-13,-12-13,-12c-5,-4-7,-3-4,2z"],
+    'U+F005F': ["translate(-5.68,7.52) scale(0.6952)", "M81,41q7,-5 11,-9 13,-11 16,-13 4,-3 2,-6-4,-3-9,-6-5,-2-8,-1-3,1-1,3 1,5-7,19-9,14-10,15c-2,5 2,2 6,-2z M71,97q0,-5 0,-11l0,-5q0,-2 0,-3 0,-7 0,-12l1,-5q0,-8 2,-11c2,-4 2,-4-3,-6q-10,-5-11,-5-2,0-3,2 0,2 2,3 3,6 4,26 1,40-3,48-1,2 0,3 0,2 3,4 3,2 4,2c4,3 4,-18 4,-23q0,-1 0,-1l0,-6z M116,77q1,2 3,2 4,-1 12,-14 4,-11 12,-17 4,-3 1,-6-4,-4-14,-10-3,-3-18,1-7,0-30,8 0,0-1,0l-6,2q-3,0-4,1c-6,1-2,7 3,6q2,0 3,0 12,-5 39,-11 5,-1 7,0 2,1 0,6-5,19-7,23 0,1-1,2c-2,5-2,6 1,7z M71,66q3,1 23,-3 3,-1 7,-1 4,-1 4,-2 2,-1 1,-3-1,-2-6,-3-2,0-19,5-4,1-9,2c-6,1-6,5-1,5z M71,86q2,1 6,0 22,-5 39,-9c6,-1 5,-8-1,-7q-3,0-44,11c-6,2-6,4 0,5z M71,103q5,1 18,-1 12,-2 24,-5 6,-1 7,-2 1,-1 1,-3-1,-2-7,-3-3,-1-22,5-17,2-21,3c-6,1-6,4 0,6z M67,127q23,-10 67,-15 15,-2 20,1 3,2 3,6 0,2-3,26-3,14-6,19-2,5-7,5-6,-2-12,-4-4,-1-5,0 0,1 3,3 13,16 14,21 1,2 3,2 4,1 11,-6 7,-7 8,-16 9,-50 13,-53 2,-1 2,-3 0,-2-7,-7-9,-6-15,-4-1,0-2,0-4,1-9,2-30,1-64,10-10,4-10,-10c-1,-6-9,25-4,23z"],
+    'U+F005E': ["translate(-6.22,8.89) scale(0.7027)", "M75,44q10,-7 16,-12 13,-12 19,-15 4,-2 2,-5-3,-4-9,-7-5,-2-7,-1-3,0-2,3 1,6-10,21-6,7-13,15 0,0 0,1c-3,4 0,3 4,0z M73,92q-1,-7-1,-14 0,0 0,-1l0,-6q0,-11 3,-19c1,-5 1,-5-4,-8q-2,-2-6,-3-4,-2-6,0-1,2 1,4 5,10 3,61-1,5-2,11-1,4 2,7 5,4 8,1c2,-1 2,-9 2,-15q0,-6 0,-12l0,-6z M123,65q6,-14 13,-17 3,-3 0,-7-15,-13-26,-7-15,5-35,10c-5,2-12,10 0,8q1,-1 36,-9 4,-1 6,0 1,2 0,5-2,8-5,15c-2,5 9,7 11,2z M72,77q2,1 4,0 15,-4 48,-7 2,-1 2,-2 0,-1-3,-3l-11,-2q0,-1 0,0-22,5-40,8c-6,1-6,6 0,6z M73,98q7,1 32,-3 17,-3 18,-4 2,-1 1,-3-1,-2-6,-3-5,-2-24,4-18,3-21,3c-6,1-6,5 0,6z M71,125q15,-9 58,-12 24,-2 28,1 2,2 0,11-2,12-4,24-1,9-6,15-1,2-16,-1-5,-1-5,0 0,2 2,3 10,11 13,18 2,4 6,2 13,-6 15,-19 4,-17 6,-36 2,-8 6,-14 2,-4 0,-6-4,-5-11,-9-5,-3-11,0-12,5-24,6-16,1-49,6-6,1-6,-4c-4,-4-7,18-2,15z"],
+    'U+F014C': ["translate(2.41,2.78) scale(0.7471)", "M30,32q9,20 6,78-1,1-1,3-1,17-7,35-3,11 4,20 2,3 4,0 7,-7 8,-38 1,-84 2,-91 1,-4-3,-6-5,-4-10,-6-2,0-3,2-1,1 0,3z M73,39q16,-6 16,-6 2,-2 1,-3-2,-2-6,-2-3,0-17,6-6,1-12,3-5,2-1,4 5,2 11,0l8,-2z M75,60q11,-3 13,-4 1,-1 0,-2-1,-1-5,-2-4,0-8,1l-9,4q-5,2-12,3-4,1-1,3 6,2 13,0l9,-3z M74,77q1,-9 1,-17l0,-7q2,-12-1,-14l-1,0c-4,-5-8,-3-8,2q0,2 1,16l0,6q0,7 1,16c0,6 7,4 7,-2z M67,79q-9,2-16,4-3,1-1,4 2,1 3,2 2,0 4,-1 11,-3 34,-7 1,0 1,-2 0,-1-5,-4-3,-2-13,2l-7,2z M123,31q6,-2 13,-4 4,-1 5,-1 1,-2 0,-3-1,-2-6,-3-5,0-9,2-9,3-21,5-6,1-1,3 4,3 12,2l7,-1z M127,52q4,-1 9,-2 4,-2 5,-2 1,-2 0,-2-1,-2-5,-3-5,-1-9,2l-9,3q-6,1-13,3-5,1-1,3 5,2 14,1l9,-3z M126,70q0,-10 1,-18l0,-7q0,-3 1,-6 1,-4-5,-8c-5,-4-9,-4-7,1q1,3 2,16l0,7q0,7 0,16c0,6 8,5 8,-1z M118,71q-9,2-16,3-3,0-1,4 2,2 12,0 5,-1 12,-2 0,0 1,0 8,-1 20,-2 1,0 2,-2 0,-1-5,-4-4,-2-17,2l-8,1z M154,31q1,8 2,122 0,4-3,6-1,1-14,0-7,-3-6,0 0,1 4,4 13,10 16,16 4,6 7,6 3,0 6,-7 4,-10 3,-25-4,-50-4,-99 1,-19 4,-29 3,-6-9,-10-7,-4-11,-3-4,2 0,7 5,5 5,12z"]
+  };
   const EXT_VARIANT_98_MAP = Object.create(null);
   const EXT_98_SVG86_REF = {
     'U+F0141': 'U+E116' // ⻞ 异体食旁同样复用 飠 矢量轮廓
@@ -2287,121 +2293,40 @@
     }
   })();
 
-  // 三版「双码字根（补码双码 tier='core' / 缺笔合形双码 tier='part'）」精确映射
+  // 三版真正的「双码字根」（字根图常画作完整偏旁，但规范强制补打第 2 码）精确映射
   const DUAL_ROOTS_98 = {
     'U+F00FB': { code: 'QT', tag: 'QT', tier: 'core', name: '犭（反犬旁）', secondKeys: ['T'], detail: '98 版画作完整「犭」在 Q 键，实打需补撇 T（QT）', compare: '86/98/新世纪三版均为 QT' },
     'U+F00F2': { code: 'PY', tag: 'PY', tier: 'core', name: '礻（示字旁）', secondKeys: ['Y'], detail: '98 版画作完整「礻」在 P 键，实打需补点 Y（PY）', compare: '86/98/新世纪三版均为 PY' },
     'U+F00F3': { code: 'PU', tag: 'PU', tier: 'core', name: '衤（衣字旁）', secondKeys: ['U'], detail: '98 版画作完整「衤」在 P 键，实打需补两点 U（PU）', compare: '86/98/新世纪三版均为 PU' },
     'U+F0071': { code: 'WV', tag: 'WV', tier: 'core', name: '飠（繁体食旁）', secondKeys: ['V'], detail: '98 版拆作「飠(W) + 艮(V)」两码（WV）', compare: '98 版 WV · 新世纪版 WY · 86 版三码 WYV' },
-    'U+F0141': { code: 'WV', tag: 'WV', tier: 'core', name: '⻞（异体食旁）', secondKeys: ['V'], detail: '98 版异体食旁同「飠」，拆作 WV 两码', compare: '98 版 WV · 新世纪版 WY · 86 版三码 WYV' },
-    'U+F000A': { code: 'CG', tag: 'CG', tier: 'part', name: '马（简体马）', secondKeys: ['G'], detail: '98 版 C 键仅收「𢎘」，完整「马/提马旁」需补底横/提 G（CG）', compare: '86 版单码 C · 98/新世纪版双码 CG' },
-    'U+F000B': { code: 'CO', tag: 'CO', tier: 'part', name: '馬（繁体馬）', secondKeys: ['O'], detail: '98 版 C 键收「馬无四点」，完整「馬」需补四点底 灬 O（CO）', compare: '86 版单码 C · 98/新世纪版双码 CO' },
-    'U+F0060': { code: 'QG', tag: 'QG', tier: 'part', name: '鸟（简体鸟）', secondKeys: ['G'], detail: '98 版 Q 键收「鸟无底横」，完整「鸟」需补底横 G（QG）', compare: '98 版双码 QG · 86/新世纪版四码 QYNG' },
-    'U+F005F': { code: 'QO', tag: 'QO', tier: 'part', name: '鳥（繁体鳥）', secondKeys: ['O'], detail: '98 版 Q 键收「鳥无四点」，完整「鳥」需补 灬 O（QO）', compare: '98 版双码 QO · 86/新世纪版四码 WVGO' },
-    'U+F005E': { code: 'QO', tag: 'QO', tier: 'part', name: '烏（繁体烏）', secondKeys: ['O'], detail: '98 版 Q 键收「烏无四点」，完整「烏」需补 灬 O（QO）', compare: '98 版双码 QO · 86/新世纪版四码 WNGO' },
-    'U+F0062': { code: 'QG/QO', tag: 'QG/O', tier: 'part', name: '鱼 / 魚（无尾鱼）', secondKeys: ['G', 'O'], detail: 'Q 键收「无尾鱼」：简体「鱼」补横 G（QG），繁体「魚」补 灬 O（QO）', compare: '86/98/新世纪三版均为 鱼QG / 魚QO' },
-    'U+F0034': { code: 'YJ', tag: 'YJ', tier: 'part', name: '齊（繁体齐）', secondKeys: ['J'], detail: '98 版专拆「齊上(Y) + 齊下(J)」两码（YJ）', compare: '98 版双码 YJ · 86 版 YVUF · 新世纪版 YUHJ' },
-    'U+F000D': { code: 'DE', tag: 'DE', tier: 'part', name: '長（繁体长）', secondKeys: ['E'], detail: 'D 键收「長上部」，完整「長」需补下部「𧘇」E（DE）', compare: '86/98/新世纪三版均为 DE' },
-    'U+F009E': { code: 'DE', tag: 'DE', tier: 'part', name: '髟（髟字头）', secondKeys: ['E'], detail: '98 版「髟」拆作「镸(D) + 彡(E)」两码（DE）', compare: '86/98 版 DE · 新世纪版三码 DCE' },
-    'U+F0107': { code: 'SG', tag: 'SG', tier: 'part', name: '酉（配西旁）', secondKeys: ['G'], detail: '「西」为单码 S；多一横的「酉」拆作「西(S) + 一(G)」（SG）', compare: '86/98/新世纪三版均为 SG' },
-    'U+F0010': { code: 'EG', tag: 'EG', tier: 'part', name: '且', secondKeys: ['G'], detail: 'E 键收「且无底横」，完整「且」需补底横 G（EG）', compare: '86/98/新世纪三版均为 EG' },
-    'U+F0023': { code: 'HW', tag: 'HW', tier: 'part', name: '具', secondKeys: ['W'], detail: 'H 键收「具上」，完整「具」需补底「八」W（HW）', compare: '86/98/新世纪三版均为 HW' },
-    'U+F003E': { code: 'ME', tag: 'ME', tier: 'part', name: '骨', secondKeys: ['E'], detail: 'M 键收「骨头」，完整「骨」需补「月」E（ME）', compare: '86/98/新世纪三版均为 ME' },
-    'U+F005A': { code: 'QA', tag: 'QA', tier: 'part', name: '氏', secondKeys: ['A'], detail: 'Q 键收「氏去斜钩」，完整「氏」需补斜钩 A（QA）', compare: '86/98/新世纪三版均为 QA' },
-    'U+F0042': { code: 'NA', tag: 'NA', tier: 'part', name: '民', secondKeys: ['A'], detail: 'N 键收「民去斜钩」，完整「民」需补斜钩 A（NA）', compare: '86/98/新世纪三版均为 NA' },
-    'U+F0096': { code: 'BY', tag: 'BY', tier: 'part', name: '及（乃+捺）', secondKeys: ['Y'], detail: '「乃」单码 B；「及」拆作「乃(B) + 捺(Y)」（BY）', compare: '86 版 EY · 98/新世纪版 BY' },
-    'U+F0074': { code: 'XX', tag: 'XX', tier: 'part', name: '比', secondKeys: ['X'], detail: '「比」由左右两个「匕」构成，连打两码 XX', compare: '86/98/新世纪三版均为 XX' }
+    'U+F0141': { code: 'WV', tag: 'WV', tier: 'core', name: '⻞（异体食旁）', secondKeys: ['V'], detail: '98 版异体食旁同「飠」，拆作 WV 两码', compare: '98 版 WV · 新世纪版 WY · 86 版三码 WYV' }
   };
 
   const DUAL_ROOTS_06 = {
     'U+E128': { code: 'QT', tag: 'QT', tier: 'core', name: '犭（反犬旁）', secondKeys: ['T'], detail: '新世纪版画作完整「犭」在 Q 键，实打需补撇 T（QT）', compare: '86/98/新世纪三版均为 QT' },
     'U+E1A1': { code: 'PY', tag: 'PY', tier: 'core', name: '礻（示字旁）', secondKeys: ['Y'], detail: '新世纪版画作完整「礻」在 P 键，实打需补点 Y（PY）', compare: '86/98/新世纪三版均为 PY' },
     'U+E1A2': { code: 'PU', tag: 'PU', tier: 'core', name: '衤（衣字旁）', secondKeys: ['U'], detail: '新世纪版画作完整「衤」在 P 键，实打需补两点 U（PU）', compare: '86/98/新世纪三版均为 PU' },
-    'U+E116': { code: 'WY', tag: 'WY', tier: 'core', name: '飠（繁体食旁）', secondKeys: ['Y'], detail: '新世纪版收「飠」在 W 键，实打需补点 Y（WY）', compare: '新世纪版 WY · 98 版 WV · 86 版三码 WYV' },
-    'U+E214': { code: 'CG', tag: 'CG', tier: 'part', name: '马（简体马）', secondKeys: ['G'], detail: '新世纪版 C 键收「𢎘」，完整「马/提马旁」需补底横/提 G（CG）', compare: '86 版单码 C · 98/新世纪版双码 CG' },
-    'U+E215': { code: 'CO', tag: 'CO', tier: 'part', name: '馬（繁体馬）', secondKeys: ['O'], detail: '新世纪版 C 键收「馬无四点」，完整「馬」需补 灬 O（CO）', compare: '86 版单码 C · 98/新世纪版双码 CO' },
-    'U+E131': { code: 'QG/QO', tag: 'QG/O', tier: 'part', name: '鱼 / 魚（无尾鱼）', secondKeys: ['G', 'O'], detail: 'Q 键收「无尾鱼」：简体「鱼」补横 G（QG），繁体「魚」补 灬 O（QO）', compare: '86/98/新世纪三版均为 鱼QG / 魚QO' },
-    'U+E076': { code: 'HA', tag: 'HA', tier: 'part', name: '虍（虎字头）', secondKeys: ['A'], detail: '新世纪版 H 键收「虍去七」，完整「虍」需补「七」A（HA）', compare: '86/新世纪版双码 HA · 98 版单码 H' },
-    'U+E077': { code: 'HC', tag: 'HC', tier: 'part', name: '皮', secondKeys: ['C'], detail: '新世纪版拆作「皮上(H) + 又(C)」两码（HC）', compare: '86/新世纪版双码 HC · 98 版单码 B' },
-    'U+E193': { code: 'OG', tag: 'OG', tier: 'part', name: '业', secondKeys: ['G'], detail: '新世纪版 O 键收「业无底横」，完整「业」需补底横 G（OG）', compare: '86/新世纪版双码 OG · 98 版单码 O' },
-    'U+E037': { code: 'DE', tag: 'DE', tier: 'part', name: '長（繁体长）', secondKeys: ['E'], detail: 'D 键收「長上部」，完整「長」需补下部「𧘇」E（DE）', compare: '86/98/新世纪三版均为 DE' },
-    'U+E045': { code: 'SG', tag: 'SG', tier: 'part', name: '酉（配西旁）', secondKeys: ['G'], detail: '「西」为单码 S；多一横的「酉」拆作「西(S) + 一(G)」（SG）', compare: '86/98/新世纪三版均为 SG' },
-    'U+E0FD': { code: 'EG', tag: 'EG', tier: 'part', name: '且', secondKeys: ['G'], detail: 'E 键收「且无底横」，完整「且」需补底横 G（EG）', compare: '86/98/新世纪三版均为 EG' },
-    'U+E06E': { code: 'HW', tag: 'HW', tier: 'part', name: '具', secondKeys: ['W'], detail: 'H 键收「具上」，完整「具」需补底「八」W（HW）', compare: '86/98/新世纪三版均为 HW' },
-    'U+E0C1': { code: 'ME', tag: 'ME', tier: 'part', name: '骨', secondKeys: ['E'], detail: 'M 键收「骨头」，完整「骨」需补「月」E（ME）', compare: '86/98/新世纪三版均为 ME' },
-    'U+E129': { code: 'QA', tag: 'QA', tier: 'part', name: '氏', secondKeys: ['A'], detail: 'Q 键收「氏去斜钩」，完整「氏」需补斜钩 A（QA）', compare: '86/98/新世纪三版均为 QA' },
-    'U+E1BA': { code: 'NA', tag: 'NA', tier: 'part', name: '民', secondKeys: ['A'], detail: 'N 键收「民去斜钩」，完整「民」需补斜钩 A（NA）', compare: '86/98/新世纪三版均为 NA' },
-    'U+E106': { code: 'BY', tag: 'BY', tier: 'part', name: '及', secondKeys: ['Y'], detail: '新世纪版「及」拆作「乃变体(B) + 捺(Y)」（BY）', compare: '86 版 EY · 98/新世纪版 BY' },
-    'U+E22B': { code: 'XX', tag: 'XX', tier: 'part', name: '比', secondKeys: ['X'], detail: '「比」由左右两个「匕」构成，连打两码 XX', compare: '86/98/新世纪三版均为 XX' }
+    'U+E116': { code: 'WY', tag: 'WY', tier: 'core', name: '飠（繁体食旁）', secondKeys: ['Y'], detail: '新世纪版收「飠」在 W 键，实打需补点 Y（WY）', compare: '新世纪版 WY · 98 版 WV · 86 版三码 WYV' }
   };
 
   const DUAL_ROOTS_86_RID = {
     'U+E133': { code: 'QT', tag: 'QT', tier: 'core', name: '犭（反犬旁）', secondKeys: ['T'], detail: '86 口诀「犬旁留叉」：Q 键仅取上半叉，下撇另打 T（QT）', compare: '86/98/新世纪三版均为 QT' },
-    'U+E1A3': { code: 'PY/PU', tag: 'PY/U', tier: 'core', name: '礻 / 衤（摘礻衤）', secondKeys: ['Y', 'U'], detail: '86 口诀「摘礻衤」：去点后在 P，「礻」补点 Y（PY），「衤」补两点 U（PU）', compare: '86/98/新世纪三版均为 礻PY / 衤PU' },
-    'U+E131': { code: 'QG/QO', tag: 'QG/O', tier: 'part', name: '鱼 / 魚（无尾鱼）', secondKeys: ['G', 'O'], detail: '86 口诀「无尾鱼」：简体「鱼」补底横 G（QG），繁体「魚」补 灬 O（QO）', compare: '86/98/新世纪三版均为 鱼QG / 魚QO' },
-    'U+E107': { code: 'EE', tag: 'EE', tier: 'part', name: '豸（豸字旁）', secondKeys: ['E'], detail: '86 版「豸」并非单码 E，需拆「爫(E) + 豕无横(E)」连打 EE！', compare: '86 版双码 EE · 98/新世纪版单码 E' },
-    'U+E076': { code: 'HA', tag: 'HA', tier: 'part', name: '虍（虎字头）', secondKeys: ['A'], detail: '86 版 H 键收「虍去七」，完整「虍」需补「七」A（HA）', compare: '86/新世纪版双码 HA · 98 版单码 H' },
-    'U+E077': { code: 'HC', tag: 'HC', tier: 'part', name: '皮', secondKeys: ['C'], detail: '86 版拆作「皮上(H) + 又(C)」两码（HC）', compare: '86/新世纪版双码 HC · 98 版单码 B' },
-    'U+E193': { code: 'OG', tag: 'OG', tier: 'part', name: '业', secondKeys: ['G'], detail: '86 版 O 键收「业无底横」，完整「业」需补底横 G（OG）', compare: '86/新世纪版双码 OG · 98 版单码 O' },
-    'U+E037': { code: 'DE', tag: 'DE', tier: 'part', name: '長（繁体长）', secondKeys: ['E'], detail: 'D 键收「長上部」，完整「長」需补下部「𧘇」E（DE）', compare: '86/98/新世纪三版均为 DE' },
-    'U+E030': { code: 'DE', tag: 'DE', tier: 'part', name: '髟（髟字头）', secondKeys: ['E'], detail: '86 版「髟」拆作「镸(D) + 彡(E)」两码（DE）', compare: '86/98 版 DE · 新世纪版三码 DCE' },
-    'U+E045': { code: 'SG', tag: 'SG', tier: 'part', name: '酉（配西旁）', secondKeys: ['G'], detail: '「西」为单码 S；多一横的「酉」拆作「西(S) + 一(G)」（SG）', compare: '86/98/新世纪三版均为 SG' },
-    'U+E0FD': { code: 'EG', tag: 'EG', tier: 'part', name: '且', secondKeys: ['G'], detail: 'E 键收「且无底横」，完整「且」需补底横 G（EG）', compare: '86/98/新世纪三版均为 EG' },
-    'U+E06E': { code: 'HW', tag: 'HW', tier: 'part', name: '具', secondKeys: ['W'], detail: 'H 键收「具上」，完整「具」需补底「八」W（HW）', compare: '86/98/新世纪三版均为 HW' },
-    'U+E0C1': { code: 'ME', tag: 'ME', tier: 'part', name: '骨', secondKeys: ['E'], detail: 'M 键收「骨头」，完整「骨」需补「月」E（ME）', compare: '86/98/新世纪三版均为 ME' },
-    'U+E129': { code: 'QA', tag: 'QA', tier: 'part', name: '氏', secondKeys: ['A'], detail: 'Q 键收「氏去斜钩」，完整「氏」需补斜钩 A（QA）', compare: '86/98/新世纪三版均为 QA' },
-    'U+E1BA': { code: 'NA', tag: 'NA', tier: 'part', name: '民', secondKeys: ['A'], detail: 'N 键收「民去斜钩」，完整「民」需补斜钩 A（NA）', compare: '86/98/新世纪三版均为 NA' },
-    'U+E106': { code: 'EY', tag: 'EY', tier: 'part', name: '及', secondKeys: ['Y'], detail: '86 版「及」拆作「乃变体(E) + 捺(Y)」（EY）', compare: '86 版 EY · 98/新世纪版 BY' },
-    'U+E180': { code: 'IQ', tag: 'IQ', tier: 'part', name: '光', secondKeys: ['Q'], detail: '86 版 I 键收「⺌+一」，完整「光」需补「儿」Q（IQ）', compare: '86 版双码 IQ · 98/新世纪版三码 IGQ' },
-    'U+E22B': { code: 'XX', tag: 'XX', tier: 'part', name: '比', secondKeys: ['X'], detail: '「比」由左右两个「匕」构成，连打两码 XX', compare: '86/98/新世纪三版均为 XX' }
+    'U+E1A3': { code: 'PY/PU', tag: 'PY/U', tier: 'core', name: '礻 / 衤（摘礻衤）', secondKeys: ['Y', 'U'], detail: '86 口诀「摘礻衤」：去点后在 P，「礻」补点 Y（PY），「衤」补两点 U（PU）', compare: '86/98/新世纪三版均为 礻PY / 衤PU' }
   };
 
-  // 86 高清字根图（文本字根表 KEY_ROOTS_86）的双码索引
+  // 86 高清字根图（文本字根表 KEY_ROOTS_86）的双码字根索引
   const DUAL_ROOTS_86_DISP = {
     'Q:犭': DUAL_ROOTS_86_RID['U+E133'],
     'P:礻': { code: 'PY', tag: 'PY', tier: 'core', name: '礻（示字旁）', secondKeys: ['Y'], detail: '86 口诀「摘礻衤」：去点后在 P，「礻」实打补点 Y（PY）', compare: '86/98/新世纪三版均为 PY' },
-    'P:衤': { code: 'PU', tag: 'PU', tier: 'core', name: '衤（衣字旁）', secondKeys: ['U'], detail: '86 口诀「摘礻衤」：去两点后在 P，「衤」实打补两点 U（PU）', compare: '86/98/新世纪三版均为 PU' },
-    'Q:鱼': DUAL_ROOTS_86_RID['U+E131'],
-    'E:豸': DUAL_ROOTS_86_RID['U+E107'],
-    'H:虍': DUAL_ROOTS_86_RID['U+E076'],
-    'H:皮': DUAL_ROOTS_86_RID['U+E077'],
-    'O:业': DUAL_ROOTS_86_RID['U+E193'],
-    'S:西': DUAL_ROOTS_86_RID['U+E045'],
-    'E:且头': DUAL_ROOTS_86_RID['U+E0FD'],
-    'H:具上': DUAL_ROOTS_86_RID['U+E06E'],
-    'M:骨头': DUAL_ROOTS_86_RID['U+E0C1'],
-    'Q:氏': DUAL_ROOTS_86_RID['U+E129'],
-    'I:⺌': DUAL_ROOTS_86_RID['U+E180']
+    'P:衤': { code: 'PU', tag: 'PU', tier: 'core', name: '衤（衣字旁）', secondKeys: ['U'], detail: '86 口诀「摘礻衤」：去两点后在 P，「衤」实打补两点 U（PU）', compare: '86/98/新世纪三版均为 PU' }
   };
 
-  // 三版双码字根全景对照清单（供口诀表双码专题速查表展示）
+  // 三版双码字根速查清单（仅收录规范强制补码的 4 组真正双码字根）
   const DUAL_CODE_CATALOG = [
-    // 一、核心补码双码字根（字根图常作完整形态出现，但规范强制补打第 2 码）
     { tier: 'core', glyph: '犭', name: '反犬旁', c86: 'QT', t86: 'dual-core', c98: 'QT', t98: 'dual-core', c06: 'QT', t06: 'dual-core', rule: 'Q + 补撇 T（86「犬旁留叉」；98/06 画整根补撇）', ex: [['犯','qtbn'],['狂','qtgg'],['狗','qtqk']] },
     { tier: 'core', glyph: '礻', name: '示字旁', c86: 'PY', t86: 'dual-core', c98: 'PY', t98: 'dual-core', c06: 'PY', t06: 'dual-core', rule: 'P + 补右点 Y（86「摘礻衤」；98/06 画整根补点）', ex: [['礼','pynn'],['福','pygl'],['社','pyfg']] },
     { tier: 'core', glyph: '衤', name: '衣字旁', c86: 'PU', t86: 'dual-core', c98: 'PU', t98: 'dual-core', c06: 'PU', t06: 'dual-core', rule: 'P + 补右两点 U（86「摘礻衤」；98/06 画整根补两点）', ex: [['补','puhy'],['初','puvt'],['被','puhc']] },
-    { tier: 'core', glyph: '飠', name: '繁体食旁', c86: 'WYV', t86: 'multi', c98: 'WV', t98: 'dual-core', c06: 'WY', t06: 'dual-core', rule: '98 拆 飠(W)+艮(V)=WV；06 飠(W)+补点(Y)=WY；86 拆三码 人+丶+彐', ex: [['飯','wvrc'],['飲','wvqw'],['飽','wvqn'],['館','wvpn']] },
-    // 二、三版单/双码变化的高频缺笔与繁简偏旁
-    { tier: 'part', glyph: '马', name: '简体马', c86: 'C', t86: 'single', c98: 'CG', t98: 'dual-part', c06: 'CG', t06: 'dual-part', rule: '86 整根单码 C；98/06 拆 𢎘(C)+底横/提(G)', ex: [['妈','vcgg'],['驭','cgcy'],['马','cgd']] },
-    { tier: 'part', glyph: '馬', name: '繁体馬', c86: 'C', t86: 'single', c98: 'CO', t98: 'dual-part', c06: 'CO', t06: 'dual-part', rule: '86 整根单码 C；98/06 拆 馬头(C)+灬(O)', ex: [['媽','vcoy'],['馭','cocy'],['馬','coi']] },
-    { tier: 'part', glyph: '鸟', name: '简体鸟', c86: 'QYNG', t86: 'multi', c98: 'QG', t98: 'dual-part', c06: 'QYNG', t06: 'multi', rule: '98 专收无底横「鸟(Q)」+ 一(G)；86/06 拆四码', ex: [['鸣','kqgg'],['鸡','cqgg'],['鸟','qgd']] },
-    { tier: 'part', glyph: '鳥/烏', name: '繁体鳥/烏', c86: 'WVGO', t86: 'multi', c98: 'QO', t98: 'dual-part', c06: 'WVGO', t06: 'multi', rule: '98 专收无四点「鳥/烏(Q)」+ 灬(O)；86/06 拆四码', ex: [['鳴','kqoy'],['鴨','lqoy'],['嗚','kqoy']] },
-    { tier: 'part', glyph: '豸', name: '豸字旁', c86: 'EE', t86: 'dual-part', c98: 'E', t98: 'single', c06: 'E', t06: 'single', rule: '86 拆 爫(E)+豕无横(E)=EE（易误作单码！）；98/06 升格单码 E', ex: [['豹','eqyy'],['豺','eftt'],['貌','erqn']] },
-    { tier: 'part', glyph: '虍', name: '虎字头', c86: 'HA', t86: 'dual-part', c98: 'H', t98: 'single', c06: 'HA', t06: 'dual-part', rule: '86/06 拆 虍去七(H)+七(A)；98 整根单码 H', ex: [['虚','hod'],['虐','hagd'],['虎','hwv']] },
-    { tier: 'part', glyph: '皮', name: '皮字旁', c86: 'HC', t86: 'dual-part', c98: 'B', t98: 'single', c06: 'HC', t06: 'dual-part', rule: '86/06 拆 皮上(H)+又(C)；98 整根单码 B', ex: [['坡','fby'],['披','rby'],['波','iby']] },
-    { tier: 'part', glyph: '业', name: '业字根', c86: 'OG', t86: 'dual-part', c98: 'O', t98: 'single', c06: 'OG', t06: 'dual-part', rule: '86/06 拆 业无底横(O)+一(G)；98 整根单码 O', ex: [['亚','god'],['业','ogd'],['显','jogf']] },
-    { tier: 'part', glyph: '齊', name: '繁体齐', c86: 'YVUF', t86: 'multi', c98: 'YJ', t98: 'dual-part', c06: 'YUHJ', t06: 'multi', rule: '98 专拆 齊上(Y)+齊下(J)；86/06 拆四码', ex: [['齊','yjf'],['劑','yjjh'],['濟','iyjg']] },
-    { tier: 'part', glyph: '齒', name: '繁体齿', c86: 'HWWB', t86: 'multi', c98: 'HB', t98: 'dual-part', c06: 'HB', t06: 'dual-part', rule: '98/06 拆 止(H)+齒下(B)；86 拆 HWWB', ex: [['齒','hbj'],['齡','hbwc']] },
-    { tier: 'part', glyph: '髟', name: '髟字头', c86: 'DE', t86: 'dual-part', c98: 'DE', t98: 'dual-part', c06: 'DCE', t06: 'multi', rule: '86/98 拆 镸(D)+彡(E)；06 拆 長上(D)+厶(C)+彡(E)', ex: [['髦','deeb'],['髮','dedc']] },
-    { tier: 'part', glyph: '光', name: '光字根', c86: 'IQ', t86: 'dual-part', c98: 'IGQ', t98: 'multi', c06: 'IGQ', t06: 'multi', rule: '86 拆 ⺌一(I)+儿(Q)；98/06 拆三码 ⺌+一+儿', ex: [['光','igqb'],['恍','nigq']] },
-    { tier: 'part', glyph: '及', name: '及字根', c86: 'EY', t86: 'dual-part', c98: 'BY', t98: 'dual-part', c06: 'BY', t06: 'dual-part', rule: '86 乃(E)+捺(Y)；98/06 乃移至 B 键拆 BY', ex: [['吸','kbyy'],['极','sbyy']] },
-    // 三、三版共同的经典双码偏旁
-    { tier: 'part', glyph: '鱼/魚', name: '简繁鱼旁', c86: 'QG/QO', t86: 'dual-part', c98: 'QG/QO', t98: 'dual-part', c06: 'QG/QO', t06: 'dual-part', rule: '三版 Q 键均为「无尾鱼」：简鱼补横 G，繁魚补 灬 O', ex: [['鱼','qgf'],['鲜','qguh'],['魚','qou'],['鮮','qouh']] },
-    { tier: 'part', glyph: '饣', name: '简体食旁', c86: 'QN', t86: 'dual-part', c98: 'QN', t98: 'dual-part', c06: 'QN', t06: 'dual-part', rule: '三版均拆 ⺈/勹(Q) + 乚(N)', ex: [['饭','qnrc'],['饮','qnqw']] },
-    { tier: 'part', glyph: '酉', name: '酉字旁', c86: 'SG', t86: 'dual-part', c98: 'SG', t98: 'dual-part', c06: 'SG', t06: 'dual-part', rule: '「西」单码 S，「酉」多一横拆 西(S)+一(G)', ex: [['酒','isgg'],['配','sgnn'],['酉','sgd']] },
-    { tier: 'part', glyph: '長', name: '繁体长', c86: 'DE', t86: 'dual-part', c98: 'DE', t98: 'dual-part', c06: 'DE', t06: 'dual-part', rule: '三版均拆 長上(D) + 𧘇(E)', ex: [['張','xdey'],['長','deu']] },
-    { tier: 'part', glyph: '且/具/骨', name: '缺底高频根', c86: 'EG/HW/ME', t86: 'dual-part', c98: 'EG/HW/ME', t98: 'dual-part', c06: 'EG/HW/ME', t06: 'dual-part', rule: '且=E+一(G)，具=具上(H)+八(W)，骨=骨头(M)+月(E)', ex: [['阻','begg'],['真','fhwu'],['滑','imeg']] },
-    { tier: 'part', glyph: '氏/民/比', name: '斜钩与双匕', c86: 'QA/NA/XX', t86: 'dual-part', c98: 'QA/NA/XX', t98: 'dual-part', c06: 'QA/NA/XX', t06: 'dual-part', rule: '氏=Q+斜钩(A)，民=N+斜钩(A)，比=匕(X)+匕(X)', ex: [['低','wqay'],['眠','hnan'],['批','rxxn']] }
+    { tier: 'core', glyph: '飠', name: '繁体食旁', c86: 'WYV', t86: 'multi', c98: 'WV', t98: 'dual-core', c06: 'WY', t06: 'dual-core', rule: '98 拆 飠(W)+艮(V)=WV；06 飠(W)+补点(Y)=WY；86 拆三码 人+丶+彐', ex: [['飯','wvrc'],['飲','wvqw'],['飽','wvqn'],['館','wvpn']] }
   ];
 
   function getDualInfo(ver, rid, dispKey) {
@@ -2586,6 +2511,7 @@
 
   function getSvg98Info(rid) {
     if (SVGS98[rid]) return SVGS98[rid];
+    if (EXT_98_INLINE_SVGS[rid]) return EXT_98_INLINE_SVGS[rid];
     const ref98 = EXT_98_SVG98_REF[rid];
     if (ref98 && SVGS98[ref98]) return SVGS98[ref98];
     const ref86 = EXT_98_SVG86_REF[rid];
@@ -3121,7 +3047,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=57`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=58`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -4784,7 +4710,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=57`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=58`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
@@ -5050,10 +4976,10 @@
     const rowOffsets = [15, 58, 138];
     const title = is98 ? '五笔字型 98 版全码元高清矢量字根图（286+23 扩展码元）' : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图（296 字根）' : '五笔字型 86 版完整字根高清矢量图');
     const subTitle = is98
-      ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（玫红补码/紫缺笔）· 右下角标「扩」为 23 个繁体/扩展码元 · Wubi Explorer 导出'
+      ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 23 个繁体/扩展码元 · Wubi Explorer 导出'
       : (is06
-        ? '五区二十五键完整字根与助记口诀 · 左上角标示双码字根 · 右下角标「扩」为 27 个扩展/繁体变体字根 · Wubi Explorer 导出'
-        : '五区二十五键完整字根与助记口诀 · 左上角标示双码字根（玫红补码/紫缺笔）· Wubi Explorer 高清无损导出');
+        ? '五区二十五键完整字根与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 27 个扩展/繁体变体字根 · Wubi Explorer 导出'
+        : '五区二十五键完整字根与助记口诀 · 左上角标示双码字根（犭/礻/衤）· Wubi Explorer 高清无损导出');
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
       `<rect width="${W}" height="${H}" fill="#ffffff"/>`,
@@ -5283,12 +5209,8 @@
         const cd = activeVer === '86' ? codes.c86 : (activeVer === '06' ? codes.c06 : codes.c98);
         return `<button type="button" class="dual-ex-link" data-chart-char="${esc(ch)}" title="查看「${esc(ch)}」三版详细拆解">${esc(ch)}${cd ? `<span>${esc(cd)}</span>` : ''}</button>`;
       }).join('');
-      const tierBadge = row.tier === 'core'
-        ? '<span class="dual-pill-badge core">补码双码</span>'
-        : '<span class="dual-pill-badge part">缺笔/变体</span>';
       return `<tr>
         <td><span class="dual-ref-glyph">${esc(row.glyph)}</span><div style="font-size:11px;color:var(--text-3);margin-top:2px;">${esc(row.name)}</div></td>
-        <td>${tierBadge}</td>
         ${renderCell(row.c86, row.t86, activeVer === '86')}
         ${renderCell(row.c98, row.t98, activeVer === '98')}
         ${renderCell(row.c06, row.t06, activeVer === '06')}
@@ -5299,20 +5221,19 @@
     box.innerHTML = `<div class="dual-ref-card">
       <div class="dual-ref-head">
         <div>
-          <h3>三版双码字根与单/双码切换全景速查表 <span class="dual-pill-badge core">核心补码 4 组</span> <span class="dual-pill-badge part">高频缺笔/切换 19 组</span></h3>
-          <div class="dual-ref-sub">核查 86 / 98 / 新世纪（06）全量字库整理：玫红为「字根图画整根但须补打第 2 码」核心双码，紫色为缺笔合形双码，绿色为该版升格为单码，点击例字直达三版拆解。</div>
+          <h3>三版双码字根速查表 <span class="dual-pill-badge core">共 4 组：犭 / 礻 / 衤 / 飠</span></h3>
+          <div class="dual-ref-sub">字根图画作完整偏旁，但五笔规范强制补打第 2 码的特殊双码字根；其余部件均按实际键位上的字根直接拼合，点击例字直达三版拆解。</div>
         </div>
       </div>
       <div class="dual-ref-scroll">
         <table class="dual-ref-table">
           <thead>
             <tr>
-              <th>部件</th>
-              <th>分类</th>
+              <th>双码字根</th>
               <th style="${activeVer === '86' ? 'color:var(--accent);' : ''}">86 版</th>
               <th style="${activeVer === '98' ? 'color:var(--accent);' : ''}">98 版</th>
               <th style="${activeVer === '06' ? 'color:var(--accent);' : ''}">新世纪(06)</th>
-              <th>拆法与版本演变说明</th>
+              <th>补码规则说明</th>
               <th>典型例字（点击拆解）</th>
             </tr>
           </thead>
