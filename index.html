@@ -451,8 +451,11 @@
   .ki-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   .ki-hint { font-size: 13px; color: var(--text-2); }
   .ki-roots { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ki-root-item { display: flex; flex-direction: column; align-items: center; padding: 7px 8px 6px; min-width: 84px; max-width: 118px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; transition: border-color .12s, background .12s; }
+  .ki-root-item { position: relative; display: flex; flex-direction: column; align-items: center; padding: 7px 8px 6px; min-width: 84px; max-width: 118px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; transition: border-color .12s, background .12s; }
   .ki-root-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .ki-root-item.is-ext-var { border-style: dashed; border-color: rgba(217, 119, 6, 0.55); }
+  .ki-root-item .ki-ext-tag { position: absolute; top: 3px; right: 3px; font-size: 9px; font-weight: 700; line-height: 1; padding: 2px 4px; border-radius: 999px; background: rgba(217, 119, 6, 0.14); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.35); pointer-events: none; }
+  [data-theme="dark"] .ki-root-item .ki-ext-tag { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
   .ki-root-item svg { width: 34px; height: 34px; color: var(--text); }
   .ki-root-item .ex { font-size: 11.5px; line-height: 1.45; color: var(--text-2); margin-top: 3px; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px 2px; }
   .ki-ex-ch { padding: 0 2px; border-radius: 4px; transition: background .1s, color .1s; }
@@ -460,6 +463,11 @@
 
   .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   @media (max-width: 960px) { .rev-grid { grid-template-columns: 1fr; } }
+  .rev-hint-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--accent-soft); border: 1px solid rgba(37, 99, 235, 0.25); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 10px; font-size: 13px; color: var(--text); }
+  .rev-hint-bar strong { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; }
+  .rev-hint-actions { display: flex; align-items: center; gap: 6px; }
+  .rev-guide-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .rev-guide-card p { margin: 0; font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
   .rev-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .rev-char { border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px; padding: 6px 11px; cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; color: var(--text); font-family: inherit; }
   .rev-char:hover { border-color: var(--accent); background: var(--accent-soft); }
@@ -545,6 +553,13 @@
   .p-root .p-txt.sm { font-size: 12px; font-weight: 700; font-family: var(--font-ui); }
   .p-root.spot-root { background: #e11d48; color: #fff !important; border-radius: 6px; transform: scale(1.18); z-index: 6; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.45); }
   .p-root .spot-num { position: absolute; top: -6px; right: -5px; background: #111; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; padding: 2px 3.5px; border-radius: 999px; }
+  .p-root .ext-tag { position: absolute; bottom: -1px; right: -1px; background: rgba(180, 83, 9, 0.9); color: #fff; font-size: 7.5px; font-weight: 800; line-height: 1; padding: 1px 2.5px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.72); pointer-events: none; letter-spacing: 0; }
+  .p-roots.c4 .p-root .ext-tag { font-size: 6.5px; padding: 0.5px 2px; }
+  .p-roots.c5 .p-root .ext-tag { font-size: 6px; padding: 0.5px 1.5px; bottom: -2px; right: -2px; }
+  .p-root.spot-root .ext-tag { background: rgba(17, 24, 39, 0.86); }
+  .ext-pill-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; line-height: 1.1; padding: 2px 7px; border-radius: 999px; background: rgba(217, 119, 6, 0.14); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.38); vertical-align: middle; }
+  [data-theme="dark"] .ext-pill-badge { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245, 158, 11, 0.48); }
+  .ext-legend-chip { display: inline-flex; align-items: center; justify-content: center; background: rgba(180, 83, 9, 0.9); color: #fff; font-size: 9px; font-weight: 800; line-height: 1; padding: 2px 4px; border-radius: 4px; }
 
   .p-mnemonic { font-size: 9.5px; line-height: 1.25; text-align: center; margin-top: 3px; padding-top: 3px; border-top: 1px dashed rgba(0,0,0,0.22); opacity: 0.85; }
   .p-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; margin-top: 4px; padding-top: 3px; border-top: 1px solid rgba(0, 0, 0, 0.16); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 13.5px; letter-spacing: 0.02em; }
@@ -572,8 +587,10 @@
   .chart-key-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
   .chart-key-hint { font-size: 11.5px; color: var(--text-2); margin-bottom: 8px; }
   .chart-svg-list { display: flex; flex-wrap: wrap; gap: 4px; }
-  .chart-svg-chip { width: 32px; height: 32px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .chart-svg-chip { position: relative; width: 32px; height: 32px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .chart-svg-chip:hover { border-color: var(--accent); }
+  .chart-svg-chip.is-ext-var { border-style: dashed; border-color: rgba(217, 119, 6, 0.55); }
+  .chart-svg-chip .ext-tag { position: absolute; bottom: -2px; right: -2px; background: rgba(180, 83, 9, 0.9); color: #fff; font-size: 7.5px; font-weight: 800; line-height: 1; padding: 1px 2.5px; border-radius: 3px; border: 1px solid var(--surface); pointer-events: none; }
   .chart-svg-chip svg { width: 26px; height: 26px; color: var(--text); }
 
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px); background: var(--text); color: var(--surface); padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 99; }
@@ -1117,7 +1134,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.54</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.55</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1138,7 +1155,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.54</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.55</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1176,7 +1193,7 @@
     <section class="search-card">
       <div class="search-row">
         <div class="search-input-wrap">
-          <input id="q" class="search-input" type="text" value="养万军车春卷美赢" placeholder="输入任意汉字、整段文字，或五笔编码（如 ugjj / gqe）反查…" autocomplete="off" spellcheck="false" />
+          <input id="q" class="search-input" type="text" value="养万军车春卷美赢" placeholder="输入任意汉字、整段文字，或 1–4 位五笔编码（a–y）反查…" autocomplete="off" spellcheck="false" />
         </div>
         <button id="hist-btn" class="btn-clear" type="button" title="展开/收起完整查询历史">历史 <span id="hist-count" class="hist-count">0</span> ▾</button>
         <button id="clear-btn" class="btn-clear" type="button">清空</button>
@@ -1203,10 +1220,12 @@
         <button class="chip" data-sample="凹">凹</button>
         <button class="chip" data-sample="垂">垂</button>
         <button class="chip" data-sample="养万我载垂凹建赢">三版差异全集</button>
-        <button class="chip" data-sample="ugjj">反查 ugjj</button>
+        <button id="chip-reverse" class="chip" type="button" title="进入五笔编码反查模式">反查</button>
       </div>
       <div id="recent-row" class="recent-row hidden"></div>
     </section>
+
+    <section id="reverse-panel" class="hidden" style="margin-bottom:16px;"></section>
 
     <section id="ribbon-wrap" class="ribbon-wrap hidden">
       <div class="ribbon-head">
@@ -1219,8 +1238,6 @@
       </div>
       <div id="ribbon" class="ribbon"></div>
     </section>
-
-    <section id="reverse-panel" class="hidden" style="margin-bottom:16px;"></section>
 
     <section id="detail-section">
       <div class="grid-main">
@@ -1301,6 +1318,7 @@
             <span><i style="background:#0ea5e9;"></i>3区 撇区 (31T–35Q)</span>
             <span><i style="background:#84cc16;"></i>4区 捺区 (41Y–45P)</span>
             <span><i style="background:#fb923c;"></i>5区 折区 (51N–55X)</span>
+            <span id="poster-legend-ext" class="hidden"><em class="ext-legend-chip" style="font-style:normal;">扩</em>扩展/繁体变体字根（27个，非官方简体表主根）</span>
           </div>
         </div>
       </div>
@@ -1544,10 +1562,10 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.54';
-  const DATA_URL = './wubi-core.json?v=54';
+  const APP_VERSION = 'v1.55';
+  const DATA_URL = './wubi-core.json?v=55';
   const DATA_BYTES = 1117524;
-  const DICT_URL = './wubi-core-dict.json?v=54';
+  const DICT_URL = './wubi-core-dict.json?v=55';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2118,6 +2136,37 @@
     C: { zone: 5, pos: '54', name98: '又', hint98: '又巴牛厶马失蹄', name86: '又', name06: '又', hint06: '又巴甬矣马失蹄' },
     X: { zone: 5, pos: '55', name98: '幺', hint98: '幺母贯头弓和匕', name86: '纟', name06: '幺', hint06: '幺母绞丝弓三匕' },
     Z: { zone: 0, pos: '--', name98: '万能', hint98: '学习查询键（代替未知键）', name86: '万能', name06: '万能', hint06: '学习查询键（代替未知键）' }
+  };
+
+  // 新世纪（06）开源全量字库收录的扩展/繁体变体字根（共 27 个，非王永民简体官方字根表主根）
+  const EXT_VARIANT_06_MAP = {
+    'U+E020': '繁体「亞」字根变体',
+    'U+E08A': '繁体「斉/濟」下部变体',
+    'U+E08D': '繁体「肅/淵」片爿变体',
+    'U+E0AB': '繁体「車」字根变体',
+    'U+E0AF': '繁体「婁」中部变体',
+    'U+E0BD': '繁体「貝」字根变体',
+    'U+E0C4': '「凹/兕」细分折框变体',
+    'U+E116': '繁体「飠」食旁变体',
+    'U+E123': '繁体「釒」金旁变体',
+    'U+E1D6': '「乁/亪」罕用笔画变体',
+    'U+E162': '繁体「門」字根变体',
+    'U+E17E': '「眔/鳏」下部细分变体',
+    'U+E183': '「鞉」字罕用细分变体',
+    'U+E190': '繁体「鬯/滷」字根变体',
+    'U+E1BE': '繁体「韋」字根变体',
+    'U+E1CD': '繁体「與/舉」偏旁变体',
+    'U+E1DB': '繁体「吳/卐」异体变体',
+    'U+E1C9': '「巛/巜」罕用折笔变体',
+    'U+E1C6': '「凹/兕」罕用折笔变体',
+    'U+E1D8': '罕用复合折笔变体',
+    'U+E1EC': '繁体「齒」字根变体',
+    'U+E1E0': '繁体「兪」字根变体',
+    'U+E215': '繁体「馬」字根变体',
+    'U+E222': '繁体「糹」绞丝旁变体',
+    'U+E228': '繁体「黽」字根变体',
+    'U+E22C': '繁体「龜」字根变体',
+    'U+E22D': '「毌/毐」罕用字根变体'
   };
 
   const ZONE_NAMES = { 1: '横区', 2: '竖区', 3: '撇区', 4: '捺区', 5: '折区' };
@@ -2820,7 +2869,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=54`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=55`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -4061,9 +4110,14 @@
         const ex = ROOT_EX_06[rid] || '';
         const mainCh = ROOT_MAIN_06[rid] || '';
         const batch = buildBatch(mainCh, ex);
-        const rootCls = mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root';
+        const extNote = EXT_VARIANT_06_MAP[rid] || '';
+        const rootCls = (mainCh && KEYNAME_SET.has(mainCh) ? 'cls-keyname' : 'cls-root') + (extNote ? ' is-ext-var' : '');
         const metaAttrs = mainCh ? '' : `data-ph-ver="06" data-ph-rid="${esc(rid)}" data-ph-key="${k}" data-ph-ex="${esc(ex)}"`;
-        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="点击导入输入框：${esc(batch)}">
+        const tipText = extNote
+          ? `【扩展变体】${extNote}（开源全量字库收录，非王永民简体官方表主根）· 点击导入：${batch}`
+          : `点击导入输入框：${batch}`;
+        return `<div class="ki-root-item ${rootCls}" ${batch ? `data-pick-batch="${esc(batch)}"` : ''} ${metaAttrs} title="${esc(tipText)}">
+          ${extNote ? '<span class="ki-ext-tag">扩展变体</span>' : ''}
           ${svgForRoot86(rid, k)}
           <div class="ex">${renderExSpans(ex, batch, metaAttrs, rid)}</div>
         </div>`;
@@ -4141,20 +4195,53 @@
     upgradeMissingGlyphNodes(el, '.ki-ex-ch[data-glyph-char]', 'ex-glyph-svg', UI_FONT_FAM);
   }
 
-  function renderReverse(codeRaw) {
+  function renderReverseGuide() {
+    const panel = document.getElementById('reverse-panel');
+    panel.classList.remove('hidden');
+    panel.innerHTML = `
+      <div class="card rev-guide-card">
+        <div>
+          <div class="ver-title-wrap" style="margin-bottom:4px;">
+            <span class="ver-pill v98">编码反查</span>
+            <strong>直接键入 1–4 位五笔字母（a–y）即可实时反查 98 / 86 / 新世纪三版汉字</strong>
+          </div>
+          <p>也可以在已有汉字后直接续打英文字母（如在中文后输入编码），下方会自动弹出反查提示。</p>
+        </div>
+        <button type="button" class="copy-mini" id="rev-guide-close">收起</button>
+      </div>
+    `;
+    const closeBtn = document.getElementById('rev-guide-close');
+    if (closeBtn) closeBtn.onclick = () => panel.classList.add('hidden');
+  }
+
+  function renderReverse(codeRaw, opts = {}) {
     ensureReverse();
+    const inlineHint = Boolean(opts && opts.inlineHint);
     const code = codeRaw.toLowerCase().replace(/[^a-y]/g, '').slice(0, 4);
     const m98 = REV98[code] || [], m86 = REV86[code] || [], m06 = REV06[code] || [];
     const panel = document.getElementById('reverse-panel');
     panel.classList.remove('hidden');
-    document.getElementById('detail-section').classList.add('hidden');
-    document.getElementById('ribbon-wrap').classList.add('hidden');
+    if (!inlineHint) {
+      document.getElementById('detail-section').classList.add('hidden');
+      document.getElementById('ribbon-wrap').classList.add('hidden');
+    }
 
     const renderList = (arr) => arr.length
-      ? `<div class="rev-list">${arr.map(([ch, c]) => `<button type="button" class="rev-char" data-pick-char="${esc(ch)}"><span class="big">${esc(ch)}</span><span class="sm">${c.toUpperCase()}</span></button>`).join('')}</div>`
+      ? `<div class="rev-list">${arr.map(([ch, c]) => `<button type="button" class="rev-char" data-pick-char="${esc(ch)}"><span class="big" data-glyph-char="${esc(ch)}">${esc(ch)}</span><span class="sm">${c.toUpperCase()}</span></button>`).join('')}</div>`
       : '<div style="color:var(--text-3);font-size:13px;margin-top:8px;">无匹配汉字</div>';
 
+    const hintBarHtml = inlineHint ? `
+      <div class="rev-hint-bar">
+        <span>检测到末尾五笔编码 <strong>${code.toUpperCase()}</strong> — 自动弹出三版反查提示（点击候选字替换末尾编码并查看拆解）</span>
+        <div class="rev-hint-actions">
+          <button type="button" class="copy-mini" id="rev-only-btn">仅反查 ${code.toUpperCase()}</button>
+          <button type="button" class="copy-mini" id="rev-dismiss-btn">收起</button>
+        </div>
+      </div>
+    ` : '';
+
     panel.innerHTML = `
+      ${hintBarHtml}
       <div class="rev-grid">
         <div class="card">
           <div class="ver-title-wrap"><span class="ver-pill v98">98 版反查</span><strong>${code.toUpperCase()}</strong><span style="color:var(--text-3);font-size:12px;">（匹配 ${m98.length}${m98.length>=40?'+':''} 字，点击查看拆解）</span></div>
@@ -4170,10 +4257,38 @@
         </div>
       </div>
     `;
+    const onlyBtn = document.getElementById('rev-only-btn');
+    if (onlyBtn) {
+      onlyBtn.onclick = () => {
+        const inp = document.getElementById('q');
+        inp.value = code;
+        recordHistory(code);
+        handleInput();
+      };
+    }
+    const dismissBtn = document.getElementById('rev-dismiss-btn');
+    if (dismissBtn) {
+      dismissBtn.onclick = () => panel.classList.add('hidden');
+    }
     panel.querySelectorAll('[data-pick-char]').forEach(btn => {
-      btn.onclick = () => { document.getElementById('q').value = btn.dataset.pickChar; handleInput(); };
+      btn.onclick = () => {
+        const picked = btn.dataset.pickChar;
+        const inp = document.getElementById('q');
+        if (inlineHint) {
+          inp.value = inp.value.replace(/\s*[a-yA-Y]{1,4}\s*$/, '') + picked;
+          state.selectedChar = picked;
+          recordHistory(inp.value);
+          handleInput();
+        } else {
+          inp.value = picked;
+          state.selectedChar = picked;
+          recordHistory(picked);
+          handleInput();
+        }
+      };
     });
     ensureDynExtFontsForChars([...m98.map(x => x[0]), ...m86.map(x => x[0]), ...m06.map(x => x[0])], UI_FONT_FAM);
+    upgradeMissingGlyphNodes(panel, '.rev-char .big[data-glyph-char]', 'hist-glyph-svg', UI_FONT_FAM);
   }
 
   function renderRibbon() {
@@ -4298,7 +4413,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=54`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=55`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
@@ -4342,7 +4457,14 @@
       state.chars = ['养']; renderDetail('养'); return;
     }
     if (/^[a-yA-Y]{1,4}$/.test(val)) { renderReverse(val); return; }
-    document.getElementById('reverse-panel').classList.add('hidden');
+    const tailCodeMatch = !isComposing
+      ? val.match(/(?:^|[\s\u2E80-\u9FFF\uF900-\uFAFF\u{20000}-\u{323AF}])([a-yA-Y]{1,4})$/u)
+      : null;
+    if (tailCodeMatch) {
+      renderReverse(tailCodeMatch[1], { inlineHint: true });
+    } else {
+      document.getElementById('reverse-panel').classList.add('hidden');
+    }
     document.getElementById('detail-section').classList.remove('hidden');
     const chars = extractChars(val);
     if (!chars.length) { document.getElementById('ribbon-wrap').classList.add('hidden'); return; }
@@ -4394,8 +4516,10 @@
     document.getElementById('poster-subtitle').textContent = is98
       ? '完整收录 286 个 98 版矢量码元 · 任意放大不模糊 · ⌘+滚轮/双指缩放 · 拖拽平移 · 点击码元看例字'
       : (is06
-        ? '完整收录 296 个新世纪（06）版矢量字根 · 任意放大不模糊 · ⌘+滚轮/双指缩放 · 拖拽平移 · 点击字根看例字'
+        ? '完整收录 296 个新世纪（06）版矢量字根（底角标「扩」为 27 个扩展/繁体变体字根）· ⌘+滚轮/双指缩放 · 点击字根看例字'
         : '完整 86 版五区二十五键标准字根表 · 支持无极缩放、拖拽平移 · 点击任意字根看 86 版同根例字');
+    const extLegendEl = document.getElementById('poster-legend-ext');
+    if (extLegendEl) extLegendEl.classList.toggle('hidden', !is06);
 
     const q = (state.posterSpotQuery || '').trim();
     document.getElementById('poster-find-clear').classList.toggle('hidden', !q);
@@ -4475,9 +4599,11 @@
           rootsHtml = rids.map(rid => {
             const ex = ROOT_EX_06[rid] || '';
             const spotNum = spotRootMap[rid] || '';
-            const tip = `${m.pos} ${k}（${m.name06 || m.name98}）${ex ? ' · 例字：' + ex : ''}`;
-            return `<div class="p-root ${spotNum ? 'spot-root' : ''}" data-ver="06" data-proot="${esc(rid)}" data-pkey="${k}" title="${esc(tip)}">
+            const extNote = EXT_VARIANT_06_MAP[rid] || '';
+            const tip = `${m.pos} ${k}（${m.name06 || m.name98}）${extNote ? ' · 【扩展变体】' + extNote : ''}${ex ? ' · 例字：' + ex : ''}`;
+            return `<div class="p-root ${spotNum ? 'spot-root' : ''} ${extNote ? 'is-ext-var' : ''}" data-ver="06" data-proot="${esc(rid)}" data-pkey="${k}" title="${esc(tip)}">
               ${spotNum ? `<span class="spot-num">${spotNum}</span>` : ''}
+              ${extNote ? '<span class="ext-tag">扩</span>' : ''}
               ${svgForRoot86(rid, k)}
             </div>`;
           }).join('');
@@ -4536,11 +4662,14 @@
     const tileW = 148, tileH = 248, gap = 10, startY = 124;
     const rowOffsets = [15, 58, 138];
     const title = is98 ? '五笔字型 98 版全码元高清矢量字根图（286 码元）' : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图（296 字根）' : '五笔字型 86 版完整字根高清矢量图');
+    const subTitle = is06
+      ? '五区二十五键完整字根与助记口诀 · 底角标「扩」为 27 个扩展/繁体变体字根（非官方简体表主根）· Wubi Explorer 高清无损导出'
+      : '五区二十五键完整字根与助记口诀 · Wubi Explorer 高清无损导出';
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
       `<rect width="${W}" height="${H}" fill="#ffffff"/>`,
       `<text x="${W/2}" y="58" text-anchor="middle" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="34" font-weight="800" fill="#111827">${esc(title)}</text>`,
-      `<text x="${W/2}" y="92" text-anchor="middle" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="16" fill="#4b5563">五区二十五键完整字根与助记口诀 · Wubi Explorer 高清无损导出</text>`
+      `<text x="${W/2}" y="92" text-anchor="middle" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="16" fill="#4b5563">${esc(subTitle)}</text>`
     ];
     POSTER_ROWS.forEach((row, rIdx) => {
       const y = startY + rIdx * (tileH + 14);
@@ -4569,6 +4698,10 @@
               const [tr, d] = info;
               const s = gSize / 152;
               parts.push(`<g transform="translate(${gx.toFixed(1)},${gy.toFixed(1)}) scale(${s.toFixed(4)})"><g fill="${fg}" ${tr ? `transform="${esc(tr)}"` : ''}><path d="${esc(d)}"/></g></g>`);
+            }
+            if (is06 && EXT_VARIANT_06_MAP[rid]) {
+              const bx = gx + gSize - 8.5, by = gy + gSize - 8.5;
+              parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="9" height="9" rx="2" fill="#b45309" stroke="#ffffff" stroke-width="0.8"/><text x="${(bx + 4.5).toFixed(1)}" y="${(by + 7.1).toFixed(1)}" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="6.8" font-weight="800" fill="#ffffff">扩</text>`);
             }
           });
         } else {
@@ -4663,17 +4796,20 @@
     const verPillLbl = is98 ? '98 版' : (is06 ? '新世纪版' : '86 版');
     const keyNameLbl = is98 ? m.name98 : (is06 ? (m.name06 || m.name98) : m.name86);
     const hintLbl = is98 ? '98 口诀：' + esc(m.hint98) : (is06 ? '新世纪口诀：' + esc(m.hint06 || '') : '86 口诀：' + esc(h86));
+    const extNote = is06 ? (EXT_VARIANT_06_MAP[sel.rid] || '') : '';
 
     bar.innerHTML = `
       <div class="pdb-left">
         <div class="pdb-svg">${glyphHtml}</div>
         <div>
-          <div style="font-weight:700;font-size:14px;">
-            <span class="ver-pill ${verPillCls}" style="margin-right:6px;">${verPillLbl}</span>
-            <span class="keycap ${zoneClass(sel.key)}" style="width:24px;height:24px;font-size:12px;margin-right:6px;">${sel.key}</span>
-            ${m.pos} ${ZONE_NAMES[m.zone]} · 键名「${keyNameLbl}」
+          <div style="font-weight:700;font-size:14px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span class="ver-pill ${verPillCls}">${verPillLbl}</span>
+            <span class="keycap ${zoneClass(sel.key)}" style="width:24px;height:24px;font-size:12px;">${sel.key}</span>
+            <span>${m.pos} ${ZONE_NAMES[m.zone]} · 键名「${keyNameLbl}」</span>
+            ${extNote ? '<span class="ext-pill-badge">扩展变体</span>' : ''}
           </div>
           <div style="font-size:12px;color:var(--text-2);margin-top:2px;">${hintLbl}</div>
+          ${extNote ? `<div style="font-size:11.5px;color:#b45309;margin-top:2px;">扩展变体说明：${esc(extNote)}（开源全量字库收录，非王永民简体官方字根表主根）</div>` : ''}
         </div>
         <div class="pdb-examples">${exBtns}</div>
       </div>
@@ -4756,7 +4892,9 @@
           svgsHtml = `<div class="chart-svg-list">${rids.map(rid => {
             const ex = ROOT_EX_06[rid] || '';
             const firstCh = ex ? Array.from(ex)[0] : '';
-            return `<div class="chart-svg-chip" ${firstCh ? `data-chart-char="${esc(firstCh)}"` : ''} title="${esc(ex ? '例字：' + ex : rid)}">${svgForRoot86(rid, k)}</div>`;
+            const extNote = EXT_VARIANT_06_MAP[rid] || '';
+            const tip = `${extNote ? '【扩展变体】' + extNote + ' · ' : ''}${ex ? '例字：' + ex : rid}`;
+            return `<div class="chart-svg-chip ${extNote ? 'is-ext-var' : ''}" ${firstCh ? `data-chart-char="${esc(firstCh)}"` : ''} title="${esc(tip)}">${extNote ? '<span class="ext-tag">扩</span>' : ''}${svgForRoot86(rid, k)}</div>`;
           }).join('')}</div>`;
         } else {
           svgsHtml = `<div style="font-size:13px;color:var(--text);font-weight:500;">${esc(hint)}</div>`;
@@ -5779,6 +5917,16 @@
       handleInput();
     };
   });
+  const chipReverse = document.getElementById('chip-reverse');
+  if (chipReverse) {
+    chipReverse.onclick = () => {
+      qInput.value = '';
+      state.selectedChar = '';
+      setHistOpen(false);
+      renderReverseGuide();
+      qInput.focus();
+    };
+  }
   loadHistory();
   document.getElementById('kb-mode-98').onclick = () => { state.kbVersion = '98'; updateKbToggleUI(); renderKeyboard(); };
   document.getElementById('kb-mode-86').onclick = () => { state.kbVersion = '86'; updateKbToggleUI(); renderKeyboard(); };
