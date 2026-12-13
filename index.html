@@ -40,6 +40,10 @@
     --cat-root: #0d9488; --cat-root-bg: rgba(13, 148, 136, 0.11); --cat-root-bd: rgba(13, 148, 136, 0.34);
     --order-diff-98: #0284c7; --order-diff-98-bg: rgba(2, 132, 199, 0.11); --order-diff-98-bd: rgba(2, 132, 199, 0.34);
     --order-diff-86: #db2777; --order-diff-86-bg: rgba(219, 39, 119, 0.11); --order-diff-86-bd: rgba(219, 39, 119, 0.34);
+    --font-cjk-user: "WubiUserExt0", "WubiUserExt1", "WubiUserExt2", "WubiUserExt3", "WubiUserExt4", "WubiUserExt5";
+    --font-cjk-ext: "Plangothic P1", "Plangothic P2", "PlangothicP1", "PlangothicP2", "Jigmo", "Jigmo2", "Jigmo3", "TH-Tshyn-P0", "TH-Tshyn-P1", "TH-Tshyn-P2", "HanaMinA", "HanaMinB", "BabelStone Han", "SimSun-ExtB", "SimSun-ExtG";
+    --font-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "SF Pro Text", "Microsoft YaHei", var(--font-cjk-user), var(--font-cjk-ext), sans-serif;
+    --font-hero: "PingFang SC", "Songti SC", "Hiragino Sans GB", var(--font-cjk-user), var(--font-cjk-ext), serif;
   }
   [data-theme="dark"] {
     --bg: #111214;
@@ -75,7 +79,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "SF Pro Text", "Microsoft YaHei", sans-serif;
+    font-family: var(--font-ui);
     font-size: 14px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -118,6 +122,40 @@
   }
   .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
   .icon-btn.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .font-pop-wrap { position: relative; display: inline-flex; }
+  .font-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); display: inline-block; flex-shrink: 0; }
+  .font-dot.ok { background: var(--same); }
+  .font-dot.partial { background: var(--diff); }
+  .font-pop {
+    position: absolute; top: calc(100% + 8px); right: 0; width: min(350px, calc(100vw - 28px)); z-index: 60;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px;
+    box-shadow: var(--shadow-md); padding: 14px; text-align: left;
+  }
+  .font-pop.hidden { display: none; }
+  .font-pop-title { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .font-pop-desc { font-size: 12px; color: var(--text-3); line-height: 1.5; margin-bottom: 10px; }
+  .font-status-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .font-status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; padding: 6px 9px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); }
+  .font-status-sample { font-size: 16px; margin-right: 4px; color: var(--text); }
+  .font-pill { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .font-pill.ok { background: var(--same-bg); color: var(--same); }
+  .font-pill.miss { background: var(--diff-bg); color: var(--diff); }
+  .font-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .font-btn-primary {
+    flex: 1; border: 0; background: var(--accent); color: #fff; border-radius: 9px;
+    padding: 7px 12px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    text-align: center; white-space: nowrap;
+  }
+  .font-btn-primary:hover { filter: brightness(1.06); }
+  .font-btn-ghost {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+    border-radius: 9px; padding: 6px 10px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap;
+  }
+  .font-btn-ghost:hover { border-color: #e11d48; color: #e11d48; }
+  .font-file-list { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 11.5px; color: var(--text-2); display: flex; flex-direction: column; gap: 4px; }
+  .font-file-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .font-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+  .font-msg { margin-top: 7px; font-size: 11.5px; color: var(--accent); line-height: 1.4; }
 
   .search-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
   .search-row { position: relative; display: flex; align-items: center; gap: 8px; }
@@ -209,7 +247,7 @@
   .tianzige::before, .tianzige::after { content: ""; position: absolute; pointer-events: none; }
   .tianzige::before { inset: 0; background: linear-gradient(to right, transparent calc(50% - 0.5px), var(--border) 50%, transparent calc(50% + 0.5px)), linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--border) 50%, transparent calc(50% + 0.5px)); }
   .tianzige::after { inset: 0; background: linear-gradient(45deg, transparent calc(50% - 0.5px), var(--border) 50%, transparent calc(50% + 0.5px)), linear-gradient(-45deg, transparent calc(50% - 0.5px), var(--border) 50%, transparent calc(50% + 0.5px)); opacity: 0.45; }
-  .tianzige .glyph { position: relative; z-index: 1; font-size: 96px; line-height: 1; font-weight: 400; font-family: "PingFang SC", "Songti SC", "Hiragino Sans GB", serif; user-select: all; display: flex; align-items: center; justify-content: center; }
+  .tianzige .glyph { position: relative; z-index: 1; font-size: 96px; line-height: 1; font-weight: 400; font-family: var(--font-hero); user-select: all; display: flex; align-items: center; justify-content: center; }
   .tianzige .glyph .hero-glyph-svg { width: 118px; height: 118px; display: block; color: currentColor; }
   .tianzige .glyph.is-root-ph svg { width: 108px; height: 108px; display: block; color: currentColor; }
   .tianzige .glyph.cls-keyname { color: var(--cat-keyname); }
@@ -337,16 +375,14 @@
   .root-box .key-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 800; padding: 1px 6px; border-radius: 5px; }
   .root-svg-wrap { width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; color: var(--text); }
   .root-svg-wrap svg { width: 50px; height: 50px; display: block; }
-  .root-text-glyph { font-size: 34px; line-height: 1.1; height: 48px; display: flex; align-items: center; justify-content: center; font-family: "PingFang SC", "Songti SC", serif; }
+  .root-text-glyph { font-size: 34px; line-height: 1.1; height: 48px; display: flex; align-items: center; justify-content: center; font-family: var(--font-hero); }
   .root-text-glyph.recog { font-size: 13px; font-weight: 600; text-align: center; padding: 0 4px; font-family: inherit; }
-  .root-caption { font-size: 11px; color: var(--text-3); text-align: center; line-height: 1.3; word-break: keep-all; }
-  .fallback-note { font-size: 12.5px; color: var(--text-2); background: var(--surface-2); border: 1px dashed var(--border-strong); border-radius: 10px; padding: 10px 12px; margin-top: 6px; }
   .homocode-strip { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
   .hc-label { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--text-3); padding: 4px 0; white-space: nowrap; flex-shrink: 0; }
   .hc-label code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 700; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); }
   .hc-label.v98 code { color: var(--accent); border-color: rgba(0, 113, 227, 0.25); background: rgba(0, 113, 227, 0.06); }
-  .hc-list { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex: 1 1 200px; min-width: 0; }
-  .hc-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 16px; font-family: "PingFang SC", "Hiragino Sans GB", "Songti SC", sans-serif; line-height: 1; cursor: pointer; transition: transform .12s, border-color .12s, background .12s; }
+  .hc-list { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex: 1; min-width: 0; }
+  .hc-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 16px; font-family: var(--font-ui); line-height: 1; cursor: pointer; transition: transform .12s, border-color .12s, background .12s; }
   .hc-chip:hover { transform: translateY(-1px); border-color: var(--accent); background: var(--surface-hover); }
   .hc-chip.hc-hidden { display: none; }
   .hc-glyph-svg { width: 18px; height: 18px; display: block; }
@@ -487,7 +523,7 @@
   .p-roots.c5 .p-root { height: 19px; }
   .p-root:hover { background: rgba(255, 255, 255, 0.55); transform: scale(1.22); z-index: 5; }
   .p-root svg { width: 26px; height: 26px; display: block; }
-  .p-root .p-txt { font-size: 21px; line-height: 1; font-weight: 600; font-family: "PingFang SC", "Songti SC", "Hiragino Sans GB", serif; }
+  .p-root .p-txt { font-size: 21px; line-height: 1; font-weight: 600; font-family: var(--font-hero); }
   .p-roots.c4 .p-root svg { width: 21px; height: 21px; }
   .p-roots.c4 .p-root .p-txt { font-size: 17px; }
   .p-roots.c5 .p-root svg { width: 17px; height: 17px; }
@@ -1088,7 +1124,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.38</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.42</span></h1>
         <div class="sub">98 版矢量码元拆解（286 全码元） · 86 版对照 · 99,063 字离线全库（含扩展 A–H）</div>
       </div>
     </div>
@@ -1099,6 +1135,24 @@
         <button id="tab-chart" type="button">98/86 口诀表</button>
         <button id="tab-learn" type="button">五笔知识学习</button>
         <button id="tab-game" type="button">游戏练习</button>
+      </div>
+      <div class="font-pop-wrap">
+        <button id="font-btn" class="icon-btn" type="button" title="生僻字字体回退状态与本地字体导入（支持遍黑体 / Jigmo 等）"><span id="font-dot" class="font-dot"></span>字体</button>
+        <div id="font-pop" class="font-pop hidden">
+          <div class="font-pop-title">
+            <span>生僻字字体回退</span>
+            <button id="font-pop-close" class="copy-mini" type="button">关闭</button>
+          </div>
+          <div class="font-pop-desc">已自动优先回退本机安装的 <strong>Plangothic（遍黑体）</strong>、Jigmo、天珩、花园明朝等超大字集字体。若 Safari / App 隐私策略屏蔽了系统已装字体，可在下方直接导入本地 TTF/OTF（仅存本机浏览器缓存，永久离线生效）。</div>
+          <div id="font-status-list" class="font-status-list"></div>
+          <div class="font-actions">
+            <button id="font-import-btn" class="font-btn-primary" type="button">导入本地字体（可多选 P1/P2）</button>
+            <button id="font-clear-btn" class="font-btn-ghost hidden" type="button">清除</button>
+          </div>
+          <input id="font-file-input" type="file" accept=".ttf,.otf,.woff2,.woff,.ttc" multiple hidden />
+          <div id="font-file-list" class="font-file-list hidden"></div>
+          <div id="font-msg" class="font-msg hidden"></div>
+        </div>
       </div>
       <button id="theme-btn" class="icon-btn" type="button" title="切换深浅色主题">深色</button>
     </div>
@@ -1464,10 +1518,10 @@
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.41';
-  const DATA_URL = './wubi-core.json?v=41';
+  const APP_VERSION = 'v1.42';
+  const DATA_URL = './wubi-core.json?v=42';
   const DATA_BYTES = 921270;
-  const DICT_URL = './wubi-core-dict.json?v=41';
+  const DICT_URL = './wubi-core-dict.json?v=42';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const verEl = document.getElementById('app-ver');
@@ -2164,7 +2218,7 @@
       return `<svg viewBox="0 0 152 152" aria-hidden="true"><g fill="currentColor" ${tr ? `transform="${esc(tr)}"` : ''}><path d="${esc(d)}"/></g></svg>`;
     }
     const fg = FALLBACK_GLYPHS_98[rid];
-    if (fg) return `<span style="font-size:34px;line-height:1;font-family:'PingFang SC','Songti SC',serif;">${esc(fg)}</span>`;
+    if (fg) return `<span style="font-size:34px;line-height:1;font-family:var(--font-hero);">${esc(fg)}</span>`;
     if (key) return `<span class="root-text-glyph recog" style="font-size:14px;">${esc(key)} 键码元</span>`;
     return '';
   }
@@ -2357,8 +2411,10 @@
   /* =========================================================
      MISSING-GLYPH / LASTRESORT DETECTOR & VECTOR GLYPH FALLBACK
      ========================================================= */
-  const HERO_FONT_FAM = '"PingFang SC", "Songti SC", "Hiragino Sans GB", serif';
-  const UI_FONT_FAM = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "SF Pro Text", "Microsoft YaHei", sans-serif';
+  const USER_EXT_FONT_SLOTS = ['WubiUserExt0', 'WubiUserExt1', 'WubiUserExt2', 'WubiUserExt3', 'WubiUserExt4', 'WubiUserExt5'];
+  const CJK_EXT_FONT_LIST = '"WubiUserExt0", "WubiUserExt1", "WubiUserExt2", "WubiUserExt3", "WubiUserExt4", "WubiUserExt5", "Plangothic P1", "Plangothic P2", "PlangothicP1", "PlangothicP2", "Jigmo", "Jigmo2", "Jigmo3", "TH-Tshyn-P0", "TH-Tshyn-P1", "TH-Tshyn-P2", "HanaMinA", "HanaMinB", "BabelStone Han", "SimSun-ExtB", "SimSun-ExtG"';
+  const HERO_FONT_FAM = `"PingFang SC", "Songti SC", "Hiragino Sans GB", ${CJK_EXT_FONT_LIST}, serif`;
+  const UI_FONT_FAM = `-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "SF Pro Text", "Microsoft YaHei", ${CJK_EXT_FONT_LIST}, sans-serif`;
   let glyphTestCtx = null;
   const GLYPH_MISSING_CACHE = Object.create(null);
   const GLYPH_SENTINEL_CACHE = Object.create(null);
@@ -2550,7 +2606,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=41`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=42`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -3693,7 +3749,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=41`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=42`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
@@ -3908,7 +3964,7 @@
       const entry = (KEY_ROOTS_86[sel.key] || [])[sel.idx];
       const disp = entry ? entry[0] : '';
       const aliases = entry ? entry[1] : [];
-      glyphHtml = `<span style="font-size:${Array.from(disp).length > 1 ? '16px' : '28px'};font-weight:700;font-family:'PingFang SC','Songti SC',serif;">${esc(disp)}</span>`;
+      glyphHtml = `<span style="font-size:${Array.from(disp).length > 1 ? '16px' : '28px'};font-weight:700;font-family:var(--font-hero);">${esc(disp)}</span>`;
       exChars = examplesFor86Root(sel.key, aliases);
     }
 
@@ -7925,6 +7981,226 @@
     });
   }
 
+  /* =========================================================
+     EXTENDED CJK FONT FALLBACK & LOCAL FONTFACE LOADER
+     ========================================================= */
+  const EXT_FONT_DB_NAME = 'wubi-explorer-fonts-v1';
+  const EXT_FONT_STORE = 'fonts';
+  const loadedUserFaces = [];
+  let loadedUserFontMeta = [];
+
+  function clearGlyphDetectionCache() {
+    for (const k in GLYPH_MISSING_CACHE) delete GLYPH_MISSING_CACHE[k];
+    for (const k in GLYPH_SENTINEL_CACHE) delete GLYPH_SENTINEL_CACHE[k];
+  }
+
+  function openExtFontDb() {
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === 'undefined') { reject(new Error('no-idb')); return; }
+      const req = indexedDB.open(EXT_FONT_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(EXT_FONT_STORE)) {
+          db.createObjectStore(EXT_FONT_STORE, { keyPath: 'slot' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('idb-error'));
+    });
+  }
+
+  async function idbGetAllExtFonts() {
+    const db = await openExtFontDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(EXT_FONT_STORE, 'readonly');
+      const req = tx.objectStore(EXT_FONT_STORE).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function idbPutExtFonts(records) {
+    const db = await openExtFontDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(EXT_FONT_STORE, 'readwrite');
+      const store = tx.objectStore(EXT_FONT_STORE);
+      store.clear();
+      for (const rec of records) store.put(rec);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function registerUserExtFonts(records) {
+    if (typeof FontFace === 'undefined' || !document.fonts) return 0;
+    while (loadedUserFaces.length) {
+      try { document.fonts.delete(loadedUserFaces.pop()); } catch (_) {}
+    }
+    const meta = [];
+    for (let i = 0; i < records.length && i < USER_EXT_FONT_SLOTS.length; i++) {
+      const rec = records[i];
+      const slot = USER_EXT_FONT_SLOTS[i];
+      try {
+        const buf = rec.buffer instanceof ArrayBuffer ? rec.buffer : (rec.buffer && rec.buffer.buffer ? rec.buffer.buffer : null);
+        if (!buf) continue;
+        const face = new FontFace(slot, buf);
+        await face.load();
+        document.fonts.add(face);
+        loadedUserFaces.push(face);
+        meta.push({ slot, name: rec.name || slot, size: rec.size || buf.byteLength });
+      } catch (_) {}
+    }
+    loadedUserFontMeta = meta;
+    clearGlyphDetectionCache();
+    return meta.length;
+  }
+
+  function refreshUiAfterFontChange() {
+    clearGlyphDetectionCache();
+    updateExtFontUi();
+    if (state.chars.length) renderRibbon();
+    if (state.selectedChar) renderDetail(state.selectedChar);
+    if (state.activeTab === 'poster') renderPoster();
+  }
+
+  function setExtFontMsg(text, isErr) {
+    const el = document.getElementById('font-msg');
+    if (!el) return;
+    if (!text) { el.classList.add('hidden'); el.textContent = ''; return; }
+    el.textContent = text;
+    el.style.color = isErr ? '#e11d48' : 'var(--accent)';
+    el.classList.remove('hidden');
+  }
+
+  function updateExtFontUi() {
+    const hasExtB = !isFontGlyphMissing('\u{2067F}', UI_FONT_FAM);
+    const hasExtG = !isFontGlyphMissing('\u{30000}', UI_FONT_FAM);
+    const dot = document.getElementById('font-dot');
+    const btn = document.getElementById('font-btn');
+    if (dot) {
+      dot.classList.remove('ok', 'partial');
+      if (hasExtB && hasExtG) dot.classList.add('ok');
+      else if (hasExtB || hasExtG) dot.classList.add('partial');
+    }
+    if (btn) {
+      btn.title = hasExtB
+        ? (hasExtG ? '生僻字字体已就绪（支持扩展 B–I）' : '生僻字字体已部分就绪（支持扩展 B–F）')
+        : '点击查看生僻字字体状态或导入本地遍黑体（解决 Safari / App 屏蔽用户字体）';
+    }
+    const listEl = document.getElementById('font-status-list');
+    if (listEl) {
+      listEl.innerHTML = [
+        `<div class="font-status-row"><span><span class="font-status-sample">\u{2067F}</span>扩展 B–F（如 𠙿 / 𠂠）</span><span class="font-pill ${hasExtB ? 'ok' : 'miss'}">${hasExtB ? '字体已显示' : '未命中本地字体'}</span></div>`,
+        `<div class="font-status-row"><span><span class="font-status-sample">\u{30000}</span>扩展 G–I（如 𰀀 / 𱍐）</span><span class="font-pill ${hasExtG ? 'ok' : 'miss'}">${hasExtG ? '字体已显示' : '未命中本地字体'}</span></div>`
+      ].join('');
+    }
+    const fileListEl = document.getElementById('font-file-list');
+    const clearBtn = document.getElementById('font-clear-btn');
+    if (fileListEl && clearBtn) {
+      if (loadedUserFontMeta.length) {
+        fileListEl.innerHTML = loadedUserFontMeta.map(m =>
+          `<div class="font-file-item"><span class="font-file-name" title="${esc(m.name)}">${esc(m.name)}</span><span>${(m.size / 1048576).toFixed(1)} MB</span></div>`
+        ).join('');
+        fileListEl.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        fileListEl.innerHTML = '';
+        fileListEl.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+  }
+
+  function initExtFontManager() {
+    const fontBtn = document.getElementById('font-btn');
+    const fontPop = document.getElementById('font-pop');
+    const closeBtn = document.getElementById('font-pop-close');
+    const importBtn = document.getElementById('font-import-btn');
+    const clearBtn = document.getElementById('font-clear-btn');
+    const fileInput = document.getElementById('font-file-input');
+    if (!fontBtn || !fontPop) return;
+
+    const closePop = () => { fontPop.classList.add('hidden'); fontBtn.classList.remove('on'); };
+    fontBtn.onclick = (e) => {
+      e.stopPropagation();
+      const willOpen = fontPop.classList.contains('hidden');
+      if (willOpen) {
+        clearGlyphDetectionCache();
+        updateExtFontUi();
+        fontPop.classList.remove('hidden');
+        fontBtn.classList.add('on');
+      } else {
+        closePop();
+      }
+    };
+    if (closeBtn) closeBtn.onclick = closePop;
+    document.addEventListener('click', (e) => {
+      if (!fontPop.classList.contains('hidden') && !fontPop.contains(e.target) && e.target !== fontBtn && !fontBtn.contains(e.target)) {
+        closePop();
+      }
+    });
+    if (importBtn && fileInput) {
+      importBtn.onclick = () => { fileInput.value = ''; fileInput.click(); };
+      fileInput.onchange = async () => {
+        const files = Array.from(fileInput.files || []).slice(0, USER_EXT_FONT_SLOTS.length);
+        if (!files.length) return;
+        setExtFontMsg(`正在载入 ${files.length} 个字体文件…`);
+        try {
+          const existing = [];
+          try {
+            const old = await idbGetAllExtFonts();
+            for (const r of old) existing.push(r);
+          } catch (_) {}
+          const merged = existing.filter(r => !files.some(f => f.name === r.name));
+          for (const f of files) {
+            const buffer = await f.arrayBuffer();
+            merged.push({ slot: '', name: f.name, size: f.size, buffer });
+          }
+          const finalRecs = merged.slice(-USER_EXT_FONT_SLOTS.length).map((r, idx) => ({
+            slot: USER_EXT_FONT_SLOTS[idx],
+            name: r.name,
+            size: r.size,
+            buffer: r.buffer
+          }));
+          const okCount = await registerUserExtFonts(finalRecs);
+          if (!okCount) {
+            setExtFontMsg('未能解析所选字体文件，请确认是有效的 TTF / OTF / WOFF2 字体。', true);
+            return;
+          }
+          let savedToIdb = true;
+          try { await idbPutExtFonts(finalRecs); } catch (_) { savedToIdb = false; }
+          refreshUiAfterFontChange();
+          setExtFontMsg(savedToIdb
+            ? `已载入并缓存 ${okCount} 个字体，页面生僻字已即时切换生效。`
+            : `已载入 ${okCount} 个字体（当前隐私模式下仅本次会话有效）。`);
+        } catch (err) {
+          setExtFontMsg('导入失败：' + (err && err.message ? err.message : '未知错误'), true);
+        }
+      };
+    }
+    if (clearBtn) {
+      clearBtn.onclick = async () => {
+        while (loadedUserFaces.length) {
+          try { document.fonts.delete(loadedUserFaces.pop()); } catch (_) {}
+        }
+        loadedUserFontMeta = [];
+        try { await idbPutExtFonts([]); } catch (_) {}
+        refreshUiAfterFontChange();
+        setExtFontMsg('已清除缓存的导入字体，恢复默认字体回退。');
+      };
+    }
+
+    updateExtFontUi();
+    // Auto-restore cached user fonts from IndexedDB so Safari / WKWebView also work seamlessly across reloads
+    idbGetAllExtFonts().then(async records => {
+      if (records && records.length) {
+        const n = await registerUserExtFonts(records);
+        if (n > 0) refreshUiAfterFontChange();
+      }
+    }).catch(() => {});
+  }
+
+  initExtFontManager();
   handleInput();
   setBootProgress(100, '字库加载完成', '已就绪 · 支持离线使用', '0 秒');
   if (bootEl) {
