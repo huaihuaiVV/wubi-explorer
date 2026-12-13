@@ -1116,7 +1116,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.52</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.53</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1137,7 +1137,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.52</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.53</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1543,10 +1543,10 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.52';
-  const DATA_URL = './wubi-core.json?v=52';
-  const DATA_BYTES = 1104076;
-  const DICT_URL = './wubi-core-dict.json?v=52';
+  const APP_VERSION = 'v1.53';
+  const DATA_URL = './wubi-core.json?v=53';
+  const DATA_BYTES = 1117524;
+  const DICT_URL = './wubi-core-dict.json?v=53';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2817,7 +2817,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=52`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=53`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -3670,6 +3670,8 @@
     }
     document.getElementById('hero-badges').innerHTML = badges.join('') + structTipHtml;
 
+    const cpDetail = ch.codePointAt(0);
+    const isExtPending = Boolean(EXT_SHARD_BASE && !((ch in C98) && (ch in C86) && (ch in C06)) && cpDetail >= 0x2E80 && !EXT_SHARDS_DONE[(cpDetail & 63).toString(16).padStart(2, '0')]);
     const strokesEl = document.getElementById('hero-strokes');
     if (strokeSeq) {
       const tags = Array.from(strokeSeq).map((s, idx) => {
@@ -3679,8 +3681,6 @@
       const lastInfo = STROKE_MAP[strokeSeq[strokeSeq.length - 1]];
       strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>末笔：${lastInfo ? lastInfo[1] : ''}</span></div><div class="strokes-list">${tags}</div><div id="stroke-anim-wrap" class="stroke-anim-wrap hidden"></div>`;
     } else {
-      const cp = ch.codePointAt(0);
-      const isExtPending = Boolean(EXT_SHARD_BASE && !(ch in C98) && !(ch in C86) && !(ch in C06) && cp >= 0x2E80 && !EXT_SHARDS_DONE[(cp & 63).toString(16).padStart(2, '0')]);
       strokesEl.innerHTML = `<div class="strokes-title"><span>标准笔顺</span><span>${isExtPending ? '正在下载…' : '暂无数据'}</span></div><div id="stroke-anim-wrap" class="stroke-anim-wrap hidden"></div>`;
     }
     initStrokeAnimForChar(ch);
@@ -3712,7 +3712,7 @@
         </div>`;
       }).join('') + '</div><div class="fallback-note">该极生僻字暂无逐码元记录，已提供精确 98 编码；点击上方键位可查看该键全部 98 矢量码元。</div>';
     } else {
-      body98 = '<div class="fallback-note">98 版常规单字码表未收录此字符。</div>';
+      body98 = `<div class="fallback-note">${isExtPending ? '正在按需加载扩展码表…' : '98 版常规单字码表未收录此字符。'}</div>`;
     }
 
     const homocodes98Html = renderHomocodeStrip('98', c98, ch);
@@ -3784,7 +3784,7 @@
         </div>`;
       }).join('') + '</div>';
     } else {
-      body86 = '<div class="fallback-note">86 版码表未收录此字符。</div>';
+      body86 = `<div class="fallback-note">${isExtPending ? '正在按需加载扩展码表…' : '86 版码表未收录此字符。'}</div>`;
     }
 
     const homocodes86Html = renderHomocodeStrip('86', c86, ch);
@@ -3837,7 +3837,7 @@
           </div>`;
         }).join('') + '</div><div class="fallback-note">该字暂无矢量拆解记录，已提供权威新世纪（06）全码；点击上方键位可展开该键全部新世纪字根。</div>';
       } else {
-        body06 = '<div class="fallback-note">新世纪（06）版码表未收录此字符。</div>';
+        body06 = `<div class="fallback-note">${isExtPending ? '正在按需加载扩展码表…' : '新世纪（06）版码表未收录此字符。'}</div>`;
       }
       const homocodes06Html = renderHomocodeStrip('06', c06, ch);
       card06.innerHTML = `
@@ -4295,7 +4295,7 @@
   function fetchExtShardPromise(hex) {
     if (!EXT_SHARD_BASE || EXT_SHARDS_DONE[hex]) return Promise.resolve();
     if (!EXT_SHARDS_PROMISES[hex]) {
-      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=52`, 3)
+      EXT_SHARDS_PROMISES[hex] = fetchJsonRetry(`${EXT_SHARD_BASE}${hex}.json?v=53`, 3)
         .then(obj => {
           if (obj) {
             mergeExtShardData(obj);
@@ -4312,7 +4312,7 @@
     if (!EXT_SHARD_BASE || !chars || !chars.length) return false;
     const needed = new Set();
     for (const ch of chars) {
-      if (ch in C98 || ch in C86 || ch in C06) continue;
+      if ((ch in C98) && (ch in C86) && (ch in C06)) continue;
       const cp = ch.codePointAt(0);
       if (cp < 0x2E80) continue;
       const hex = (cp & 63).toString(16).padStart(2, '0');
