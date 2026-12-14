@@ -1448,7 +1448,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.77</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.78</span></div>
         <div class="boot-sub">86 / 98 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1469,7 +1469,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.77</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.78</span></h1>
         <div class="sub">86 / 98 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1966,13 +1966,13 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.77';
-  const DATA_URL = './wubi-core.json?v=77';
+  const APP_VERSION = 'v1.78';
+  const DATA_URL = './wubi-core.json?v=78';
   const DATA_BYTES = 1121075;
-  const DICT_URL = './wubi-core-dict.json?v=77';
-  const MISSING_URL = './wubi-missing.json?v=77';
-  const ORDERDIFF_URL = './wubi-orderdiff.json?v=77';
-  const CODES_URL = './wubi-codes.json?v=77';
+  const DICT_URL = './wubi-core-dict.json?v=78';
+  const MISSING_URL = './wubi-missing.json?v=78';
+  const ORDERDIFF_URL = './wubi-orderdiff.json?v=78';
+  const CODES_URL = './wubi-codes.json?v=78';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2604,6 +2604,139 @@
           const st = d98.steps[j];
           const stRec = Boolean(RECOG_RIDS_98[st.id]);
           if (st.key === c86[i] && (i === len - 1 || !stRec)) {
+            used98.add(j);
+            resolved[i] = { ver: '98', id: st.id, isRecog: i === len - 1 && len >= 2 && stRec };
+            break;
+          }
+        }
+      }
+    }
+    return resolved;
+  }
+  const KEY_ROOTS_06_SET = Object.create(null);
+  Object.keys(KEY_ROOTS_06).forEach(k => {
+    KEY_ROOTS_06_SET[k.toUpperCase()] = new Set(KEY_ROOTS_06[k] || []);
+  });
+  function isValidRoot06OnKey(k, rid) {
+    if (!k || !rid) return false;
+    const set = KEY_ROOTS_06_SET[k.toUpperCase()];
+    return Boolean((set && set.has(rid)) || RECOG_RIDS_86[rid]);
+  }
+  function resolveFallback06Steps(ch, c06, d86, d98) {
+    const len = c06.length;
+    const resolved = new Array(len).fill(null);
+    const ids = getIdsExprForChar(ch);
+    const toks = ids ? Array.from(ids) : [];
+    // 1. Primary: decompose via IDS parts using native New Century (06) vector entries
+    if (toks.length === 3 && '⿰⿱⿸⿺⿵⿶⿷⿴'.includes(toks[0])) {
+      const dLeft = parseD06(toks[1]);
+      let p = 0;
+      if (dLeft && dLeft.steps.length) {
+        const lSteps = dLeft.steps.filter(s => !s.isRecog);
+        const maxPrefix = Math.min(len - 1, lSteps.length, 3);
+        while (p < maxPrefix && lSteps[p].key === c06[p]) {
+          resolved[p] = { ver: '06', id: lSteps[p].id, isRecog: false };
+          p++;
+        }
+      }
+      const dRight = parseD06(toks[2]);
+      if (dRight && dRight.steps.length) {
+        const rSteps = dRight.steps.filter(s => !s.isRecog);
+        if (rSteps.length) {
+          const rem = len - p;
+          if (rSteps.length === rem && rSteps.every((s, j) => s.key === c06[p + j])) {
+            for (let j = 0; j < rem; j++) {
+              if (!resolved[p + j]) resolved[p + j] = { ver: '06', id: rSteps[j].id, isRecog: false };
+            }
+          } else {
+            if (p < len - 1 && !resolved[p] && rSteps[0].key === c06[p]) {
+              resolved[p] = { ver: '06', id: rSteps[0].id, isRecog: false };
+              if (p + 1 < len - 1 && rSteps.length >= 2 && !resolved[p + 1] && rSteps[1].key === c06[p + 1]) {
+                resolved[p + 1] = { ver: '06', id: rSteps[1].id, isRecog: false };
+              }
+            }
+            if (!resolved[len - 1] && rSteps[rSteps.length - 1].key === c06[len - 1]) {
+              resolved[len - 1] = { ver: '06', id: rSteps[rSteps.length - 1].id, isRecog: false };
+            }
+          }
+        }
+      }
+    } else if (toks.length === 4 && '⿲⿳'.includes(toks[0])) {
+      const d1 = parseD06(toks[1]), d2 = parseD06(toks[2]), d3 = parseD06(toks[3]);
+      let p = 0;
+      if (d1 && d1.steps.length) {
+        const s1 = d1.steps.filter(s => !s.isRecog);
+        const mx1 = Math.min(len - 2, s1.length, 2);
+        while (p < mx1 && s1[p].key === c06[p]) {
+          resolved[p] = { ver: '06', id: s1[p].id, isRecog: false };
+          p++;
+        }
+      }
+      if (d2 && d2.steps.length && p < len - 1) {
+        const s2 = d2.steps.filter(s => !s.isRecog);
+        const mx2 = Math.min(len - 1 - p, s2.length, 2);
+        let q = 0;
+        while (q < mx2 && s2[q].key === c06[p + q]) {
+          resolved[p + q] = { ver: '06', id: s2[q].id, isRecog: false };
+          q++;
+        }
+      }
+      if (d3 && d3.steps.length && !resolved[len - 1]) {
+        const s3 = d3.steps.filter(s => !s.isRecog);
+        if (s3.length && s3[s3.length - 1].key === c06[len - 1]) {
+          resolved[len - 1] = { ver: '06', id: s3[s3.length - 1].id, isRecog: false };
+        }
+      }
+    } else if (toks.length > 3 && '⿰⿱⿸⿺⿵⿶⿷⿴⿲⿳'.includes(toks[0])) {
+      if (idsSubtreeLen(toks, 1) === 1) {
+        const dFirst = parseD06(toks[1]);
+        if (dFirst && dFirst.steps.length) {
+          const fSteps = dFirst.steps.filter(s => !s.isRecog);
+          const mx = Math.min(len - 1, fSteps.length, 3);
+          let p = 0;
+          while (p < mx && fSteps[p].key === c06[p]) {
+            resolved[p] = { ver: '06', id: fSteps[p].id, isRecog: false };
+            p++;
+          }
+        }
+      }
+      const lastTok = toks[toks.length - 1];
+      if (!'⿰⿱⿴⿸⿹⿺⿵⿶⿷⿻⿲⿳'.includes(lastTok) && !resolved[len - 1]) {
+        const dLast = parseD06(lastTok);
+        if (dLast && dLast.steps.length) {
+          const eSteps = dLast.steps.filter(s => !s.isRecog);
+          if (eSteps.length && eSteps[eSteps.length - 1].key === c06[len - 1]) {
+            resolved[len - 1] = { ver: '06', id: eSteps[eSteps.length - 1].id, isRecog: false };
+          }
+        }
+      }
+    }
+    // 2. Secondary: reuse native 86 vector steps ONLY when the root ID legitimately belongs to that key in New Century (06)
+    if (d86 && d86.isVector && d86.steps.length) {
+      for (let i = 0; i < len; i++) {
+        if (!resolved[i] && d86.steps[i] && d86.steps[i].key === c06[i] && isValidRoot06OnKey(c06[i], d86.steps[i].id)) {
+          const isRec = i === len - 1 && len >= 2 && Boolean(d86.steps[i].isRecog || RECOG_RIDS_86[d86.steps[i].id]);
+          resolved[i] = { ver: '06', id: d86.steps[i].id, isRecog: isRec };
+        }
+      }
+    }
+    // 3. Tertiary: same-key 98 vector fallback for remaining slots (same strategy as resolveFallback86Steps)
+    const used98 = new Set();
+    if (d98 && d98.steps.length) {
+      for (let i = 0; i < len; i++) {
+        if (!resolved[i] && d98.steps[i] && d98.steps[i].key === c06[i]) {
+          used98.add(i);
+          const isRec = i === len - 1 && len >= 2 && Boolean(RECOG_RIDS_98[d98.steps[i].id]);
+          resolved[i] = { ver: '98', id: d98.steps[i].id, isRecog: isRec };
+        }
+      }
+      for (let i = 0; i < len; i++) {
+        if (resolved[i]) continue;
+        for (let j = 0; j < d98.steps.length; j++) {
+          if (used98.has(j)) continue;
+          const st = d98.steps[j];
+          const stRec = Boolean(RECOG_RIDS_98[st.id]);
+          if (st.key === c06[i] && (i === len - 1 || !stRec)) {
             used98.add(j);
             resolved[i] = { ver: '98', id: st.id, isRecog: i === len - 1 && len >= 2 && stRec };
             break;
@@ -4599,15 +4732,31 @@
           </div>`;
         }).join('') + '</div>' + renderDualStepNotes(matched);
       } else if (c06) {
+        const fallbackSteps = resolveFallback06Steps(ch, c06, d86, d98);
+        const resolvedCount = fallbackSteps.filter(Boolean).length;
+        if (!diff06 && resolvedCount === c06.length) sub06 = '部件 / 同码矢量拆解';
         body06 = '<div class="steps-flow">' + Array.from(c06).map((k, idx) => {
           const m = KEYS_META[k] || {};
           const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
-          return `${plus}<div class="root-box ${zoneClass(k)}" data-inspect-key="${k}" data-inspect-ver="06" title="点击查看 ${k} 键新世纪口诀与字根">
-            <div class="step-idx"><span>第 ${idx+1} 码</span><span class="key-badge ${zoneClass(k)}">${k}</span></div>
-            <div class="root-text-glyph recog">${k} 键字根<br><span style="font-size:11px;font-weight:400;opacity:.75;">点此展开</span></div>
-            <div class="root-caption">${esc(m.hint06 || '')}</div>
+          const resolved = fallbackSteps[idx];
+          const isLastRecog = Boolean(resolved && resolved.isRecog);
+          const inspectRid = resolved && resolved.ver === '06' ? (resolved.id || '') : '';
+          const ex = inspectRid ? (ROOT_EX_06[inspectRid] || '') : '';
+          const exPreview = ex ? Array.from(ex).slice(0, 5).join('') : '';
+          const visualHtml = resolved
+            ? `<div class="root-svg-wrap">${isLastRecog ? svgForRoot86(RECOG_KEY_TO_RID_86[k] || resolved.id, k) : (resolved.ver === '06' ? svgForRoot86(resolved.id, k) : svgForRoot98(resolved.id, k))}</div>`
+            : `<div class="root-text-glyph recog">${k} 键字根<br><span style="font-size:11px;font-weight:400;opacity:.75;">点此展开</span></div>`;
+          const caption = isLastRecog
+            ? `末笔识别码（${RECOG_MAP[k] || ''}）`
+            : (exPreview ? `同根：${exPreview}` : (m.hint06 || ''));
+          return `${plus}<div class="root-box ${zoneClass(k)}" data-inspect-key="${k}" data-inspect-ver="06" data-inspect-rid="${esc(inspectRid)}" title="点击查看 ${k} 键新世纪口诀与字根">
+            <div class="step-idx"><span>${isLastRecog ? '识别码' : `第 ${idx+1} 码`}</span><span class="key-badge ${zoneClass(k)}">${k}</span></div>
+            ${visualHtml}
+            <div class="root-caption">${escWithRareGlyphSpans(caption)}</div>
           </div>`;
-        }).join('') + '</div><div class="fallback-note">该字暂无矢量拆解记录，已提供权威新世纪（06）全码；点击上方键位可展开该键全部新世纪字根。</div>';
+        }).join('') + '</div>' + (resolvedCount < c06.length
+          ? '<div class="fallback-note">部分码位暂无矢量拆解记录，已提供权威新世纪（06）全码；点击上方键位可展开该键全部新世纪字根。</div>'
+          : '');
       } else {
         body06 = `<div class="fallback-note">${isExtPending ? '正在按需加载扩展码表…' : '新世纪（06）版码表未收录此字符。'}</div>`;
       }
@@ -5435,7 +5584,14 @@
               }
             });
           } else if (c06) {
-            for (const k of c06) spotKeys.add(k);
+            const fb06 = resolveFallback06Steps(ch, c06, d86, d98);
+            Array.from(c06).forEach((k, i) => {
+              spotKeys.add(k);
+              const r = fb06[i];
+              if (r && r.ver === '06' && r.id && !r.isRecog) {
+                spotRootMap[r.id] = (spotRootMap[r.id] || '') + (circled[i] || (i + 1));
+              }
+            });
           }
         } else {
           if (d86 && d86.steps.length) {
