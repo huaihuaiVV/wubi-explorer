@@ -1431,7 +1431,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.70</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.71</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1452,7 +1452,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.70</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.71</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1487,8 +1487,9 @@
     </div>
   </header>
 
+  <div id="return-banner" class="return-banner hidden"></div>
+
   <main id="view-lookup">
-    <div id="return-banner" class="return-banner hidden"></div>
     <section class="search-card">
       <div class="search-row">
         <div class="search-input-wrap">
@@ -1919,12 +1920,12 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.70';
-  const DATA_URL = './wubi-core.json?v=70';
+  const APP_VERSION = 'v1.71';
+  const DATA_URL = './wubi-core.json?v=71';
   const DATA_BYTES = 1117576;
-  const DICT_URL = './wubi-core-dict.json?v=70';
-  const MISSING_URL = './wubi-missing.json?v=70';
-  const CODES_URL = './wubi-codes.json?v=70';
+  const DICT_URL = './wubi-core-dict.json?v=71';
+  const MISSING_URL = './wubi-missing.json?v=71';
+  const CODES_URL = './wubi-codes.json?v=71';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -4194,10 +4195,12 @@
     const posterBtn = document.getElementById('btn-show-root-poster');
     if (posterBtn) {
       posterBtn.onclick = () => {
-        state.posterVersion = is06 ? '06' : '98';
-        state.posterSelectedRoot = { ver: is06 ? '06' : '98', rid: pr.rid, key: pr.key };
-        switchTab('poster');
-        renderPosterDetailBar();
+        const ver = is06 ? '06' : '98';
+        jumpToPosterLocate({
+          ver,
+          selectedRoot: { ver, rid: pr.rid, key: pr.key },
+          desc: `${ver === '06' ? '新世纪(06)' : ver} 版 ${pr.key} 键字根`
+        });
       };
     }
     document.querySelectorAll('[data-inspect-key]').forEach(box => {
@@ -4579,30 +4582,15 @@
     document.querySelectorAll('[data-copy]').forEach(btn => { btn.onclick = () => copyText(btn.dataset.copy); });
     const showPosterBtn = document.getElementById('btn-show-on-poster');
     if (showPosterBtn) {
-      showPosterBtn.onclick = () => {
-        state.posterVersion = '98';
-        state.posterSpotQuery = ch;
-        document.getElementById('poster-find').value = ch;
-        switchTab('poster');
-      };
+      showPosterBtn.onclick = () => jumpToPosterLocate({ ver: '98', ch });
     }
     const showPosterBtn86 = document.getElementById('btn-show-on-poster-86');
     if (showPosterBtn86) {
-      showPosterBtn86.onclick = () => {
-        state.posterVersion = '86';
-        state.posterSpotQuery = ch;
-        document.getElementById('poster-find').value = ch;
-        switchTab('poster');
-      };
+      showPosterBtn86.onclick = () => jumpToPosterLocate({ ver: '86', ch });
     }
     const showPosterBtn06 = document.getElementById('btn-show-on-poster-06');
     if (showPosterBtn06) {
-      showPosterBtn06.onclick = () => {
-        state.posterVersion = '06';
-        state.posterSpotQuery = ch;
-        document.getElementById('poster-find').value = ch;
-        switchTab('poster');
-      };
+      showPosterBtn06.onclick = () => jumpToPosterLocate({ ver: '06', ch });
     }
     document.querySelectorAll('[data-inspect-key]').forEach(box => {
       box.onclick = () => inspectRootFromBox(box);
@@ -7215,38 +7203,90 @@
           const nav = btn.dataset.learnNav;
           const tVer = btn.dataset.learnVer || ver;
           const wantDual = btn.dataset.learnDual === '1';
+          const fromLabel = `五笔知识学习（${vLbl}）`;
+          const targetVerLbl = tVer === '06' ? '新世纪(06)版' : `${tVer} 版`;
           if (nav === 'poster') {
             state.posterVersion = tVer;
             state.posterSelectedRoot = null;
             if (wantDual) state.posterHighlightDual = true;
-            switchTab('poster');
+            setReturnTarget({
+              tab: 'learn',
+              targetTab: 'poster',
+              label: fromLabel,
+              btnLabel: `← 返回${fromLabel}`,
+              metaHtml: `正在查看从 <strong>${esc(fromLabel)}</strong> 跳转的高清 ${esc(targetVerLbl)}字根图（支持浏览器后退 / ⌘+[ 返回）`
+            });
+            switchTab('poster', { keepReturnTarget: true });
+            window.scrollTo({ top: 0, behavior: 'instant' });
           } else if (nav === 'chart') {
             state.chartVersion = tVer;
-            switchTab('chart');
+            setReturnTarget({
+              tab: 'learn',
+              targetTab: 'chart',
+              label: fromLabel,
+              btnLabel: `← 返回${fromLabel}`,
+              metaHtml: `正在查看从 <strong>${esc(fromLabel)}</strong> 跳转的 ${esc(targetVerLbl)}口诀表（支持浏览器后退 / ⌘+[ 返回）`
+            });
+            switchTab('chart', { keepReturnTarget: true });
+            window.scrollTo({ top: 0, behavior: 'instant' });
           } else if (nav === 'game') {
             const gBtn = document.getElementById(tVer === '86' ? 'game-v86' : (tVer === '06' ? 'game-v06' : 'game-v98'));
-            switchTab('game');
+            setReturnTarget({
+              tab: 'learn',
+              targetTab: 'game',
+              label: fromLabel,
+              btnLabel: `← 返回${fromLabel}`,
+              metaHtml: `正在查看从 <strong>${esc(fromLabel)}</strong> 跳转的 ${esc(targetVerLbl)}游戏练习（支持浏览器后退 / ⌘+[ 返回）`
+            });
+            switchTab('game', { keepReturnTarget: true });
             if (gBtn) gBtn.click();
+            window.scrollTo({ top: 0, behavior: 'instant' });
           }
         };
       });
     }
   }
 
+  function setReturnTarget({ tab, targetTab, label, btnLabel, ch = '', metaHtml = '' }) {
+    if (!tab || !targetTab || tab === targetTab) return;
+    const stage = document.getElementById('poster-stage');
+    state.returnTarget = {
+      tab,
+      targetTab,
+      label,
+      btnLabel: btnLabel || `← 返回${label}`,
+      ch,
+      metaHtml,
+      scrollY: window.scrollY || 0,
+      posterScrollLeft: stage ? stage.scrollLeft : 0,
+      posterScrollTop: stage ? stage.scrollTop : 0,
+      pushedHistory: false
+    };
+    try {
+      if (window.history && typeof window.history.pushState === 'function') {
+        window.history.pushState({ wubiReturnTab: tab, wubiTargetTab: targetTab }, '');
+        state.returnTarget.pushedHistory = true;
+      }
+    } catch (_) {}
+  }
+
   function renderReturnBanner() {
     const el = document.getElementById('return-banner');
     if (!el) return;
     const ret = state.returnTarget;
-    if (!ret || state.activeTab !== 'lookup') {
+    const expectedTab = ret ? (ret.targetTab || 'lookup') : '';
+    if (!ret || state.activeTab !== expectedTab) {
       el.classList.add('hidden');
       el.innerHTML = '';
       return;
     }
     el.classList.remove('hidden');
+    const btnTxt = ret.btnLabel || `← 返回${ret.label}`;
+    const metaHtml = ret.metaHtml || `正在查看从 <strong>${esc(ret.label)}</strong> 跳转的「<strong>${esc(ret.ch)}</strong>」（支持浏览器后退 / ⌘+[ 返回）`;
     el.innerHTML = `
       <div class="return-banner-left">
-        <button id="return-back-btn" class="return-back-btn" type="button">← 返回${esc(ret.label)}</button>
-        <span class="return-banner-meta">正在查看从 <strong>${esc(ret.label)}</strong> 跳转的「<strong>${esc(ret.ch)}</strong>」（支持浏览器后退 / ⌘+[ 返回）</span>
+        <button id="return-back-btn" class="return-back-btn" type="button">${esc(btnTxt)}</button>
+        <span class="return-banner-meta">${metaHtml}</span>
       </div>
       <button id="return-dismiss-btn" class="copy-mini" type="button">关闭</button>
     `;
@@ -7257,26 +7297,51 @@
     };
   }
 
+  function jumpToPosterLocate({ ver = '98', ch = '', selectedRoot = null, desc = '' } = {}) {
+    const fromTab = state.activeTab || 'lookup';
+    const verLbl = ver === '06' ? '新世纪(06)版' : `${ver} 版`;
+    const fromLabel = fromTab === 'lookup' ? '拆解查询' : (fromTab === 'chart' ? '三版口诀表' : (fromTab === 'learn' ? '五笔知识学习' : '上一页面'));
+    const targetTxt = ch ? `「${ch}」` : (desc ? `（${desc}）` : '');
+    if (fromTab !== 'poster') {
+      setReturnTarget({
+        tab: fromTab,
+        targetTab: 'poster',
+        label: fromLabel,
+        btnLabel: `← 返回${fromLabel}${targetTxt}`,
+        ch: ch || desc,
+        metaHtml: ch
+          ? `正在高清 <strong>${esc(verLbl)}</strong>字根图中定位「<strong>${esc(ch)}</strong>」的码元（支持浏览器后退 / ⌘+[ 返回）`
+          : `正在高清 <strong>${esc(verLbl)}</strong>字根图中定位 <strong>${esc(desc || '字根')}</strong>（支持浏览器后退 / ⌘+[ 返回）`
+      });
+    }
+    state.posterVersion = ver;
+    const findEl = document.getElementById('poster-find');
+    if (ch) {
+      state.posterSpotQuery = ch;
+      state.posterSelectedRoot = null;
+      if (findEl) findEl.value = ch;
+    } else if (selectedRoot) {
+      state.posterSpotQuery = '';
+      state.posterSelectedRoot = selectedRoot;
+      if (findEl) findEl.value = '';
+    }
+    switchTab('poster', { keepReturnTarget: true });
+    if (selectedRoot) renderPosterDetailBar();
+    renderReturnBanner();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   function jumpToLookupChar(ch, source = {}) {
     if (!ch) return;
     const fromTab = source.tab || state.activeTab;
     if (fromTab && fromTab !== 'lookup') {
-      const stage = document.getElementById('poster-stage');
-      state.returnTarget = {
+      const fromLabel = source.label || (fromTab === 'poster' ? '高清字根图' : (fromTab === 'chart' ? '三版口诀表' : (fromTab === 'learn' ? '五笔知识学习' : '游戏练习')));
+      setReturnTarget({
         tab: fromTab,
-        label: source.label || (fromTab === 'poster' ? '高清字根图' : (fromTab === 'chart' ? '三版口诀表' : (fromTab === 'learn' ? '五笔知识学习' : '游戏练习'))),
-        ch,
-        scrollY: window.scrollY || 0,
-        posterScrollLeft: stage ? stage.scrollLeft : 0,
-        posterScrollTop: stage ? stage.scrollTop : 0,
-        pushedHistory: false
-      };
-      try {
-        if (window.history && typeof window.history.pushState === 'function') {
-          window.history.pushState({ wubiReturnTab: fromTab }, '');
-          state.returnTarget.pushedHistory = true;
-        }
-      } catch (_) {}
+        targetTab: 'lookup',
+        label: fromLabel,
+        ch
+      });
     }
     switchTab('lookup', { keepReturnTarget: true });
     document.getElementById('q').value = ch;
@@ -7313,7 +7378,7 @@
   }
 
   window.addEventListener('popstate', () => {
-    if (state.returnTarget && state.activeTab === 'lookup') {
+    if (state.returnTarget && state.activeTab === (state.returnTarget.targetTab || 'lookup')) {
       performReturnBack({ fromPopState: true });
     }
   });
@@ -7324,7 +7389,7 @@
     if (state.activeTab === 'game' && tab !== 'game' && typeof pauseGameIfRunning === 'function') {
       pauseGameIfRunning();
     }
-    if (!opts.keepReturnTarget && tab !== 'lookup') {
+    if (!opts.keepReturnTarget && (!state.returnTarget || tab !== (state.returnTarget.targetTab || 'lookup'))) {
       state.returnTarget = null;
     }
     state.activeTab = tab;
