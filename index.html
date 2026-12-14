@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-<title>五笔拆解助手 · 98版 / 86版对照</title>
+<title>五笔拆解助手 · 86 / 98 / 新世纪对照</title>
 <style>
   :root {
     --bg: #f5f5f7;
@@ -1448,8 +1448,8 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.74</span></div>
-        <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.75</span></div>
+        <div class="boot-sub">86 / 98 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
     <div class="boot-bar-row">
@@ -1469,8 +1469,8 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.74</span></h1>
-        <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.75</span></h1>
+        <div class="sub">86 / 98 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
     <div class="top-actions">
@@ -1549,10 +1549,10 @@
 
     <section id="ribbon-wrap" class="ribbon-wrap hidden">
       <div class="ribbon-head">
-        <span id="ribbon-summary">点击任意汉字查看拆解（橙点表示 98/86/新世纪 编码不同）</span>
+        <span id="ribbon-summary">点击任意汉字查看拆解（橙点表示 86/98/新世纪 编码不同）</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="copy-all-98" class="copy-mini" type="button">复制全部 98 编码</button>
           <button id="copy-all-86" class="copy-mini" type="button">复制全部 86 编码</button>
+          <button id="copy-all-98" class="copy-mini" type="button">复制全部 98 编码</button>
           <button id="copy-all-06" class="copy-mini" type="button">复制全部新世纪编码</button>
         </div>
       </div>
@@ -1569,8 +1569,8 @@
           <div id="hero-strokes" class="strokes-box"></div>
         </div>
         <div class="compare-stack">
-          <div id="card-98" class="ver-card primary"></div>
-          <div id="card-86" class="ver-card"></div>
+          <div id="card-86" class="ver-card primary"></div>
+          <div id="card-98" class="ver-card"></div>
           <div id="card-06" class="ver-card"></div>
         </div>
       </div>
@@ -1580,8 +1580,8 @@
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <h2>互动五笔键位图</h2>
             <div class="seg">
-              <button id="kb-mode-98" class="active" type="button">98 版键位</button>
-              <button id="kb-mode-86" type="button">86 版键位</button>
+              <button id="kb-mode-86" class="active" type="button">86 版键位</button>
+              <button id="kb-mode-98" type="button">98 版键位</button>
               <button id="kb-mode-06" type="button">新世纪键位</button>
             </div>
           </div>
@@ -1599,13 +1599,13 @@
     </section>
   </main>
 
-  <!-- VIEW 2: HIGH-RES ZOOMABLE 98/86 ROOT POSTER -->
+  <!-- VIEW 2: HIGH-RES ZOOMABLE 86/98/06 ROOT POSTER -->
   <section id="view-poster" class="hidden">
     <div class="poster-toolbar">
       <div class="poster-controls">
         <div class="seg" role="tablist">
-          <button id="poster-v98" class="active" type="button">98 版字根图</button>
-          <button id="poster-v86" type="button">86 版字根图</button>
+          <button id="poster-v86" class="active" type="button">86 版字根图</button>
+          <button id="poster-v98" type="button">98 版字根图</button>
           <button id="poster-v06" type="button">新世纪(06)字根图</button>
         </div>
         <div class="zoom-pill" title="缩放字根图（支持 ⌘+滚轮 或 触控板双指缩放）">
@@ -1655,8 +1655,8 @@
       <div id="poster-sizer" class="poster-canvas-sizer">
         <div id="poster-sheet" class="poster-sheet">
           <div class="poster-banner">
-            <div id="poster-title" class="poster-title">五笔字型 98 版全码元（字根）高清矢量图</div>
-            <div id="poster-subtitle" class="poster-subtitle">完整收录 286 个 98 版官方码元 + 21 个扩展/繁体变体 · 任意放大不模糊 · 点击码元看例字与双码规则</div>
+            <div id="poster-title" class="poster-title">五笔字型 86 版完整字根高清全图</div>
+            <div id="poster-subtitle" class="poster-subtitle">完整收录 86 版 25 键全部基本字根与口诀（左上标示双码字根）· ⌘+滚轮/双指缩放 · 点击字根看例字</div>
           </div>
           <div id="poster-rows" class="poster-rows"></div>
           <div class="poster-legend-bar">
@@ -1680,12 +1680,12 @@
     <div class="kb-card" style="margin-bottom:14px;">
       <div class="kb-top" style="margin-bottom:0;">
         <div>
-          <h2 style="margin-bottom:2px;">98 / 86 / 新世纪 分区口诀与字根表</h2>
+          <h2 style="margin-bottom:2px;">86 / 98 / 新世纪 分区口诀与字根表</h2>
           <div class="sub">按五大区对比三版完整字根、双码/补码字根与扩展变体，点击任意字根或例字可直达拆解</div>
         </div>
         <div class="seg">
-          <button id="chart-v98" class="active" type="button">98 版码元（含扩展）</button>
-          <button id="chart-v86" type="button">86 版口诀与字根</button>
+          <button id="chart-v86" class="active" type="button">86 版口诀与字根</button>
+          <button id="chart-v98" type="button">98 版码元（含扩展）</button>
           <button id="chart-v06" type="button">新世纪 296 字根</button>
         </div>
       </div>
@@ -1699,11 +1699,11 @@
     <div class="learn-header-card">
       <div>
         <h2>五笔知识学习 · 系统章节教程</h2>
-        <div class="sub">涵盖 98 版（8 章）、86 版（7 章）与新世纪 06 版（8 章）完整教程（含双码字根、扩展码元与学习资料）· 点击例字直达三版同屏拆解</div>
+        <div class="sub">涵盖 86 版（7 章）、98 版（8 章）与新世纪 06 版（8 章）完整教程（含双码字根、扩展码元与学习资料）· 点击例字直达三版同屏拆解</div>
       </div>
       <div class="seg" role="tablist" aria-label="教程版本选择">
-        <button id="learn-v98" class="active" type="button" role="tab" aria-selected="true">98 版五笔教程</button>
-        <button id="learn-v86" type="button" role="tab" aria-selected="false">86 版五笔教程</button>
+        <button id="learn-v86" class="active" type="button" role="tab" aria-selected="true">86 版五笔教程</button>
+        <button id="learn-v98" type="button" role="tab" aria-selected="false">98 版五笔教程</button>
         <button id="learn-v06" type="button" role="tab" aria-selected="false">新世纪(06)教程</button>
       </div>
     </div>
@@ -1717,7 +1717,7 @@
   <section id="view-missing" class="hidden">
     <div class="missing-header-card">
       <div>
-        <h2>98 / 86 / 新世纪 未收录汉字总览</h2>
+        <h2>86 / 98 / 新世纪 未收录汉字总览</h2>
         <div id="missing-head-sub" class="sub">GB2312（6,763 字）与基本区（20,992 字）三版均已 100% 收录；以下按拼音 A–Z 汇总全库 103,366 字中各版本尚未收录的汉字，点击任意字查看另两版拆解。</div>
       </div>
       <div class="seg">
@@ -1739,16 +1739,16 @@
     <div id="missing-body"></div>
   </section>
 
-  <!-- VIEW 5B: ORDER-DIFF CHARACTERS BY VERSION (98 / 86 / 06 · A-Z PINYIN) -->
+  <!-- VIEW 5B: ORDER-DIFF CHARACTERS BY VERSION (86 / 98 / 06 · A-Z PINYIN) -->
   <section id="view-orderdiff" class="hidden">
     <div class="missing-header-card">
       <div>
-        <h2>98 / 86 / 新世纪 拆字≠笔顺汉字总览</h2>
-        <div id="od-head-sub" class="sub">汇总全库中五笔拆码顺序或末笔识别码与规范书写笔顺不一致的汉字（含全包围「囗」、左三包围「匚」、戈/戊包围、取大整根拆码及识别码冲突），按拼音 A–Z 检索，点击任意字查看三版拆解与笔顺动画。</div>
+        <h2>86 / 98 / 新世纪 拆字≠笔顺汉字总览</h2>
+        <div id="od-head-sub" class="sub">汇总全库中五笔拆码顺序或末笔识别码与规范书写笔顺不一致的汉字（含全包围「囗」、左三包围「匚」、戈/弋/戊包围、取大整根拆码及识别码冲突），按拼音 A–Z 检索，点击任意字查看三版拆解与笔顺动画。</div>
       </div>
       <div class="seg">
-        <button id="od-v98" class="active" type="button">98 版</button>
-        <button id="od-v86" type="button">86 版</button>
+        <button id="od-v86" class="active" type="button">86 版</button>
+        <button id="od-v98" type="button">98 版</button>
         <button id="od-v06" type="button">新世纪</button>
       </div>
     </div>
@@ -1771,8 +1771,8 @@
     <div class="game-toolbar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <div class="seg">
-          <button id="game-v98" class="active" type="button">98 版</button>
-          <button id="game-v86" type="button">86 版</button>
+          <button id="game-v86" class="active" type="button">86 版</button>
+          <button id="game-v98" type="button">98 版</button>
           <button id="game-v06" type="button">新世纪(06)</button>
         </div>
         <div class="seg diff-seg" title="选择敌机降落速度难度">
@@ -1910,7 +1910,7 @@
                   <span class="k">最高连击</span><span id="sum-combo" class="v">0</span>
                 </div>
                 <div class="summary-review-box">
-                  <div class="summary-review-title">点击任意汉字，立即查看 98/86 码元详细反查（橙色为漏打/求助字）</div>
+                  <div class="summary-review-title">点击任意汉字，立即查看 86/98/新世纪 码元详细反查（橙色为漏打/求助字）</div>
                   <div id="sum-chars" class="summary-char-grid"></div>
                 </div>
                 <div class="metal-btn-row">
@@ -1934,7 +1934,7 @@
             <span id="g-hint-badge" class="badge">按 Z 随时求助</span>
           </h3>
           <div id="g-live-hint" style="font-size:13px;color:var(--text-2);">
-            游戏开始后，直接敲击键盘 <b>A–Y</b> 开火击落敌机；遇到不会拆的字按 <b>Z</b> 键，这里会立刻显示该字的 98/86 矢量码元拆解！
+            游戏开始后，直接敲击键盘 <b>A–Y</b> 开火击落敌机；遇到不会拆的字按 <b>Z</b> 键，这里会立刻显示该字的 86/98/新世纪 矢量码元拆解！
           </div>
         </div>
 
@@ -1966,13 +1966,13 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.74';
-  const DATA_URL = './wubi-core.json?v=74';
-  const DATA_BYTES = 1117558;
-  const DICT_URL = './wubi-core-dict.json?v=74';
-  const MISSING_URL = './wubi-missing.json?v=74';
-  const ORDERDIFF_URL = './wubi-orderdiff.json?v=74';
-  const CODES_URL = './wubi-codes.json?v=74';
+  const APP_VERSION = 'v1.75';
+  const DATA_URL = './wubi-core.json?v=75';
+  const DATA_BYTES = 1121075;
+  const DICT_URL = './wubi-core-dict.json?v=75';
+  const MISSING_URL = './wubi-missing.json?v=75';
+  const ORDERDIFF_URL = './wubi-orderdiff.json?v=75';
+  const CODES_URL = './wubi-codes.json?v=75';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2141,7 +2141,7 @@
   const ORDER_DIFF_REASON = {
     w: '含全包围「囗」部件：实际笔顺最后才封底横，五笔为兼顾直观先取整框「囗」',
     k: '含左三包围「匚」部件：实际笔顺先写上横→内部→最后写竖折「∟」，五笔先取整框「匚」',
-    g: '含「戈/戊」包围部件：实际笔顺最后写斜钩与点，五笔按取大优先先拆外框「戈/戊」再拆内部',
+    g: '含「戈/弋/戊」包围部件：实际笔顺最后写斜钩与点，五笔按取大优先先拆外框「戈/弋/戊」再拆内部',
     c: '五笔按取大优先 / 兼顾直观拆出整字根，拆码顺序与逐笔书写顺序不同',
     z: '含「辶/廴」半包围字：五笔识别码规定取被包围部分末笔，与书写末笔（捺）不同'
   };
@@ -2212,10 +2212,32 @@
         v86 = true;
         reason98 = ORDER_DIFF_REASON[mapped];
         reason86 = ORDER_DIFF_REASON[mapped];
-        // 新世纪五笔对「戈/戊」改按规范笔顺取码，全包围「囗」/左三包围「匚」/走之识别码/穿插整根沿用规则
+        // 新世纪五笔对多数「戊 / 土+戈」类（如成/威/载/武）已拆散顺笔顺，但仍先拆「戈(U+E054) / 弋(U+E05B)」整框的字（如式/试/或/戒/戎/域/贰）依然拆字≠笔顺
         if (mapped === 'w' || mapped === 'k' || mapped === 'z' || mapped === 'c') {
           v06 = true;
           reason06 = ORDER_DIFF_REASON[mapped];
+        } else if (mapped === 'g') {
+          const d06Check = d06Opt !== undefined ? d06Opt : parseD06(ch);
+          let g06 = false;
+          if (d06Check && d06Check.steps && d06Check.steps.length) {
+            g06 = d06Check.steps.some(st => st.id === 'U+E054' || st.id === 'U+E05B');
+          } else {
+            const c06U = (C06[ch] || '').toUpperCase();
+            if (c06U.includes('A')) {
+              const c86U = (d86Opt ? d86Opt.code : (C86[ch] || '')).toUpperCase();
+              const c98U = (d98Opt ? d98Opt.code : (C98[ch] || '')).toUpperCase();
+              for (let i = 0; i < c06U.length; i++) {
+                if (c06U[i] === 'A' && (c86U[i] === 'A' || c98U[i] === 'A')) {
+                  g06 = true;
+                  break;
+                }
+              }
+            }
+          }
+          if (g06) {
+            v06 = true;
+            reason06 = ORDER_DIFF_REASON[mapped];
+          }
         }
       }
     }
@@ -2515,20 +2537,20 @@
     const n06 = getHomocodeCount('06', c06, ch);
     if (!n98 && !n86 && !n06) return { html: '', tip: '', n98: 0, n86: 0, n06: 0 };
     if (n98 && n86 && n06 && n98 === n86 && n86 === n06) {
-      const tip = `98/86/新世纪版各有 ${n98} 个重码字`;
-      return { html: `<span class="hc-badge same" title="${tip}">${n98}</span>`, tip, n98, n86, n06 };
+      const tip = `86/98/新世纪版各有 ${n86} 个重码字`;
+      return { html: `<span class="hc-badge same" title="${tip}">${n86}</span>`, tip, n98, n86, n06 };
     }
     const tipParts = [
-      `98 版 ${n98} 个重码`,
       `86 版 ${n86} 个重码`,
+      `98 版 ${n98} 个重码`,
       `新世纪版 ${n06} 个重码`
     ];
     const tip = tipParts.join(' · ');
-    if (n98 && !n86 && !n06) return { html: `<span class="hc-badge v98" title="${tip}">${n98}</span>`, tip, n98, n86, n06 };
-    if (!n98 && n86 && !n06) return { html: `<span class="hc-badge v86" title="${tip}">${n86}</span>`, tip, n98, n86, n06 };
-    if (!n98 && !n86 && n06) return { html: `<span class="hc-badge v06" title="${tip}">${n06}</span>`, tip, n98, n86, n06 };
+    if (n86 && !n98 && !n06) return { html: `<span class="hc-badge v86" title="${tip}">${n86}</span>`, tip, n98, n86, n06 };
+    if (!n86 && n98 && !n06) return { html: `<span class="hc-badge v98" title="${tip}">${n98}</span>`, tip, n98, n86, n06 };
+    if (!n86 && !n98 && n06) return { html: `<span class="hc-badge v06" title="${tip}">${n06}</span>`, tip, n98, n86, n06 };
     return {
-      html: `<span class="hc-badge both" title="${tip}"><span class="v98">${n98}</span><span class="sep">/</span><span class="v86">${n86}</span><span class="sep">/</span><span class="v06">${n06}</span></span>`,
+      html: `<span class="hc-badge both" title="${tip}"><span class="v86">${n86}</span><span class="sep">/</span><span class="v98">${n98}</span><span class="sep">/</span><span class="v06">${n06}</span></span>`,
       tip, n98, n86, n06
     };
   }
@@ -2711,15 +2733,15 @@
     'U+F00FB': { code: 'QT', tag: 'QT', tier: 'core', name: '犭（反犬旁）', secondKeys: ['T'], detail: '98 版画作完整「犭」在 Q 键，实打需补撇 T（QT）', compare: '86/98/新世纪三版均为 QT' },
     'U+F00F2': { code: 'PY', tag: 'PY', tier: 'core', name: '礻（示字旁）', secondKeys: ['Y'], detail: '98 版画作完整「礻」在 P 键，实打需补点 Y（PY）', compare: '86/98/新世纪三版均为 PY' },
     'U+F00F3': { code: 'PU', tag: 'PU', tier: 'core', name: '衤（衣字旁）', secondKeys: ['U'], detail: '98 版画作完整「衤」在 P 键，实打需补两点 U（PU）', compare: '86/98/新世纪三版均为 PU' },
-    'U+F0071': { code: 'WV', tag: 'WV', tier: 'core', name: '飠（繁体食旁）', secondKeys: ['V'], detail: '98 版拆作「飠(W) + 艮(V)」两码（WV）', compare: '98 版 WV · 新世纪版 WY · 86 版三码 WYV' },
-    'U+F0141': { code: 'WV', tag: 'WV', tier: 'core', name: '⻞（异体食旁）', secondKeys: ['V'], detail: '98 版异体食旁同「飠」，拆作 WV 两码', compare: '98 版 WV · 新世纪版 WY · 86 版三码 WYV' }
+    'U+F0071': { code: 'WV', tag: 'WV', tier: 'core', name: '飠（繁体食旁）', secondKeys: ['V'], detail: '98 版拆作「飠(W) + 艮(V)」两码（WV）', compare: '86 版三码 WYV · 98 版 WV · 新世纪版 WY' },
+    'U+F0141': { code: 'WV', tag: 'WV', tier: 'core', name: '⻞（异体食旁）', secondKeys: ['V'], detail: '98 版异体食旁同「飠」，拆作 WV 两码', compare: '86 版三码 WYV · 98 版 WV · 新世纪版 WY' }
   };
 
   const DUAL_ROOTS_06 = {
     'U+E128': { code: 'QT', tag: 'QT', tier: 'core', name: '犭（反犬旁）', secondKeys: ['T'], detail: '新世纪版画作完整「犭」在 Q 键，实打需补撇 T（QT）', compare: '86/98/新世纪三版均为 QT' },
     'U+E1A1': { code: 'PY', tag: 'PY', tier: 'core', name: '礻（示字旁）', secondKeys: ['Y'], detail: '新世纪版画作完整「礻」在 P 键，实打需补点 Y（PY）', compare: '86/98/新世纪三版均为 PY' },
     'U+E1A2': { code: 'PU', tag: 'PU', tier: 'core', name: '衤（衣字旁）', secondKeys: ['U'], detail: '新世纪版画作完整「衤」在 P 键，实打需补两点 U（PU）', compare: '86/98/新世纪三版均为 PU' },
-    'U+E116': { code: 'WY', tag: 'WY', tier: 'core', name: '飠（繁体食旁）', secondKeys: ['Y'], detail: '新世纪版收「飠」在 W 键，实打需补点 Y（WY）', compare: '新世纪版 WY · 98 版 WV · 86 版三码 WYV' }
+    'U+E116': { code: 'WY', tag: 'WY', tier: 'core', name: '飠（繁体食旁）', secondKeys: ['Y'], detail: '新世纪版收「飠」在 W 键，实打需补点 Y（WY）', compare: '86 版三码 WYV · 98 版 WV · 新世纪版 WY' }
   };
 
   const DUAL_ROOTS_86_RID = {
@@ -2820,14 +2842,14 @@
     return cat === 'keyname' ? 'cls-keyname' : (cat === 'root' ? 'cls-root' : '');
   }
   const state = {
-    chars: [], selectedChar: '养', kbVersion: '98', inspectedKey: null, inspectedRid: null,
+    chars: [], selectedChar: '养', kbVersion: '86', inspectedKey: null, inspectedRid: null,
     returnTarget: null,
     placeholderRoot: null,
-    chartVersion: '98', activeTab: 'lookup',
-    learnVersion: '98', learnChapter98: 0, learnChapter86: 0, learnChapter06: 0,
+    chartVersion: '86', activeTab: 'lookup',
+    learnVersion: '86', learnChapter98: 0, learnChapter86: 0, learnChapter06: 0,
     missingVersion: '86', missingLetter: 'A', missingSubFilter: '', missingQuery: '', missingPageSize: 240,
-    orderDiffVersion: '98', orderDiffLetter: 'A', orderDiffCat: '', orderDiffSubFilter: '', orderDiffQuery: '', orderDiffPageSize: 240,
-    posterVersion: '98',
+    orderDiffVersion: '86', orderDiffLetter: 'A', orderDiffCat: '', orderDiffSubFilter: '', orderDiffQuery: '', orderDiffPageSize: 240,
+    posterVersion: '86',
     posterZoom: 0.92, posterShowMnemonic: true, posterSoftStyle: false,
     posterHighlightDual: false,
     posterSpotQuery: '', posterSelectedRoot: null
@@ -4329,11 +4351,11 @@
     }
     const orderDiff = getOrderDiffInfo(ch, d98, d86, d06);
     if (orderDiff) {
-      if (orderDiff.v98) badges.push(`<span class="badge order-diff-98" title="${esc(orderDiff.reason98)}">98 拆字≠笔顺</span>`);
       if (orderDiff.v86) badges.push(`<span class="badge order-diff-86" title="${esc(orderDiff.reason86)}">86 拆字≠笔顺</span>`);
+      if (orderDiff.v98) badges.push(`<span class="badge order-diff-98" title="${esc(orderDiff.reason98)}">98 拆字≠笔顺</span>`);
       if (orderDiff.v06) badges.push(`<span class="badge order-diff-06" title="${esc(orderDiff.reason06)}">06 拆字≠笔顺</span>`);
       const groups = [];
-      for (const [tag, flag, reason] of [['98', orderDiff.v98, orderDiff.reason98], ['86', orderDiff.v86, orderDiff.reason86], ['06', orderDiff.v06, orderDiff.reason06]]) {
+      for (const [tag, flag, reason] of [['86', orderDiff.v86, orderDiff.reason86], ['98', orderDiff.v98, orderDiff.reason98], ['06', orderDiff.v06, orderDiff.reason06]]) {
         if (!flag || !reason) continue;
         const found = groups.find(g => g.reason === reason);
         if (found) found.tags.push(tag);
@@ -4445,11 +4467,13 @@
     }
 
     const homocodes98Html = renderHomocodeStrip('98', c98, ch);
+    const diff98 = Boolean(c98 && ((c86 && c98 !== c86) || (c06 && c98 !== c06)));
+    const sub98 = diff98 ? '与 86/新世纪版存在差异（橙框标出差异码位）' : (d98 ? '矢量码元精确拆解' : '全码表匹配');
     card98.innerHTML = `
       <div class="ver-header">
         <div class="ver-title-wrap">
           <span class="ver-pill v98">98 版五笔</span>
-          <span style="font-size:12.5px;color:var(--text-3);">${d98 ? '矢量码元精确拆解' : '全码表匹配'}</span>
+          <span style="font-size:12.5px;color:var(--text-3);">${sub98}</span>
           ${orderDiff && orderDiff.v98 ? `<span class="badge order-diff-98" title="${esc(orderDiff.reason98)}">拆字≠笔顺</span>` : ''}
         </div>
         <div class="code-keycaps">
@@ -4464,9 +4488,10 @@
 
     const card86 = document.getElementById('card-86');
     let body86 = '';
-    let sub86 = c98 && c86 && c98 !== c86 ? '与 98 版拆法/编码不同（橙框标出差异码位）' : '对照视图';
+    const diff86 = Boolean(c86 && ((c98 && c86 !== c98) || (c06 && c86 !== c06)));
+    let sub86 = diff86 ? '与 98/新世纪版存在差异（橙框标出差异码位）' : (d86 && d86.isVector ? '矢量字根精确拆解' : '全码表匹配');
     if (d86 && d86.isVector && d86.steps.length) {
-      if (c98 === c86 || !c98) sub86 = '矢量字根精确拆解';
+      if (!diff86) sub86 = '矢量字根精确拆解';
       const { firstDual, secondOf, matched } = analyzeStepDuals('86', d86.steps);
       body86 = '<div class="steps-flow">' + d86.steps.map((st, idx) => {
         const m = KEYS_META[st.key] || {};
@@ -4504,7 +4529,7 @@
       }).join('') + '</div>';
     } else if (c86) {
       const sameCode = Boolean(d98 && d98.steps.length === c86.length && c98 === c86);
-      if (sameCode) sub86 = '98 / 86 同码矢量拆解';
+      if (sameCode) sub86 = '86 / 98 同码矢量拆解';
       const fallbackSteps = resolveFallback86Steps(ch, c86, d98);
       body86 = '<div class="steps-flow">' + Array.from(c86).map((k, idx) => {
         const h86 = ROOTS86[k.toLowerCase()]?.hint || '';
@@ -4547,7 +4572,7 @@
     if (card06) {
       let body06 = '';
       const diff06 = Boolean(c06 && ((c98 && c06 !== c98) || (c86 && c06 !== c86)));
-      let sub06 = diff06 ? '与 98/86 版存在差异（橙框标出差异码位）' : (d06 ? '矢量字根精确拆解' : '全码表匹配');
+      let sub06 = diff06 ? '与 86/98 版存在差异（橙框标出差异码位）' : (d06 ? '矢量字根精确拆解' : '全码表匹配');
       if (d06 && d06.steps.length) {
         if (!diff06) sub06 = '矢量字根精确拆解';
         const { firstDual, secondOf, matched } = analyzeStepDuals('06', d06.steps);
@@ -4955,8 +4980,8 @@
       <div class="card rev-guide-card">
         <div>
           <div class="ver-title-wrap" style="margin-bottom:4px;">
-            <span class="ver-pill v98">编码反查</span>
-            <strong>直接键入 1–4 位五笔字母（a–y，支持 z 万能学习键）即可实时反查 98 / 86 / 新世纪三版 103,329 字全库</strong>
+            <span class="ver-pill v86">编码反查</span>
+            <strong>直接键入 1–4 位五笔字母（a–y，支持 z 万能学习键）即可实时反查 86 / 98 / 新世纪三版 103,329 字全库</strong>
           </div>
           <p>用 <strong>z</strong> 可代替任意未知码位（如 <code>gqzz</code> 查 GQ 开头的四码字、<code>pwyz</code> 查 PWY 开头的四码字、<code>zgy</code> 查第 2–3 码为 GY 的字）；也可在已有汉字后直接续打编码，下方会自动弹出反查提示。</p>
         </div>
@@ -5037,12 +5062,12 @@
       ${statusBarHtml}
       <div class="rev-grid">
         <div class="card">
-          <div class="ver-title-wrap"><span class="ver-pill v98">98 版反查</span><strong>${code.toUpperCase()}</strong>${zTagHtml}<span style="color:var(--text-3);font-size:12px;">（${formatCount(r98)}，点击查看拆解）</span></div>
-          ${renderList('v98', r98)}
-        </div>
-        <div class="card">
           <div class="ver-title-wrap"><span class="ver-pill v86">86 版反查</span><strong>${code.toUpperCase()}</strong>${zTagHtml}<span style="color:var(--text-3);font-size:12px;">（${formatCount(r86)}，点击查看拆解）</span></div>
           ${renderList('v86', r86)}
+        </div>
+        <div class="card">
+          <div class="ver-title-wrap"><span class="ver-pill v98">98 版反查</span><strong>${code.toUpperCase()}</strong>${zTagHtml}<span style="color:var(--text-3);font-size:12px;">（${formatCount(r98)}，点击查看拆解）</span></div>
+          ${renderList('v98', r98)}
         </div>
         <div class="card">
           <div class="ver-title-wrap"><span class="ver-pill v06">新世纪反查</span><strong>${code.toUpperCase()}</strong>${zTagHtml}<span style="color:var(--text-3);font-size:12px;">（${formatCount(r06)}，点击查看拆解）</span></div>
@@ -5125,9 +5150,9 @@
     const realCount = state.chars.filter(c => c !== ROOT_PH).length;
     const hasPh = state.chars.includes(ROOT_PH) && state.placeholderRoot;
     const summaryTxt = hasPh
-      ? `主字根 + ${realCount} 个例字（其中 ${diffCount} 字在 98/86/新世纪版有差异，橙点标出）`
-      : `共 ${state.chars.length} 字（其中 ${diffCount} 字在 98/86/新世纪版有差异，橙点标出）`;
-    document.getElementById('ribbon-summary').innerHTML = `${esc(summaryTxt)} <span class="cat-legend"><span><i class="cat-swatch kn"></i>主键键名</span><span><i class="cat-swatch rt"></i>非主键字根</span><span><i class="cat-swatch ot"></i>键外字</span><span><i class="cat-dot od98"></i>98 拆字≠笔顺</span><span><i class="cat-dot od86"></i>86 拆字≠笔顺</span><span><i class="cat-dot od06"></i>06 拆字≠笔顺</span><span><i class="cat-dot df"></i>版本差异</span><span><i class="cat-diff-ch">A</i>编码差异字母</span><span><i class="cat-recog">${renderRecogIconSvg('98', 'E')}</i>末笔识别码（<i class="cat-recog is-none">${renderRecogIconSvg('98', '')}</i>无）</span><span><i class="cat-hc">2</i>右下角重码数（<span class="c98">98</span>/<span class="c86">86</span>/<span class="c06">06</span>）</span></span>`;
+      ? `主字根 + ${realCount} 个例字（其中 ${diffCount} 字在 86/98/新世纪版有差异，橙点标出）`
+      : `共 ${state.chars.length} 字（其中 ${diffCount} 字在 86/98/新世纪版有差异，橙点标出）`;
+    document.getElementById('ribbon-summary').innerHTML = `${esc(summaryTxt)} <span class="cat-legend"><span><i class="cat-swatch kn"></i>主键键名</span><span><i class="cat-swatch rt"></i>非主键字根</span><span><i class="cat-swatch ot"></i>键外字</span><span><i class="cat-dot od86"></i>86 拆字≠笔顺</span><span><i class="cat-dot od98"></i>98 拆字≠笔顺</span><span><i class="cat-dot od06"></i>06 拆字≠笔顺</span><span><i class="cat-dot df"></i>版本差异</span><span><i class="cat-diff-ch">A</i>编码差异字母</span><span><i class="cat-recog">${renderRecogIconSvg('86', 'E')}</i>末笔识别码（<i class="cat-recog is-none">${renderRecogIconSvg('86', '')}</i>无）</span><span><i class="cat-hc">2</i>右下角重码数（<span class="c86">86</span>/<span class="c98">98</span>/<span class="c06">06</span>）</span></span>`;
 
     const ribbon = document.getElementById('ribbon');
     ribbon.innerHTML = state.chars.map((ch, idx) => {
@@ -5147,15 +5172,15 @@
       const fmtRecogTip = (lbl, c, r) => !c ? `${lbl}:未收录` : (r ? `${lbl}:${r}(${RECOG_MAP[r] || '识别码'})` : `${lbl}:无`);
       const catTip = [
         catCls === 'cls-keyname' ? '主键键名（连击 4 下）' : (catCls === 'cls-root' ? '非主键字根 / 成字字根' : ''),
-        isCodeDiff ? `编码差异：98:${c98 || '未收录'} / 86:${c86 || '未收录'} / 06:${c06 || '未收录'}` : '',
-        isRecogDiff ? `末笔识别码差异：${fmtRecogTip('98', c98, r98)} / ${fmtRecogTip('86', c86, r86)} / ${fmtRecogTip('06', c06, r06)}` : '',
+        isCodeDiff ? `编码差异：86:${c86 || '未收录'} / 98:${c98 || '未收录'} / 06:${c06 || '未收录'}` : '',
+        isRecogDiff ? `末笔识别码差异：${fmtRecogTip('86', c86, r86)} / ${fmtRecogTip('98', c98, r98)} / ${fmtRecogTip('06', c06, r06)}` : '',
         hcBadge.tip,
-        orderDiff && orderDiff.v98 ? '98 版拆字≠笔顺：' + orderDiff.reason98 : '',
         orderDiff && orderDiff.v86 ? '86 版拆字≠笔顺：' + orderDiff.reason86 : '',
+        orderDiff && orderDiff.v98 ? '98 版拆字≠笔顺：' + orderDiff.reason98 : '',
         orderDiff && orderDiff.v06 ? '新世纪版拆字≠笔顺：' + orderDiff.reason06 : ''
       ].filter(Boolean).join(' · ');
       const orderDotsHtml = orderDiff
-        ? `<span class="order-dots">${orderDiff.v98 ? `<span class="order-dot v98" title="98 版拆字≠笔顺：${esc(orderDiff.reason98)}"></span>` : ''}${orderDiff.v86 ? `<span class="order-dot v86" title="86 版拆字≠笔顺：${esc(orderDiff.reason86)}"></span>` : ''}${orderDiff.v06 ? `<span class="order-dot v06" title="新世纪版拆字≠笔顺：${esc(orderDiff.reason06)}"></span>` : ''}</span>`
+        ? `<span class="order-dots">${orderDiff.v86 ? `<span class="order-dot v86" title="86 版拆字≠笔顺：${esc(orderDiff.reason86)}"></span>` : ''}${orderDiff.v98 ? `<span class="order-dot v98" title="98 版拆字≠笔顺：${esc(orderDiff.reason98)}"></span>` : ''}${orderDiff.v06 ? `<span class="order-dot v06" title="新世纪版拆字≠笔顺：${esc(orderDiff.reason06)}"></span>` : ''}</span>`
         : '';
       const renderDiffCode = (code, ...otherCodes) => {
         if (!code) return '----';
@@ -5175,14 +5200,14 @@
       };
       const codeHtml = isDiff
         ? `<div class="cd-multi">
-            <span class="cd-row v98${c98 ? '' : ' is-empty'}"><i>98</i><b>${renderDiffCode(c98, c86, c06)}</b>${renderRecogBadge('98', '98 版', c98, r98)}</span>
             <span class="cd-row v86${c86 ? '' : ' is-empty'}"><i>86</i><b>${renderDiffCode(c86, c98, c06)}</b>${renderRecogBadge('86', '86 版', c86, r86)}</span>
-            <span class="cd-row v06${c06 ? '' : ' is-empty'}"><i>06</i><b>${renderDiffCode(c06, c98, c86)}</b>${renderRecogBadge('06', '新世纪版', c06, r06)}</span>
+            <span class="cd-row v98${c98 ? '' : ' is-empty'}"><i>98</i><b>${renderDiffCode(c98, c86, c06)}</b>${renderRecogBadge('98', '98 版', c98, r98)}</span>
+            <span class="cd-row v06${c06 ? '' : ' is-empty'}"><i>06</i><b>${renderDiffCode(c06, c86, c98)}</b>${renderRecogBadge('06', '新世纪版', c06, r06)}</span>
           </div>`
-        : `<div class="cd">${esc(c98 || c06 || c86 || '----')}</div>`;
+        : `<div class="cd">${esc(c86 || c98 || c06 || '----')}</div>`;
       const diffTitle = isCodeDiff && isRecogDiff
-        ? '98/86/新世纪 编码与末笔识别码存在差异'
-        : (isRecogDiff ? '98/86/新世纪 末笔识别码存在差异' : '98/86/新世纪 编码存在差异');
+        ? '86/98/新世纪 编码与末笔识别码存在差异'
+        : (isRecogDiff ? '86/98/新世纪 末笔识别码存在差异' : '86/98/新世纪 编码存在差异');
       return `<button type="button" class="char-pill ${catCls} ${isDiff ? 'has-multi-cd' : ''} ${isRecogDiff ? 'has-recog-diff' : ''} ${isAct ? 'active' : ''}" data-idx="${idx}" ${catTip ? `title="${esc(catTip)}"` : ''}>
         ${orderDotsHtml}
         ${isDiff ? `<span class="diff-dot" title="${diffTitle}"></span>` : ''}
@@ -6282,7 +6307,7 @@
           </div>
           ${studyBox([
             '<strong>自检技巧：</strong>在本工具「拆解查询」首页，只要输入三版有差异的字，汉字方框内会自动用黄色方框高亮三版不同的编码字母，并在右侧以圆圈笔画图标标出末笔识别码（无识别码以空圈图标标示），点开卡片还能直接看到「识别码」步骤标签。',
-            '<strong>实操练习：</strong>把下方三版识别码最容易混淆的 10 个字导入首页，逐字核对 98 / 86 / 06 的末笔识别码角标差异。'
+            '<strong>实操练习：</strong>把下方三版识别码最容易混淆的 10 个字导入首页，逐字核对 86 / 98 / 06 的末笔识别码角标差异。'
           ], [
             { label: '🔎 对比识别码高频特例字', batch: '载团连边建笾式戏龙垂' }
           ])}
@@ -6338,7 +6363,7 @@
           </div>
           ${studyBox([
             '<strong>可视化查阅：</strong>点击下方「在 98 字根图中高亮双码」，即可直接打开高清 98 版字根图并自动点亮 4 组双码字根，同时用右下角 <span class="learn-badge-ext">扩</span> 角标浏览全部 21 个扩展码元的矢量字形。',
-            '<strong>深度对照：</strong>也可以打开「三版口诀表」，页面顶部内置《三版双码字根速查表》可直接对比 98 / 86 / 06 拆法差异。'
+            '<strong>深度对照：</strong>也可以打开「三版口诀表」，页面顶部内置《三版双码字根速查表》可直接对比 86 / 98 / 06 拆法差异。'
           ], [
             { label: '✨ 在 98 字根图中高亮双码', nav: 'poster', ver: '98', dual: true },
             { label: '🔎 批量拆解繁体扩展例字', batch: '飯飲鐵鳥馬門車貝齊齒韋龜' }
@@ -6438,13 +6463,13 @@
             </div>
           </div>
           <div class="learn-sec">
-            <h3>8.3 典型 98 / 86 同屏对比高频字（点击查看三版橙框差异标示）</h3>
+            <h3>8.3 典型 86 / 98 同屏对比高频字（点击查看三版橙框差异标示）</h3>
             ${exRow([['养','98:UGJJ'], ['万','98:GQE'], ['我','98:TRNY'], ['年','98:TGJ'], ['羊','98:UYTH'], ['夫','98:GGGY'], ['未','98:FGGY'], ['甘','98:FGHG'], ['气','98:RTGN'], ['母','98:XNNY'], ['行','98:TGSH'], ['速','98:SKPD'], ['广','98:OYGT'], ['力','98:ENT'], ['几','98:WTN'], ['船','98:TUWK']])}
             <div class="learn-tip"><strong>86 → 98 四步无痛过渡法：</strong>① 先记新增高频整码元（夫、未、甘、羊、气、毛、母、艮、业、皮）；② 巧用形似联想（如 <code>丘</code> 随 <code>斤</code> 在 R、<code>母</code> 随 <code>幺</code> 在 X）；③ 集中盲打上面 7 个换键字根的例字 3 遍；④ 留意少量拆序或框先拆变化（如 <code>我 TRNY</code>、<code>行 TGSH</code>、<code>速 SKPD</code>、<code>面 DLJF</code>）。</div>
           </div>
           ${studyBox([
             '<strong>进阶延伸：</strong>如果你想同时了解第三代官方规范，可以点击页面右上角切至「新世纪(06)教程」，它沿用了 98 版绝大多数迁移键位并进一步全面贴合小学语文规范笔顺。',
-            '<strong>一键对比：</strong>点击下方把 12 个最具代表性的 98/86/06 差异字整批导入「拆解查询」，同屏对比三版矢量拆解步骤！'
+            '<strong>一键对比：</strong>点击下方把 12 个最具代表性的 86/98/06 差异字整批导入「拆解查询」，同屏对比三版矢量拆解步骤！'
           ], [
             { label: '🔎 批量同屏对比三版差异字', batch: '养万我年羊夫未甘气母速面' },
             { label: '📋 打开三版字根对照表', nav: 'chart', ver: '98' }
@@ -6788,7 +6813,7 @@
             <div class="learn-tip"><strong>选型结论：</strong>若常在多台公用/老旧电脑打字且追求「随手就有」，<strong>86 版</strong>最稳；若个人主力机可控、喜欢严谨码元与超低重码，选 <strong>98 版</strong>；若零基础新手最看重「按小学笔顺自然拆字」，<strong>新世纪（06）版</strong>上手最快。</div>
           </div>
           ${studyBox([
-            '<strong>跨版核验：</strong>点击下方一键把 86 版最具代表性的 12 个差异字导入「拆解查询」，同时查看 98 / 86 / 06 三版拆解、橙框差异位与末笔识别码角标！'
+            '<strong>跨版核验：</strong>点击下方一键把 86 版最具代表性的 12 个差异字导入「拆解查询」，同时查看 86 / 98 / 06 三版拆解、橙框差异位与末笔识别码角标！'
           ], [
             { label: '🔎 批量同屏对比三版差异', batch: '养万我年夫羊广力几义母速' },
             { label: '📋 打开三版字根口诀对照', nav: 'chart', ver: '86' }
@@ -7027,7 +7052,7 @@
         html: () => `
           ${goalsBox([
             '掌握新世纪版 4 组规范强制补码双码字根（犭QT / 礻PY / 衤PU / 飠WY）',
-            '特别区分繁体食旁「飠」在三版中的不同拆法（06: WY · 98: WV · 86: WYV）',
+            '特别区分繁体食旁「飠」在三版中的不同拆法（86: WYV · 98: WV · 06: WY）',
             '系统认识 26 个扩展/繁体变体字根的两大分类（17 高频繁体偏旁 + 9 大字集细分变体）',
             '明确这 26 个变体字根属于全量开源字库扩展、非王永民简体官方表主根，按需查阅即可'
           ])}
@@ -7698,10 +7723,13 @@
 
     const visible = list.slice(0, state.missingPageSize);
     const cardsHtml = visible.map(it => {
-      const cdHtml = [
-        it.cA ? `<span class="mc-cd">${it.lblA}:${esc(it.cA)}</span>` : '',
-        it.cB ? `<span class="mc-cd">${it.lblB}:${esc(it.cB)}</span>` : ''
-      ].filter(Boolean).join('');
+      const pairs = (it.lblA === '98' && it.lblB === '86')
+        ? [[it.lblB, it.cB], [it.lblA, it.cA]]
+        : [[it.lblA, it.cA], [it.lblB, it.cB]];
+      const cdHtml = pairs
+        .filter(([, c]) => Boolean(c))
+        .map(([lbl, c]) => `<span class="mc-cd">${lbl}:${esc(c)}</span>`)
+        .join('');
       return `<button type="button" class="missing-char-card" data-miss-ch="${esc(it.ch)}" title="点击查看「${esc(it.ch)}」(${it.cpHex} · ${it.block}${it.py ? ' · ' + it.py : ''}) 的另两版拆解">
         <span class="mc-ch" data-glyph-char="${esc(it.ch)}">${esc(it.ch)}</span>
         ${it.py ? `<span class="mc-py">${esc(it.py)}</span>` : `<span class="mc-cp">${it.cpHex}</span>`}
@@ -7741,7 +7769,7 @@
   const ORDER_DIFF_CAT_META = {
     w: { label: '囗 全包围', short: '囗 全包围', desc: ORDER_DIFF_REASON.w },
     k: { label: '匚 左三包围', short: '匚 左三包围', desc: ORDER_DIFF_REASON.k },
-    g: { label: '戈/戊 包围', short: '戈/戊 包围', desc: ORDER_DIFF_REASON.g },
+    g: { label: '戈/弋/戊 包围', short: '戈/弋/戊 包围', desc: ORDER_DIFF_REASON.g },
     c: { label: '取大/整根', short: '取大/整根', desc: ORDER_DIFF_REASON.c },
     z: { label: '辶/廴 识别码', short: '辶/廴', desc: ORDER_DIFF_REASON.z },
     r: { label: '其他识别码', short: '识别码', desc: '末笔识别码与规范书写笔顺末笔不一致' }
@@ -8012,8 +8040,8 @@
     const cardsHtml = visible.map(it => {
       const meta = ORDER_DIFF_CAT_META[it.cat] || { label: '拆码≠笔顺', short: '拆码≠笔顺', desc: '' };
       const allCodesTip = [
-        it.c98 ? `98:${it.c98}${it.cat98 ? '⚠' : ''}` : '',
         it.c86 ? `86:${it.c86}${it.cat86 ? '⚠' : ''}` : '',
+        it.c98 ? `98:${it.c98}${it.cat98 ? '⚠' : ''}` : '',
         it.c06 ? `06:${it.c06}${it.cat06 ? '⚠' : ''}` : ''
       ].filter(Boolean).join(' · ');
       const tip = `点击查看「${it.ch}」(${it.cpHex} · ${it.block}${it.py ? ' · ' + it.py : ''}) 的三版拆解与笔顺动画\n${allCodesTip}\n${meta.label}：${meta.desc}`;
@@ -8217,8 +8245,8 @@
       } else {
         const chars = extractChars(q);
         if (chars.length === 1) {
-          const { c98, c86 } = getCodes(chars[0]);
-          codesHtml = `${c98 ? `<span class="hist-c98">98: ${c98}</span>` : ''}${c86 && c86 !== c98 ? `<span class="hist-c86">86: ${c86}</span>` : ''}`;
+          const { c98, c86, c06 } = getCodes(chars[0]);
+          codesHtml = `${c86 ? `<span class="hist-c98">86: ${c86}</span>` : ''}${c98 && c98 !== c86 ? `<span class="hist-c86">98: ${c98}</span>` : ''}${c06 && c06 !== c86 && c06 !== c98 ? `<span class="hist-c86">06: ${c06}</span>` : ''}`;
         } else if (chars.length > 1) {
           codesHtml = `<span class="hist-c86">${chars.length} 字</span>`;
         }
@@ -8555,7 +8583,7 @@
     {
       id: 'lv4', num: 4, shortName: 'Lv.4 单字全码', name: 'Lv.4 单字・三四码全码', tag: '单字·3-4键',
       color: '#2563eb', defaultSpeed: 10, maxPlanes: 2, quota: 8, planeKind: 'twin', wordLen: 1,
-      desc: '单字练习：高频三四码常用字（含末笔识别码与 98/86 经典对比字）',
+      desc: '单字练习：高频三四码常用字（含末笔识别码与 86/98 经典对比字）',
       pool: Array.from('养万军车春卷美赢能聚舞暴懂藏警魔霸露囊繁疆攀耀灌壤巍辩籍筹签简算管箭箱篇篮骤验骑骗驱驻驾鲜鲸鹏鹰鹤麓默鼓鼠鼻齐齿龄龙龟德慧毅谦诚勤敏智勇请谢谢您再见早安晚安快乐幸福健康平安顺利成功努力坚持梦想未来希望感谢理解信任尊重包容勇敢善良真诚热情耐心细心认真负责专业专注沟通协作')
     },
     {
@@ -8773,7 +8801,7 @@
   })();
 
   const game = {
-    version: '98',
+    version: '86',
     difficulty: 'easy', // 'easy' | 'medium' | 'hard'
     selectedStageIdx: 0,
     curStageIdx: 0,
@@ -9409,8 +9437,8 @@
         const { c98, c86, c06 } = getCodes(target.ch);
         const fullExtra = target.full && target.full !== target.primary ? ` · 全码 ${target.full}` : '';
         const others = [];
-        if (ver !== '98' && c98) others.push(`98版 ${c98}`);
         if (ver !== '86' && c86) others.push(`86版 ${c86}`);
+        if (ver !== '98' && c98) others.push(`98版 ${c98}`);
         if (ver !== '06' && c06) others.push(`新世纪 ${c06}`);
         const curFull = ver === '06' ? c06 : (ver === '98' ? c98 : c86);
         const hasDiff = (c98 && curFull && c98 !== curFull) || (c86 && curFull && c86 !== curFull) || (c06 && curFull && c06 !== curFull);
@@ -9485,7 +9513,7 @@
     pauseGameIfRunning();
     jumpToLookupChar(ch, { tab: 'game', label: '游戏练习' });
     recordHistory(ch);
-    showToast(`已反查「${ch}」的 98/86 码元拆解`);
+    showToast(`已反查「${ch}」的 86/98/新世纪 码元拆解`);
   }
 
   function triggerZHint() {
