@@ -1448,7 +1448,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.76</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.77</span></div>
         <div class="boot-sub">86 / 98 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1469,7 +1469,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.76</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.77</span></h1>
         <div class="sub">86 / 98 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1966,13 +1966,13 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.76';
-  const DATA_URL = './wubi-core.json?v=76';
+  const APP_VERSION = 'v1.77';
+  const DATA_URL = './wubi-core.json?v=77';
   const DATA_BYTES = 1121075;
-  const DICT_URL = './wubi-core-dict.json?v=76';
-  const MISSING_URL = './wubi-missing.json?v=76';
-  const ORDERDIFF_URL = './wubi-orderdiff.json?v=76';
-  const CODES_URL = './wubi-codes.json?v=76';
+  const DICT_URL = './wubi-core-dict.json?v=77';
+  const MISSING_URL = './wubi-missing.json?v=77';
+  const ORDERDIFF_URL = './wubi-orderdiff.json?v=77';
+  const CODES_URL = './wubi-codes.json?v=77';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -3498,7 +3498,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=76`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=77`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -3851,7 +3851,7 @@
   }
 
   async function getStrokeAnimData(ch, meta) {
-    // Tier 1: Direct calligraphic vector (9,581 native AnimCJK + 103 synthesized custom/component vectors tagged with direct[2]===1)
+    // Tier 1: Direct calligraphic vector (9,581 native AnimCJK + 104 synthesized custom/component vectors tagged with direct[2]===1)
     const direct = await getStrokeAnimRaw(ch, meta);
     if (direct && Array.isArray(direct[0]) && direct[0].length) {
       return { strokes: direct[0], medians: direct[1] || [], transforms: direct[0].map(() => ''), isComposed: false, isSynthesized: Boolean(direct[2]), isFiveStrokeDemo: false, strokeLabels: [] };
