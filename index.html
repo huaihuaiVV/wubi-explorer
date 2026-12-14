@@ -242,30 +242,45 @@
   .ribbon-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: var(--text-3); gap: 8px; flex-wrap: wrap; }
   .ribbon { display: flex; align-items: stretch; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
   .char-pill { position: relative; flex: 0 0 auto; min-width: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1.5px solid var(--border); background: var(--surface-2); border-radius: 11px; padding: 8px 8px 15px; text-align: center; cursor: pointer; transition: all .15s; color: var(--text); font-family: var(--font-ui); }
-  .char-pill.has-multi-cd { min-width: 72px; padding: 9px 8px 19px; }
+  .char-pill.has-multi-cd { min-width: 78px; padding: 9px 8px 19px; }
   .char-pill.has-recog-diff { min-width: 96px; padding: 9px 9px 19px; }
   .char-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
   .char-pill.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 2px 8px var(--accent-soft); }
   .char-pill .ch { font-size: 20px; font-weight: 600; line-height: 1.25; font-family: var(--font-ui); }
   .char-pill .cd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: 0.04em; line-height: 1.3; }
-  .char-pill .cd-multi { display: flex; flex-direction: column; align-items: stretch; gap: 1.5px; margin-top: 2px; }
+  .char-pill .cd-multi { display: flex; flex-direction: column; align-items: stretch; gap: 2px; margin-top: 2px; }
   .char-pill .cd-row { display: inline-flex; align-items: center; justify-content: flex-start; gap: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.22; white-space: nowrap; }
   .char-pill .cd-row i { font-style: normal; font-size: 9px; font-weight: 700; min-width: 13px; text-align: right; opacity: 0.88; }
-  .char-pill .cd-row b { font-weight: 700; letter-spacing: 0.03em; min-width: 28px; text-align: left; }
+  .char-pill .cd-row b { display: inline-flex; align-items: center; gap: 1px; font-weight: 700; min-width: 34px; text-align: left; }
+  .char-pill .cd-ch {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 8.5px; height: 14px; padding: 0 0.5px;
+    border-radius: 3px; line-height: 1; box-sizing: border-box;
+    border: 1px solid transparent;
+  }
+  .char-pill .cd-ch.is-diff {
+    border: 1.5px solid #eab308;
+    background: rgba(250, 204, 21, 0.24);
+    min-width: 11px; padding: 0 1px; font-weight: 800;
+  }
+  [data-theme="dark"] .char-pill .cd-ch.is-diff {
+    border-color: #fbbf24;
+    background: rgba(251, 191, 36, 0.22);
+  }
   .char-pill .cd-row.v98 i, .char-pill .cd-row.v98 b { color: var(--order-diff-98); }
   .char-pill .cd-row.v86 i, .char-pill .cd-row.v86 b { color: var(--order-diff-86); }
   .char-pill .cd-row.v06 i, .char-pill .cd-row.v06 b { color: var(--order-diff-06); }
   .char-pill .cd-row.is-empty b { color: var(--text-3); font-weight: 500; }
   .char-pill .cd-recog {
-    font-family: var(--font-ui); font-style: normal;
-    font-size: 9px; font-weight: 700; line-height: 1.15;
-    padding: 0.5px 3.5px; border-radius: 4px;
-    border: 1px solid transparent; letter-spacing: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 16px; height: 16px; padding: 1px; border-radius: 50%;
+    flex: 0 0 auto; box-sizing: border-box;
   }
-  .char-pill .cd-row.v98 .cd-recog { color: var(--order-diff-98); background: var(--order-diff-98-bg); border-color: var(--order-diff-98-bd); }
-  .char-pill .cd-row.v86 .cd-recog { color: var(--order-diff-86); background: var(--order-diff-86-bg); border-color: var(--order-diff-86-bd); }
-  .char-pill .cd-row.v06 .cd-recog { color: var(--order-diff-06); background: var(--order-diff-06-bg); border-color: var(--order-diff-06-bd); }
-  .char-pill .cd-row .cd-recog.is-none { color: var(--text-3); background: transparent; border: 1px dashed var(--border-strong); font-weight: 500; opacity: 0.85; }
+  .char-pill .cd-recog .recog-ico-svg { width: 14px; height: 14px; display: block; color: currentColor; }
+  .char-pill .cd-row.v98 .cd-recog { color: var(--order-diff-98); background: var(--order-diff-98-bg); }
+  .char-pill .cd-row.v86 .cd-recog { color: var(--order-diff-86); background: var(--order-diff-86-bg); }
+  .char-pill .cd-row.v06 .cd-recog { color: var(--order-diff-06); background: var(--order-diff-06-bg); }
+  .char-pill .cd-row .cd-recog.is-none { color: var(--text-3); background: transparent; opacity: 0.72; }
   .char-pill .diff-dot { position: absolute; top: 4px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--diff); }
   .char-pill .order-dots { position: absolute; top: 4px; left: 5px; display: inline-flex; align-items: center; gap: 2px; }
   .char-pill .order-dot { width: 6px; height: 6px; border-radius: 50%; display: block; }
@@ -345,13 +360,23 @@
     padding: 1px 4px; border-radius: 4px; margin-right: 4px; vertical-align: 1px;
     background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text-2);
   }
+  .cat-diff-ch {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-style: normal;
+    font-size: 9.5px; font-weight: 800; line-height: 1;
+    min-width: 12px; height: 14px; padding: 0 1.5px; border-radius: 3px;
+    margin-right: 4px; vertical-align: 0.5px;
+    color: var(--order-diff-98); border: 1.5px solid #eab308; background: rgba(250, 204, 21, 0.24);
+  }
+  [data-theme="dark"] .cat-diff-ch { border-color: #fbbf24; background: rgba(251, 191, 36, 0.22); }
   .cat-recog {
     display: inline-flex; align-items: center; justify-content: center;
-    font-family: var(--font-ui); font-style: normal;
-    font-size: 9px; font-weight: 700; line-height: 1.1;
-    padding: 1px 4px; border-radius: 4px; margin-right: 4px; vertical-align: 1px;
-    color: var(--order-diff-98); background: var(--order-diff-98-bg); border: 1px solid var(--order-diff-98-bd);
+    font-style: normal; width: 15px; height: 15px; padding: 0.5px; border-radius: 50%;
+    margin-right: 3px; vertical-align: -3px;
+    color: var(--order-diff-98); background: var(--order-diff-98-bg);
   }
+  .cat-recog .recog-ico-svg { width: 13px; height: 13px; display: block; color: currentColor; }
+  .cat-recog.is-none { color: var(--text-3); background: transparent; opacity: 0.78; margin: 0 2px; }
   .cat-legend .c98 { color: var(--order-diff-98); font-weight: 700; }
   .cat-legend .c86 { color: var(--order-diff-86); font-weight: 700; }
   .cat-legend .c06 { color: var(--order-diff-06); font-weight: 700; }
@@ -558,6 +583,40 @@
   .zoom-pill .zoom-val { min-width: 52px; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; color: var(--text-2); cursor: pointer; padding: 0 4px; }
   .poster-find { border: 1.5px solid var(--border-strong); background: var(--surface-2); color: var(--text); border-radius: 9px; padding: 5px 10px; font: inherit; font-size: 13px; width: 185px; outline: none; }
   .poster-find:focus { border-color: var(--accent); background: var(--surface); }
+
+  .export-menu-wrap { position: relative; display: inline-flex; }
+  .export-menu {
+    position: absolute; top: calc(100% + 6px); right: 0;
+    min-width: 274px; max-width: calc(100vw - 24px);
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 12px; padding: 6px; box-shadow: var(--shadow-md);
+    z-index: 60; display: flex; flex-direction: column; gap: 2px;
+  }
+  .export-menu.align-left { left: 0; right: auto; }
+  .export-menu-head {
+    font-size: 11px; font-weight: 700; color: var(--text-3);
+    padding: 4px 8px 6px; letter-spacing: 0.02em;
+  }
+  .export-menu-item {
+    border: 0; background: transparent; color: var(--text);
+    text-align: left; border-radius: 8px; padding: 7px 9px;
+    cursor: pointer; font-family: inherit;
+    display: flex; flex-direction: column; gap: 2px;
+    transition: background .12s;
+  }
+  .export-menu-item:hover, .export-menu-item:focus-visible { background: var(--surface-hover); outline: none; }
+  .export-menu-item:disabled { opacity: 0.55; cursor: wait; }
+  .export-menu-item .em-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+  .export-menu-item .em-main strong { font-weight: 700; color: var(--text); }
+  .export-menu-item .em-sub { font-size: 11px; color: var(--text-3); line-height: 1.3; }
+  .export-menu-item .em-badge {
+    font-style: normal; font-size: 10px; font-weight: 700; line-height: 1;
+    padding: 2px 6px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text-2);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .export-menu-item .em-badge.rec { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-family: var(--font-ui); }
+  .export-menu-sep { height: 1px; background: var(--border); margin: 3px 4px; }
 
   .poster-stage {
     position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
@@ -1372,7 +1431,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.69</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.70</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1393,7 +1452,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.69</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.70</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1539,7 +1598,33 @@
         <button id="poster-mnemonic-btn" class="icon-btn" type="button">显示口诀</button>
         <button id="poster-dual-btn" class="icon-btn" type="button" title="高亮当前版本双码字根（犭/礻/衤/飠）">高亮双码</button>
         <button id="poster-style-btn" class="icon-btn" type="button">柔和配色</button>
-        <button id="poster-export-btn" class="icon-btn" type="button" title="导出当前版本高清无损矢量字根图（SVG）">导出高清图</button>
+        <div class="export-menu-wrap" id="poster-export-wrap">
+          <button id="poster-export-btn" class="icon-btn" type="button" aria-haspopup="menu" aria-expanded="false" title="选择格式导出当前版本高清字根图（PNG / JPEG / WebP / SVG）">导出高清图 ▾</button>
+          <div id="poster-export-menu" class="export-menu hidden" role="menu" aria-label="选择导出高清字根图格式">
+            <div class="export-menu-head">选择高清字根图导出格式</div>
+            <button type="button" class="export-menu-item" role="menuitem" data-fmt="png-2x">
+              <span class="em-main"><strong>PNG 高清无损图</strong><em class="em-badge rec">推荐</em></span>
+              <span class="em-sub">3200 × 1960 (2×) · 清晰无损，适合日常查看与打印</span>
+            </button>
+            <button type="button" class="export-menu-item" role="menuitem" data-fmt="png-3x">
+              <span class="em-main"><strong>PNG 超清大图</strong><em class="em-badge">3×</em></span>
+              <span class="em-sub">4800 × 2940 (3×) · 印刷级超清，适合 A3/海报打印</span>
+            </button>
+            <button type="button" class="export-menu-item" role="menuitem" data-fmt="jpeg-2x">
+              <span class="em-main"><strong>JPEG 通用图片</strong><em class="em-badge">JPG</em></span>
+              <span class="em-sub">3200 × 1960 (2×) · 体积小兼容性好，适合相册/分享</span>
+            </button>
+            <button type="button" class="export-menu-item" role="menuitem" data-fmt="webp-2x">
+              <span class="em-main"><strong>WebP 轻量高清图</strong><em class="em-badge">WebP</em></span>
+              <span class="em-sub">3200 × 1960 (2×) · 高画质小体积，适合网页与现代设备</span>
+            </button>
+            <div class="export-menu-sep"></div>
+            <button type="button" class="export-menu-item" role="menuitem" data-fmt="svg">
+              <span class="em-main"><strong>SVG 无损矢量图</strong><em class="em-badge">SVG</em></span>
+              <span class="em-sub">1600 × 980 · 无限放大不模糊，可编辑原始矢量</span>
+            </button>
+          </div>
+        </div>
       </div>
       <div class="poster-controls">
         <input id="poster-find" class="poster-find" type="text" placeholder="输入汉字/键位高亮码元…" autocomplete="off" spellcheck="false" />
@@ -1834,12 +1919,12 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.69';
-  const DATA_URL = './wubi-core.json?v=69';
+  const APP_VERSION = 'v1.70';
+  const DATA_URL = './wubi-core.json?v=70';
   const DATA_BYTES = 1117576;
-  const DICT_URL = './wubi-core-dict.json?v=69';
-  const MISSING_URL = './wubi-missing.json?v=69';
-  const CODES_URL = './wubi-codes.json?v=69';
+  const DICT_URL = './wubi-core-dict.json?v=70';
+  const MISSING_URL = './wubi-missing.json?v=70';
+  const CODES_URL = './wubi-codes.json?v=70';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2218,6 +2303,31 @@
     'U+E13D': 'Y', 'U+E155': 'U', 'U+E171': 'I',
     'U+E1AD': 'N', 'U+E1DF': 'B', 'U+E1FA': 'V'
   };
+  const RECOG_KEY_TO_RID_98 = Object.fromEntries(Object.entries(RECOG_RIDS_98).map(([rid, k]) => [k, rid]));
+  const RECOG_KEY_TO_RID_86 = Object.fromEntries(Object.entries(RECOG_RIDS_86).map(([rid, k]) => [k, rid]));
+  function renderRecogIconSvg(ver, key) {
+    if (!key) {
+      return '<svg class="recog-ico-svg is-none" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.2 2.4"/><line x1="7.2" y1="16.8" x2="16.8" y2="7.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/></svg>';
+    }
+    const k = String(key).toUpperCase();
+    const use98First = ver === '98';
+    const rid98 = RECOG_KEY_TO_RID_98[k], rid86 = RECOG_KEY_TO_RID_86[k];
+    const info98 = rid98 ? SVGS98[rid98] : null;
+    const info86 = rid86 ? SVGS86[rid86] : null;
+    let info = null, vb = '22 23 108 108';
+    if (use98First) {
+      if (info98) { info = info98; vb = '22 23 108 108'; }
+      else if (info86) { info = info86; vb = '26 26 100 100'; }
+    } else {
+      if (info86) { info = info86; vb = '26 26 100 100'; }
+      else if (info98) { info = info98; vb = '22 23 108 108'; }
+    }
+    if (info) {
+      const [tr, d] = info;
+      return `<svg class="recog-ico-svg" viewBox="${vb}" aria-hidden="true"><g fill="currentColor" ${tr ? `transform="${esc(tr)}"` : ''}><path d="${esc(d)}"/></g></svg>`;
+    }
+    return '<svg class="recog-ico-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>';
+  }
 
   let ALL_C98 = null, ALL_C86 = null, ALL_C06 = null;
   let fullCodesStatus = CODES_URL ? 'idle' : 'loaded';
@@ -2863,7 +2973,7 @@
     if (!code) return '<span style="color:var(--text-3);font-size:13px;">未收录</span>';
     const others = otherCodes.filter(Boolean);
     return Array.from(code).map((k, i) => {
-      const diff = others.some(oc => oc[i] && oc[i] !== k);
+      const diff = others.some(oc => oc[i] !== k);
       return `<span class="keycap ${zoneClass(k)} ${diff ? 'diff-hl' : ''}" title="第${i+1}码：${k}（${KEYS_META[k]?.pos || ''} ${ZONE_NAMES[KEYS_META[k]?.zone] || ''}）">${k}</span>`;
     }).join('');
   }
@@ -4970,7 +5080,7 @@
     const summaryTxt = hasPh
       ? `主字根 + ${realCount} 个例字（其中 ${diffCount} 字在 98/86/新世纪版有差异，橙点标出）`
       : `共 ${state.chars.length} 字（其中 ${diffCount} 字在 98/86/新世纪版有差异，橙点标出）`;
-    document.getElementById('ribbon-summary').innerHTML = `${esc(summaryTxt)} <span class="cat-legend"><span><i class="cat-swatch kn"></i>主键键名</span><span><i class="cat-swatch rt"></i>非主键字根</span><span><i class="cat-swatch ot"></i>键外字</span><span><i class="cat-dot od98"></i>98 拆字≠笔顺</span><span><i class="cat-dot od86"></i>86 拆字≠笔顺</span><span><i class="cat-dot od06"></i>06 拆字≠笔顺</span><span><i class="cat-dot df"></i>版本差异</span><span><i class="cat-recog">识E</i>末笔识别码差异</span><span><i class="cat-hc">2</i>右下角重码数（<span class="c98">98</span>/<span class="c86">86</span>/<span class="c06">06</span>）</span></span>`;
+    document.getElementById('ribbon-summary').innerHTML = `${esc(summaryTxt)} <span class="cat-legend"><span><i class="cat-swatch kn"></i>主键键名</span><span><i class="cat-swatch rt"></i>非主键字根</span><span><i class="cat-swatch ot"></i>键外字</span><span><i class="cat-dot od98"></i>98 拆字≠笔顺</span><span><i class="cat-dot od86"></i>86 拆字≠笔顺</span><span><i class="cat-dot od06"></i>06 拆字≠笔顺</span><span><i class="cat-dot df"></i>版本差异</span><span><i class="cat-diff-ch">A</i>编码差异字母</span><span><i class="cat-recog">${renderRecogIconSvg('98', 'E')}</i>末笔识别码（<i class="cat-recog is-none">${renderRecogIconSvg('98', '')}</i>无）</span><span><i class="cat-hc">2</i>右下角重码数（<span class="c98">98</span>/<span class="c86">86</span>/<span class="c06">06</span>）</span></span>`;
 
     const ribbon = document.getElementById('ribbon');
     ribbon.innerHTML = state.chars.map((ch, idx) => {
@@ -5000,19 +5110,27 @@
       const orderDotsHtml = orderDiff
         ? `<span class="order-dots">${orderDiff.v98 ? `<span class="order-dot v98" title="98 版拆字≠笔顺：${esc(orderDiff.reason98)}"></span>` : ''}${orderDiff.v86 ? `<span class="order-dot v86" title="86 版拆字≠笔顺：${esc(orderDiff.reason86)}"></span>` : ''}${orderDiff.v06 ? `<span class="order-dot v06" title="新世纪版拆字≠笔顺：${esc(orderDiff.reason06)}"></span>` : ''}</span>`
         : '';
-      const renderRecogBadge = (verName, code, rKey) => {
+      const renderDiffCode = (code, ...otherCodes) => {
+        if (!code) return '----';
+        const others = otherCodes.filter(Boolean);
+        return Array.from(code).map((k, i) => {
+          const isChDiff = others.some(oc => oc[i] !== k);
+          return `<span class="cd-ch${isChDiff ? ' is-diff' : ''}">${esc(k)}</span>`;
+        }).join('');
+      };
+      const renderRecogBadge = (ver, verName, code, rKey) => {
         if (!isRecogDiff || !code) return '';
         if (rKey) {
           const desc = RECOG_MAP[rKey] ? `（${RECOG_MAP[rKey]}）` : '';
-          return `<em class="cd-recog" title="${esc(verName)}末笔识别码：${esc(rKey)}${esc(desc)}">识${esc(rKey)}</em>`;
+          return `<em class="cd-recog" aria-label="${esc(verName)}末笔识别码：${esc(rKey)}${esc(desc)}" title="${esc(verName)}末笔识别码：${esc(rKey)}${esc(desc)}">${renderRecogIconSvg(ver, rKey)}</em>`;
         }
-        return `<em class="cd-recog is-none" title="${esc(verName)}无末笔识别码">无识</em>`;
+        return `<em class="cd-recog is-none" aria-label="${esc(verName)}无末笔识别码" title="${esc(verName)}无末笔识别码">${renderRecogIconSvg(ver, '')}</em>`;
       };
       const codeHtml = isDiff
         ? `<div class="cd-multi">
-            <span class="cd-row v98${c98 ? '' : ' is-empty'}"><i>98</i><b>${esc(c98 || '----')}</b>${renderRecogBadge('98 版', c98, r98)}</span>
-            <span class="cd-row v86${c86 ? '' : ' is-empty'}"><i>86</i><b>${esc(c86 || '----')}</b>${renderRecogBadge('86 版', c86, r86)}</span>
-            <span class="cd-row v06${c06 ? '' : ' is-empty'}"><i>06</i><b>${esc(c06 || '----')}</b>${renderRecogBadge('新世纪版', c06, r06)}</span>
+            <span class="cd-row v98${c98 ? '' : ' is-empty'}"><i>98</i><b>${renderDiffCode(c98, c86, c06)}</b>${renderRecogBadge('98', '98 版', c98, r98)}</span>
+            <span class="cd-row v86${c86 ? '' : ' is-empty'}"><i>86</i><b>${renderDiffCode(c86, c98, c06)}</b>${renderRecogBadge('86', '86 版', c86, r86)}</span>
+            <span class="cd-row v06${c06 ? '' : ' is-empty'}"><i>06</i><b>${renderDiffCode(c06, c98, c86)}</b>${renderRecogBadge('06', '新世纪版', c06, r06)}</span>
           </div>`
         : `<div class="cd">${esc(c98 || c06 || c86 || '----')}</div>`;
       const diffTitle = isCodeDiff && isRecogDiff
@@ -5360,7 +5478,7 @@
     requestAnimationFrame(() => applyPosterZoom(state.posterZoom));
   }
 
-  function exportPosterSvg() {
+  function buildPosterSvg() {
     const ver = state.posterVersion === '06' ? '06' : (state.posterVersion === '86' ? '86' : '98');
     const is98 = ver === '98', is06 = ver === '06';
     const soft = state.posterSoftStyle;
@@ -5375,7 +5493,7 @@
     const subTitle = is98
       ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 22 个繁体/扩展码元 · Wubi Explorer 导出'
       : (is06
-        ? '五区二十五键完整字根与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 27 个扩展/繁体变体字根 · Wubi Explorer 导出'
+        ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 27 个扩展/繁体变体字根 · Wubi Explorer 导出'
         : '五区二十五键完整字根与助记口诀 · 左上角标示双码字根（犭/礻/衤）· Wubi Explorer 高清无损导出');
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
@@ -5467,22 +5585,129 @@
       parts.push(`<text x="${lx + 24}" y="${H - 35}" font-family="-apple-system,PingFang SC,sans-serif" font-size="14" font-weight="600" fill="#374151">${lbl}</text>`);
     });
     parts.push('</svg>');
-    const svgStr = parts.join('\n');
+    return { ver, svgStr: parts.join('\n'), width: W, height: H };
+  }
+
+  const POSTER_EXPORT_FORMATS = {
+    'png-2x':  { mime: 'image/png',  ext: 'png',  scale: 2, quality: undefined, suffix: 'hd-2x',  label: 'PNG 高清图' },
+    'png-3x':  { mime: 'image/png',  ext: 'png',  scale: 3, quality: undefined, suffix: 'uhd-3x', label: 'PNG 超清图' },
+    'jpeg-2x': { mime: 'image/jpeg', ext: 'jpg',  scale: 2, quality: 0.93,      suffix: 'hd-2x',  label: 'JPEG 图片' },
+    'webp-2x': { mime: 'image/webp', ext: 'webp', scale: 2, quality: 0.94,      suffix: 'hd-2x',  label: 'WebP 图片' },
+    'svg':     { mime: 'image/svg+xml;charset=utf-8', ext: 'svg', scale: 1, quality: undefined, suffix: 'hd', label: 'SVG 矢量图' }
+  };
+
+  function triggerBlobDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+  }
+
+  function loadSvgAsImage(svgStr) {
+    const loadFromUrl = (url, revoke) => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => { if (revoke) URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = (err) => { if (revoke) URL.revokeObjectURL(url); reject(err || new Error('svg load failed')); };
+      img.src = url;
+    });
+    const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+    const blobUrl = URL.createObjectURL(blob);
+    return loadFromUrl(blobUrl, true).catch(() => {
+      const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+      return loadFromUrl(dataUrl, false);
+    });
+  }
+
+  function canvasSupportsMime(mime) {
     try {
-      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `wubi-${ver}-roots-hd.svg`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-      showToast(`已导出高清矢量字根图：wubi-${ver}-roots-hd.svg`);
+      const c = document.createElement('canvas');
+      c.width = 1; c.height = 1;
+      return c.toDataURL(mime).startsWith(`data:${mime}`);
     } catch (_) {
-      showToast('当前环境不支持直接下载文件');
+      return false;
     }
   }
+
+  function canvasToBlobAsync(canvas, mime, quality) {
+    return new Promise((resolve, reject) => {
+      if (typeof canvas.toBlob === 'function') {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error('toBlob returned null'));
+        }, mime, quality);
+        return;
+      }
+      try {
+        const dataUrl = canvas.toDataURL(mime, quality);
+        const parts = dataUrl.split(',');
+        const bin = atob(parts[1] || '');
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        resolve(new Blob([bytes], { type: mime }));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  let posterExportBusy = false;
+  async function exportPoster(fmt = 'png-2x') {
+    if (posterExportBusy) return;
+    let spec = POSTER_EXPORT_FORMATS[fmt] || POSTER_EXPORT_FORMATS['png-2x'];
+    const { ver, svgStr, width, height } = buildPosterSvg();
+
+    if (fmt === 'svg') {
+      try {
+        const filename = `wubi-${ver}-roots-hd.svg`;
+        const blob = new Blob([svgStr], { type: spec.mime });
+        triggerBlobDownload(blob, filename);
+        showToast(`已导出高清矢量字根图：${filename}`);
+      } catch (_) {
+        showToast('当前环境不支持直接下载文件');
+      }
+      return;
+    }
+
+    const btn = document.getElementById('poster-export-btn');
+    posterExportBusy = true;
+    const prevTxt = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '生成中…'; }
+    try {
+      let fallbackNote = '';
+      if (spec.mime === 'image/webp' && !canvasSupportsMime('image/webp')) {
+        spec = POSTER_EXPORT_FORMATS['png-2x'];
+        fallbackNote = '（当前浏览器不支持 WebP，已改存 PNG）';
+      }
+      const cw = width * spec.scale;
+      const ch = height * spec.scale;
+      const img = await loadSvgAsImage(svgStr);
+      const canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('no 2d context');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, cw, ch);
+      const blob = await canvasToBlobAsync(canvas, spec.mime, spec.quality);
+      const filename = `wubi-${ver}-roots-${spec.suffix}.${spec.ext}`;
+      triggerBlobDownload(blob, filename);
+      showToast(`已导出${spec.label}（${cw}×${ch}）：${filename}${fallbackNote}`);
+    } catch (_) {
+      showToast('位图生成失败，请改选 SVG 矢量图导出');
+    } finally {
+      posterExportBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = prevTxt || '导出高清图 ▾'; }
+    }
+  }
+  function exportPosterSvg() { return exportPoster('svg'); }
 
   function renderPosterDetailBar() {
     const bar = document.getElementById('poster-detail-bar');
@@ -6012,7 +6237,7 @@
             ${exRow([['载','FALD'], ['团','LFTE'], ['连','LPK'], ['边','EPE'], ['建','VGPK'], ['笾','TEPU'], ['式','AAYI'], ['床','OSI'], ['看','RHF'], ['友','DCU']])}
           </div>
           ${studyBox([
-            '<strong>自检技巧：</strong>在本工具「拆解查询」首页，只要输入任意包含识别码的字，汉字方框内会自动用橙色角标标出三版识别码差异（如 <code>识E</code> / <code>无识</code>），点开卡片还能直接看到「识别码」步骤标签。',
+            '<strong>自检技巧：</strong>在本工具「拆解查询」首页，只要输入三版有差异的字，汉字方框内会自动用黄色方框高亮三版不同的编码字母，并在右侧以圆圈笔画图标标出末笔识别码（无识别码以空圈图标标示），点开卡片还能直接看到「识别码」步骤标签。',
             '<strong>实操练习：</strong>把下方三版识别码最容易混淆的 10 个字导入首页，逐字核对 98 / 86 / 06 的末笔识别码角标差异。'
           ], [
             { label: '🔎 对比识别码高频特例字', batch: '载团连边建笾式戏龙垂' }
@@ -6734,7 +6959,7 @@
           <div class="learn-sec">
             <h3>5.2 新世纪版识别码五大重点辨析</h3>
             <ol>
-              <li><strong>「垂」三版各不相同</strong>：86 版判上下横 <code>TGAF</code>，98 版判杂合横 <code>TFAD</code>，新世纪拆「丿+土+艹+一」取 <code>TFAG</code>（点击下方例字可在汉字方框上直接看到三版 <code>识</code> 角标对比）。</li>
+              <li><strong>「垂」三版各不相同</strong>：86 版判上下横 <code>TGAF</code>，98 版判杂合横 <code>TFAD</code>，新世纪拆「丿+土+艹+一」取 <code>TFAG</code>（点击下方例字可在汉字方框上直接看到三版识别码圆圈图标与黄框差异字母对比）。</li>
               <li><strong>「式 / 戏 / 龙」按真实末笔取点</strong>：与 98 版一样按规范末笔「点」判杂合/左右——<code>式 AAYI</code>、<code>戏 CAY</code>、<code>龙 DXYI</code>（彻底纠偏 86 版的 <code>AAD / CAT / DXV</code>）。</li>
               <li><strong>「辶 / 廴」半包围字取内部末笔（杂合型）</strong>：如 <code>连 LPK</code>（车末竖）、<code>边 EPE</code>（力末撇，注意 86 为 LPV）、<code>建 VGPK</code>、<code>延 THPV</code>、<code>退 VEPI</code>、<code>速 GKIP</code>；而上下结构含「辶」的 <code>笾 TEPU</code> 仍取「辶」末笔点 + 上下型 <code>U</code>。</li>
               <li><strong>带单独点或单笔画相连一律杂合型</strong>：如 <code>义 YRI</code>、<code>太 DYI</code>、<code>勺 QYI</code>、<code>主 YGD</code>。</li>
@@ -6743,7 +6968,7 @@
             ${exRow([['垂','TFAG'], ['式','AAYI'], ['戏','CAY'], ['建','VGPK'], ['延','THPV'], ['速','GKIP'], ['连','LPK'], ['边','EPE'], ['退','VEPI'], ['笾','TEPU'], ['义','YRI'], ['团','LFTE']])}
           </div>
           ${studyBox([
-            '<strong>小技巧：</strong>在首页查询任意字时，只要三版末笔识别码不同，汉字方框就会自动在对应版本编码右侧标出 <code>识X</code> / <code>无识</code> 提示，非常便于集中攻克识别码差异字。'
+            '<strong>小技巧：</strong>在首页查询任意字时，只要三版末笔识别码或编码不同，汉字方框就会自动用黄色方框高亮差异字母，并在对应版本右侧以圆圈笔画图标（无识别码为空圈图标）标示末笔识别码，非常便于集中攻克差异字。'
           ], [
             { label: '🔎 批量核对 06 版识别码重点字', batch: '垂式戏建延边退笾团叭只' }
           ])}
@@ -7732,7 +7957,43 @@
     renderPoster();
     renderPosterDetailBar();
   };
-  document.getElementById('poster-export-btn').onclick = () => exportPosterSvg();
+  const posterExportBtn = document.getElementById('poster-export-btn');
+  const posterExportMenu = document.getElementById('poster-export-menu');
+  const posterExportWrap = document.getElementById('poster-export-wrap');
+  const closePosterExportMenu = () => {
+    if (!posterExportMenu || posterExportMenu.classList.contains('hidden')) return;
+    posterExportMenu.classList.add('hidden');
+    if (posterExportBtn) posterExportBtn.setAttribute('aria-expanded', 'false');
+  };
+  if (posterExportBtn && posterExportMenu) {
+    posterExportBtn.onclick = (e) => {
+      e.stopPropagation();
+      const willOpen = posterExportMenu.classList.contains('hidden');
+      if (willOpen) {
+        posterExportMenu.classList.remove('align-left');
+        posterExportMenu.classList.remove('hidden');
+        const rect = posterExportMenu.getBoundingClientRect();
+        if (rect.left < 10) posterExportMenu.classList.add('align-left');
+        posterExportBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        closePosterExportMenu();
+      }
+    };
+    posterExportMenu.querySelectorAll('.export-menu-item[data-fmt]').forEach(item => {
+      item.onclick = (e) => {
+        e.stopPropagation();
+        const fmt = item.getAttribute('data-fmt') || 'png-2x';
+        closePosterExportMenu();
+        exportPoster(fmt);
+      };
+    });
+    document.addEventListener('click', (e) => {
+      if (posterExportWrap && !posterExportWrap.contains(e.target)) closePosterExportMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePosterExportMenu();
+    });
+  }
   document.getElementById('z-in').onclick = () => applyPosterZoom(state.posterZoom + 0.15);
   document.getElementById('z-out').onclick = () => applyPosterZoom(state.posterZoom - 0.15);
   document.getElementById('z-val').onclick = () => applyPosterZoom(1.0);
