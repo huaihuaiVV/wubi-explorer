@@ -1448,7 +1448,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.73</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.74</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1469,7 +1469,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.73</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.74</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1966,13 +1966,13 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.73';
-  const DATA_URL = './wubi-core.json?v=73';
-  const DATA_BYTES = 1117576;
-  const DICT_URL = './wubi-core-dict.json?v=73';
-  const MISSING_URL = './wubi-missing.json?v=73';
-  const ORDERDIFF_URL = './wubi-orderdiff.json?v=73';
-  const CODES_URL = './wubi-codes.json?v=73';
+  const APP_VERSION = 'v1.74';
+  const DATA_URL = './wubi-core.json?v=74';
+  const DATA_BYTES = 1117558;
+  const DICT_URL = './wubi-core-dict.json?v=74';
+  const MISSING_URL = './wubi-missing.json?v=74';
+  const ORDERDIFF_URL = './wubi-orderdiff.json?v=74';
+  const CODES_URL = './wubi-codes.json?v=74';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2149,6 +2149,8 @@
     '万': { cat: 'c', v98: false, v86: true, v06: false, reason86: '86 版先拆「厂（一丿）」再拆「𠃌」，与实际笔顺「一→𠃌→丿」不同（98/新世纪版按「一→𠃌」顺笔顺）' },
     '凹': { cat: 'c', v98: false, v86: true, v06: false, reason86: '86 版先拆两个「冂」再拆底横「一」，与实际笔顺「丨→∟→丨→𠃌→一」不同（98/新世纪版顺笔顺）' },
     '兜': { cat: 'c', v98: false, v86: true, v06: false, reason86: '86 版先拆左侧再拆中间「白」，与标准笔顺先写中间「白」不同（98/新世纪版先拆「白」顺笔顺）' },
+    '垂': { cat: 'c', v98: true, v86: true, v06: false, reason98: '98 版按取大优先拆出「士」与「龷」，笔画跨序穿插，与规范笔顺不同（新世纪版拆「丿→十→龷→一」顺笔顺）', reason86: '86 版拆「丿→一→艹→士」，跳过第 3 画中竖先拆「艹」，与规范笔顺不同（新世纪版顺笔顺）' },
+    '肃': { cat: 'c', v98: false, v86: true, v06: true, reason86: '86 版下部先拆两侧点撇再拆中间竖画且末笔识别码取竖（K），与规范笔顺「⺕→丨→丿丨→八」不同（98 版顺笔顺）', reason06: '新世纪版沿用 86 拆法（VIJK），先拆两侧再拆中间且识别码取竖（K），与规范笔顺不同（98 版顺笔顺）' },
     '面': { cat: 'w', v98: true, v86: false, v06: false, reason98: '98 版先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86/新世纪版拆上框「冂」→内部→底横，顺笔顺）' },
     '缅': { cat: 'w', v98: true, v86: false, v06: false, reason98: '98 版右部「面」先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86/新世纪版顺笔顺）' },
     '湎': { cat: 'w', v98: true, v86: false, v06: false, reason98: '98 版右部「面」先取全包围外框「囗」再拆内部，与实际笔顺最后封底横不同（86/新世纪版顺笔顺）' },
@@ -2210,8 +2212,8 @@
         v86 = true;
         reason98 = ORDER_DIFF_REASON[mapped];
         reason86 = ORDER_DIFF_REASON[mapped];
-        // 新世纪五笔对「戈/戊」及部分传统顺笔字改按规范笔顺取码，仅全包围「囗」/左三包围「匚」/走之识别码沿用规则
-        if (mapped === 'w' || mapped === 'k' || mapped === 'z') {
+        // 新世纪五笔对「戈/戊」改按规范笔顺取码，全包围「囗」/左三包围「匚」/走之识别码/穿插整根沿用规则
+        if (mapped === 'w' || mapped === 'k' || mapped === 'z' || mapped === 'c') {
           v06 = true;
           reason06 = ORDER_DIFF_REASON[mapped];
         }

@@ -1,12 +1,12 @@
-const CACHE_NAME = 'wubi-explorer-pwa-v73';
+const CACHE_NAME = 'wubi-explorer-pwa-v74';
 const FONT_CACHE_NAME = 'wubi-explorer-fonts-v2';
 const ASSETS = [
   './',
   './index.html',
-  './wubi-core.json?v=73',
-  './wubi-core-dict.json?v=73',
-  './wubi-codes.json?v=73',
-  './wubi-orderdiff.json?v=73',
+  './wubi-core.json?v=74',
+  './wubi-core-dict.json?v=74',
+  './wubi-codes.json?v=74',
+  './wubi-orderdiff.json?v=74',
   './manifest.json',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
