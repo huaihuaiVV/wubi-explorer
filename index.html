@@ -108,6 +108,7 @@
   }
   .brand .sub { font-size: 12px; color: var(--text-3); }
   .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .top-actions .seg { flex-wrap: wrap; max-width: 100%; }
 
   .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
   .seg button {
@@ -824,6 +825,22 @@
   .missing-char-card .mc-cp { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--text-3); }
   .missing-char-card .mc-codes { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 1px; }
   .missing-char-card .mc-cd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; padding: 1px 4px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); }
+  .missing-char-card .mc-cd.is-ver { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); color: var(--accent); }
+  .od-cat-tag { font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); line-height: 1.35; white-space: nowrap; }
+  .od-cat-tag.cat-w { background: rgba(245, 158, 11, 0.13); border-color: rgba(245, 158, 11, 0.36); color: #b45309; }
+  .od-cat-tag.cat-k { background: rgba(14, 165, 233, 0.13); border-color: rgba(14, 165, 233, 0.36); color: #0369a1; }
+  .od-cat-tag.cat-g { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.34); color: #b91c1c; }
+  .od-cat-tag.cat-c { background: rgba(139, 92, 246, 0.13); border-color: rgba(139, 92, 246, 0.36); color: #6d28d9; }
+  .od-cat-tag.cat-z { background: rgba(16, 185, 129, 0.13); border-color: rgba(16, 185, 129, 0.36); color: #047857; }
+  .od-cat-tag.cat-r { background: rgba(236, 72, 153, 0.12); border-color: rgba(236, 72, 153, 0.34); color: #be185d; }
+  [data-theme="dark"] .od-cat-tag.cat-w { color: #fbbf24; }
+  [data-theme="dark"] .od-cat-tag.cat-k { color: #38bdf8; }
+  [data-theme="dark"] .od-cat-tag.cat-g { color: #f87171; }
+  [data-theme="dark"] .od-cat-tag.cat-c { color: #c4b5fd; }
+  [data-theme="dark"] .od-cat-tag.cat-z { color: #34d399; }
+  [data-theme="dark"] .od-cat-tag.cat-r { color: #f472b6; }
+  .od-cat-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .od-cat-label { font-size: 11.5px; color: var(--text-3); font-weight: 600; margin-right: 2px; }
   .missing-empty { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 16px; text-align: center; color: var(--text-3); font-size: 13.5px; }
   .missing-more-wrap { text-align: center; margin-top: 14px; }
 
@@ -1431,7 +1448,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.72</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.73</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1452,7 +1469,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.72</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.73</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1463,6 +1480,7 @@
         <button id="tab-chart" type="button">三版口诀表</button>
         <button id="tab-learn" type="button">五笔知识学习</button>
         <button id="tab-missing" type="button">未收录字</button>
+        <button id="tab-orderdiff" type="button">拆字≠笔顺</button>
         <button id="tab-game" type="button">游戏练习</button>
       </div>
       <div class="font-pop-wrap">
@@ -1721,6 +1739,33 @@
     <div id="missing-body"></div>
   </section>
 
+  <!-- VIEW 5B: ORDER-DIFF CHARACTERS BY VERSION (98 / 86 / 06 · A-Z PINYIN) -->
+  <section id="view-orderdiff" class="hidden">
+    <div class="missing-header-card">
+      <div>
+        <h2>98 / 86 / 新世纪 拆字≠笔顺汉字总览</h2>
+        <div id="od-head-sub" class="sub">汇总全库中五笔拆码顺序或末笔识别码与规范书写笔顺不一致的汉字（含全包围「囗」、左三包围「匚」、戈/戊包围、取大整根拆码及识别码冲突），按拼音 A–Z 检索，点击任意字查看三版拆解与笔顺动画。</div>
+      </div>
+      <div class="seg">
+        <button id="od-v98" class="active" type="button">98 版</button>
+        <button id="od-v86" type="button">86 版</button>
+        <button id="od-v06" type="button">新世纪</button>
+      </div>
+    </div>
+
+    <div class="missing-filter-card">
+      <div id="od-az-bar" class="az-bar"></div>
+      <div id="od-cat-bar" class="od-cat-bar"></div>
+      <div class="missing-subbar">
+        <div id="od-sub-chips" class="missing-chips"></div>
+        <input id="od-search" class="missing-search" type="text" placeholder="按拼音、汉字、五笔码或 U+ 过滤…" autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+
+    <div id="od-summary" class="missing-summary"></div>
+    <div id="od-body"></div>
+  </section>
+
   <!-- VIEW 6: WUBI COASTAL DEFENSE GAME (游戏练习) -->
   <section id="view-game" class="hidden">
     <div class="game-toolbar">
@@ -1916,16 +1961,18 @@
 <script id="wubi-data" type="application/json"></script>
 <script id="wubi-dict" type="application/json"></script>
 <script id="wubi-missing" type="application/json"></script>
+<script id="wubi-orderdiff" type="application/json"></script>
 <script id="wubi-anim-gz" type="text/plain"></script>
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.72';
-  const DATA_URL = './wubi-core.json?v=72';
+  const APP_VERSION = 'v1.73';
+  const DATA_URL = './wubi-core.json?v=73';
   const DATA_BYTES = 1117576;
-  const DICT_URL = './wubi-core-dict.json?v=72';
-  const MISSING_URL = './wubi-missing.json?v=72';
-  const CODES_URL = './wubi-codes.json?v=72';
+  const DICT_URL = './wubi-core-dict.json?v=73';
+  const MISSING_URL = './wubi-missing.json?v=73';
+  const ORDERDIFF_URL = './wubi-orderdiff.json?v=73';
+  const CODES_URL = './wubi-codes.json?v=73';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2215,6 +2262,12 @@
       }
     }
 
+    const c98Has = Boolean(d98Opt ? d98Opt.code : C98[ch]);
+    const c86Has = Boolean(d86Opt ? d86Opt.code : C86[ch]);
+    const c06Has = Boolean(d06Opt ? d06Opt.code : C06[ch]);
+    if (!c98Has) { v98 = false; reason98 = ''; }
+    if (!c86Has) { v86 = false; reason86 = ''; }
+    if (!c06Has) { v06 = false; reason06 = ''; }
     if (!v98 && !v86 && !v06) return null;
     return { cat, v98, v86, v06, reason98, reason86, reason06, reason: reason98 || reason86 || reason06 };
   }
@@ -2771,6 +2824,7 @@
     chartVersion: '98', activeTab: 'lookup',
     learnVersion: '98', learnChapter98: 0, learnChapter86: 0, learnChapter06: 0,
     missingVersion: '86', missingLetter: 'A', missingSubFilter: '', missingQuery: '', missingPageSize: 240,
+    orderDiffVersion: '98', orderDiffLetter: 'A', orderDiffCat: '', orderDiffSubFilter: '', orderDiffQuery: '', orderDiffPageSize: 240,
     posterVersion: '98',
     posterZoom: 0.92, posterShowMnemonic: true, posterSoftStyle: false,
     posterHighlightDual: false,
@@ -7399,6 +7453,8 @@
     document.getElementById('tab-learn').classList.toggle('active', tab === 'learn');
     const tabMissingEl = document.getElementById('tab-missing');
     if (tabMissingEl) tabMissingEl.classList.toggle('active', tab === 'missing');
+    const tabOdEl = document.getElementById('tab-orderdiff');
+    if (tabOdEl) tabOdEl.classList.toggle('active', tab === 'orderdiff');
     document.getElementById('tab-game').classList.toggle('active', tab === 'game');
     document.getElementById('view-lookup').classList.toggle('hidden', tab !== 'lookup');
     document.getElementById('view-poster').classList.toggle('hidden', tab !== 'poster');
@@ -7406,6 +7462,8 @@
     document.getElementById('view-learn').classList.toggle('hidden', tab !== 'learn');
     const viewMissingEl = document.getElementById('view-missing');
     if (viewMissingEl) viewMissingEl.classList.toggle('hidden', tab !== 'missing');
+    const viewOdEl = document.getElementById('view-orderdiff');
+    if (viewOdEl) viewOdEl.classList.toggle('hidden', tab !== 'orderdiff');
     document.getElementById('view-game').classList.toggle('hidden', tab !== 'game');
     renderReturnBanner();
     if (tab === 'poster') {
@@ -7415,6 +7473,7 @@
     if (tab === 'chart') renderChart();
     if (tab === 'learn') renderLearn();
     if (tab === 'missing') renderMissingTab();
+    if (tab === 'orderdiff') renderOrderDiffTab();
     if (tab === 'game') {
       if (!gameInited) { gameInited = true; initGameTab(); }
       requestAnimationFrame(() => resizeGameCanvas());
@@ -7666,6 +7725,324 @@
       moreBtn.onclick = () => {
         state.missingPageSize += 240;
         renderMissingTab();
+      };
+    }
+    ensureDynExtFontsForChars(visible.map(it => it.ch), HERO_FONT_FAM);
+  }
+
+  /* =========================================================
+     VIEW 5B: ORDER-DIFF CHARACTERS BY VERSION (98 / 86 / 06 · A-Z PINYIN)
+     ========================================================= */
+  let ORDERDIFF_DATA = null;
+  let ORDERDIFF_LOADING = null;
+  const ORDER_DIFF_CAT_ORDER = ['w', 'k', 'g', 'c', 'z', 'r'];
+  const ORDER_DIFF_CAT_META = {
+    w: { label: '囗 全包围', short: '囗 全包围', desc: ORDER_DIFF_REASON.w },
+    k: { label: '匚 左三包围', short: '匚 左三包围', desc: ORDER_DIFF_REASON.k },
+    g: { label: '戈/戊 包围', short: '戈/戊 包围', desc: ORDER_DIFF_REASON.g },
+    c: { label: '取大/整根', short: '取大/整根', desc: ORDER_DIFF_REASON.c },
+    z: { label: '辶/廴 识别码', short: '辶/廴', desc: ORDER_DIFF_REASON.z },
+    r: { label: '其他识别码', short: '识别码', desc: '末笔识别码与规范书写笔顺末笔不一致' }
+  };
+
+  function parseOrderDiffPayload(raw) {
+    const mkBucket = () => {
+      const byLetter = Object.create(null);
+      AZ_LETTERS.forEach(L => { byLetter[L] = []; });
+      byLetter['#'] = [];
+      return { items: [], byLetter, catCounts: Object.create(null), blockCounts: Object.create(null), withPyCount: 0, total: 0 };
+    };
+    const buckets = { '98': mkBucket(), '86': mkBucket(), '06': mkBucket() };
+    const pushTo = (ver, item, cat) => {
+      if (!cat) return;
+      const b = buckets[ver];
+      const entry = {
+        ch: item.ch, py: item.py, readings: item.readings, plainReadings: item.plainReadings,
+        initials: item.initials, syllables: item.syllables,
+        c98: item.c98, c86: item.c86, c06: item.c06,
+        code: ver === '98' ? item.c98 : (ver === '06' ? item.c06 : item.c86),
+        cat, cat98: item.cat98, cat86: item.cat86, cat06: item.cat06,
+        cp: item.cp, cpHex: item.cpHex, block: item.block
+      };
+      b.items.push(entry);
+      b.total++;
+      b.catCounts[cat] = (b.catCounts[cat] || 0) + 1;
+      b.blockCounts[item.block] = (b.blockCounts[item.block] || 0) + 1;
+      if (item.initials.length) {
+        b.withPyCount++;
+        for (const init of item.initials) b.byLetter[init].push(entry);
+      } else {
+        b.byLetter['#'].push(entry);
+      }
+    };
+
+    let unionTotal = 0;
+    for (const ln of (raw.items || '').split('\n')) {
+      if (!ln) continue;
+      const p = ln.split('\t');
+      const ch = p[0];
+      if (!ch) continue;
+      unionTotal++;
+      const py = p[1] || '';
+      const c98 = (p[2] || '').toUpperCase();
+      const c86 = (p[3] || '').toUpperCase();
+      const c06 = (p[4] || '').toUpperCase();
+      const cat98 = p[5] || '';
+      const cat86 = p[6] || '';
+      const cat06 = p[7] || '';
+      const cp = ch.codePointAt(0);
+      const cpHex = 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
+      const block = unicodeBlockLabel(cp);
+      const readings = py ? py.split(/\s*[·,/]\s*/).filter(Boolean) : [];
+      const initials = [];
+      const syllables = [];
+      const plainReadings = [];
+      for (const r of readings) {
+        const pl = stripTone(r);
+        if (!pl) continue;
+        plainReadings.push(pl);
+        const init = pl[0].toUpperCase();
+        if (AZ_LETTERS.includes(init) && !initials.includes(init)) initials.push(init);
+        if (!syllables.includes(pl)) syllables.push(pl);
+      }
+      const base = { ch, py, readings, plainReadings, initials, syllables, c98, c86, c06, cat98, cat86, cat06, cp, cpHex, block };
+      pushTo('98', base, cat98);
+      pushTo('86', base, cat86);
+      pushTo('06', base, cat06);
+    }
+    return { totalUnion: raw.totalUnion || 103366, unionCount: unionTotal, '98': buckets['98'], '86': buckets['86'], '06': buckets['06'] };
+  }
+
+  async function ensureOrderDiffData() {
+    if (ORDERDIFF_DATA) return ORDERDIFF_DATA;
+    if (ORDERDIFF_LOADING) return ORDERDIFF_LOADING;
+    ORDERDIFF_LOADING = (async () => {
+      const inlineEl = document.getElementById('wubi-orderdiff');
+      const inlineTxt = inlineEl ? inlineEl.textContent.trim() : '';
+      let raw = null;
+      if (inlineTxt) {
+        raw = JSON.parse(inlineTxt);
+      } else if (ORDERDIFF_URL) {
+        raw = await fetchJsonRetry(ORDERDIFF_URL, 3);
+      }
+      if (raw) ORDERDIFF_DATA = parseOrderDiffPayload(raw);
+      return ORDERDIFF_DATA;
+    })();
+    return ORDERDIFF_LOADING;
+  }
+
+  async function renderOrderDiffTab() {
+    const bodyEl = document.getElementById('od-body');
+    const summaryEl = document.getElementById('od-summary');
+    const azEl = document.getElementById('od-az-bar');
+    const catEl = document.getElementById('od-cat-bar');
+    const subEl = document.getElementById('od-sub-chips');
+    if (!bodyEl || !azEl) return;
+
+    const ver = state.orderDiffVersion === '86' ? '86' : (state.orderDiffVersion === '06' ? '06' : '98');
+    document.getElementById('od-v98').classList.toggle('active', ver === '98');
+    document.getElementById('od-v86').classList.toggle('active', ver === '86');
+    document.getElementById('od-v06').classList.toggle('active', ver === '06');
+
+    if (!ORDERDIFF_DATA) {
+      bodyEl.innerHTML = '<div class="missing-empty">正在按需加载三版「拆字≠笔顺」全量索引…</div>';
+      try {
+        await ensureOrderDiffData();
+      } catch (_) {
+        bodyEl.innerHTML = '<div class="missing-empty">加载「拆字≠笔顺」索引失败，请刷新重试。</div>';
+        return;
+      }
+    }
+    if (!ORDERDIFF_DATA) return;
+
+    document.getElementById('od-v98').textContent = `98 版 (${ORDERDIFF_DATA['98'].total.toLocaleString()})`;
+    document.getElementById('od-v86').textContent = `86 版 (${ORDERDIFF_DATA['86'].total.toLocaleString()})`;
+    document.getElementById('od-v06').textContent = `新世纪 (${ORDERDIFF_DATA['06'].total.toLocaleString()})`;
+
+    const dataV = ORDERDIFF_DATA[ver];
+    const verLbl = ver === '98' ? '98 版' : (ver === '06' ? '新世纪版' : '86 版');
+
+    // Validate active category against current version
+    let curCat = state.orderDiffCat || '';
+    if (curCat && !dataV.catCounts[curCat]) {
+      curCat = '';
+      state.orderDiffCat = '';
+    }
+
+    // Scope by category first so A-Z counts reflect current category filter
+    const scopedItems = curCat ? dataV.items.filter(it => it.cat === curCat) : dataV.items;
+    const scopedByLetter = Object.create(null);
+    AZ_LETTERS.forEach(L => { scopedByLetter[L] = []; });
+    scopedByLetter['#'] = [];
+    let scopedWithPy = 0;
+    if (curCat) {
+      for (const it of scopedItems) {
+        if (it.initials.length) {
+          scopedWithPy++;
+          for (const init of it.initials) scopedByLetter[init].push(it);
+        } else {
+          scopedByLetter['#'].push(it);
+        }
+      }
+    } else {
+      AZ_LETTERS.forEach(L => { scopedByLetter[L] = dataV.byLetter[L]; });
+      scopedByLetter['#'] = dataV.byLetter['#'];
+      scopedWithPy = dataV.withPyCount;
+    }
+
+    const curLetter = state.orderDiffLetter || 'ALL';
+
+    // 1. Render A-Z letter bar
+    const azBtns = [];
+    azBtns.push(`<button type="button" class="az-btn ${curLetter === 'ALL' ? 'active' : ''}" data-az="ALL">全部<span class="az-cnt">${scopedItems.length}</span></button>`);
+    for (const L of AZ_LETTERS) {
+      const cnt = scopedByLetter[L].length;
+      azBtns.push(`<button type="button" class="az-btn ${curLetter === L ? 'active' : ''} ${cnt === 0 ? 'is-empty' : ''}" data-az="${L}" title="${cnt ? `查看 ${verLbl} 拆字≠笔顺中以 ${L} 开头注音的 ${cnt} 个字` : `${verLbl}当前筛选下暂无以 ${L} 开头注音的字`}">${L}<span class="az-cnt">${cnt}</span></button>`);
+    }
+    const noPyCnt = scopedByLetter['#'].length;
+    azBtns.push(`<button type="button" class="az-btn ${curLetter === '#' ? 'active' : ''} ${noPyCnt === 0 ? 'is-empty' : ''}" data-az="#" title="尚无普通话注音的扩展区字符"># 无注音<span class="az-cnt">${noPyCnt}</span></button>`);
+    azEl.innerHTML = azBtns.join('');
+    azEl.querySelectorAll('.az-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.orderDiffLetter = btn.dataset.az;
+        state.orderDiffSubFilter = '';
+        state.orderDiffPageSize = 240;
+        renderOrderDiffTab();
+      };
+    });
+
+    // 2. Render reason category chips
+    if (catEl) {
+      const catChips = [`<span class="od-cat-label">原因分类</span>`,
+        `<button type="button" class="missing-sub-chip ${!curCat ? 'active' : ''}" data-od-cat="">全部原因 (${dataV.total.toLocaleString()})</button>`];
+      for (const k of ORDER_DIFF_CAT_ORDER) {
+        const cnt = dataV.catCounts[k] || 0;
+        if (!cnt) continue;
+        const meta = ORDER_DIFF_CAT_META[k];
+        catChips.push(`<button type="button" class="missing-sub-chip ${curCat === k ? 'active' : ''}" data-od-cat="${k}" title="${esc(meta.desc)}">${esc(meta.label)} (${cnt.toLocaleString()})</button>`);
+      }
+      catEl.innerHTML = catChips.join('');
+      catEl.querySelectorAll('[data-od-cat]').forEach(chip => {
+        chip.onclick = () => {
+          state.orderDiffCat = chip.dataset.odCat || '';
+          state.orderDiffSubFilter = '';
+          state.orderDiffPageSize = 240;
+          if (state.orderDiffCat && state.orderDiffLetter !== 'ALL' && state.orderDiffLetter !== '#') {
+            const hasCur = dataV.byLetter[state.orderDiffLetter].some(it => it.cat === state.orderDiffCat);
+            if (!hasCur) state.orderDiffLetter = 'ALL';
+          }
+          renderOrderDiffTab();
+        };
+      });
+    }
+
+    // 3. Base list by letter
+    let list = curLetter === 'ALL' ? scopedItems : (scopedByLetter[curLetter] || []);
+
+    // 4. Secondary chips (syllables when A-Z selected; Unicode blocks when ALL / # selected)
+    if (curLetter !== 'ALL' && curLetter !== '#') {
+      const sylMap = Object.create(null);
+      for (const it of list) {
+        for (const s of it.syllables) {
+          if (s[0].toUpperCase() === curLetter) sylMap[s] = (sylMap[s] || 0) + 1;
+        }
+      }
+      const syls = Object.keys(sylMap).sort();
+      if (syls.length) {
+        subEl.innerHTML = `<button type="button" class="missing-sub-chip ${!state.orderDiffSubFilter ? 'active' : ''}" data-sub="">全部 ${curLetter} (${list.length})</button>` +
+          syls.map(s => `<button type="button" class="missing-sub-chip ${state.orderDiffSubFilter === s ? 'active' : ''}" data-sub="${esc(s)}">${esc(s)} (${sylMap[s]})</button>`).join('');
+      } else {
+        subEl.innerHTML = `<span style="font-size:12px;color:var(--text-3);">${verLbl}当前筛选下暂无以 ${curLetter} 开头注音的汉字</span>`;
+      }
+      if (state.orderDiffSubFilter) {
+        list = list.filter(it => it.syllables.includes(state.orderDiffSubFilter));
+      }
+    } else {
+      const blkMap = Object.create(null);
+      for (const it of list) blkMap[it.block] = (blkMap[it.block] || 0) + 1;
+      const blks = Object.keys(blkMap).sort((a, b) => blkMap[b] - blkMap[a]);
+      subEl.innerHTML = `<button type="button" class="missing-sub-chip ${!state.orderDiffSubFilter ? 'active' : ''}" data-sub="">全部区块 (${list.length})</button>` +
+        blks.map(b => `<button type="button" class="missing-sub-chip ${state.orderDiffSubFilter === b ? 'active' : ''}" data-sub="${esc(b)}">${esc(b)} (${blkMap[b]})</button>`).join('');
+      if (state.orderDiffSubFilter) {
+        list = list.filter(it => it.block === state.orderDiffSubFilter);
+      }
+    }
+    subEl.querySelectorAll('.missing-sub-chip').forEach(chip => {
+      chip.onclick = () => {
+        state.orderDiffSubFilter = chip.dataset.sub || '';
+        state.orderDiffPageSize = 240;
+        renderOrderDiffTab();
+      };
+    });
+
+    // 5. Filter by search query (char / pinyin / wubi code / U+ / category / block)
+    const qRaw = (state.orderDiffQuery || '').trim();
+    if (qRaw) {
+      const qLower = qRaw.toLowerCase();
+      const qUpper = qRaw.toUpperCase();
+      const qPlain = stripTone(qRaw);
+      list = list.filter(it => {
+        const meta = ORDER_DIFF_CAT_META[it.cat];
+        return it.ch.includes(qRaw) ||
+          it.cpHex.toLowerCase().includes(qLower) ||
+          it.py.toLowerCase().includes(qLower) ||
+          (qPlain && it.plainReadings.some(pr => pr.startsWith(qPlain))) ||
+          (it.code && it.code.startsWith(qUpper)) ||
+          (it.c98 && it.c98.startsWith(qUpper)) ||
+          (it.c86 && it.c86.startsWith(qUpper)) ||
+          (it.c06 && it.c06.startsWith(qUpper)) ||
+          (meta && meta.label.includes(qRaw)) ||
+          it.block.includes(qRaw);
+      });
+    }
+
+    // 6. Summary & cards
+    const letterLbl = curLetter === 'ALL' ? '全部' : (curLetter === '#' ? '无注音' : `拼音 ${curLetter}`);
+    const catLbl = curCat && ORDER_DIFF_CAT_META[curCat] ? ` · ${ORDER_DIFF_CAT_META[curCat].label}` : '';
+    summaryEl.innerHTML = `<span>当前：<strong>${verLbl}拆字≠笔顺 · ${letterLbl}</strong>${catLbl}${state.orderDiffSubFilter ? ` · ${esc(state.orderDiffSubFilter)}` : ''} — 共 <strong>${list.length.toLocaleString()}</strong> 字（点击任意汉字查看三版拆解与笔顺动画并可一键返回）</span><span>含拼音注音：${scopedWithPy.toLocaleString()} 字 · 无注音扩展：${noPyCnt.toLocaleString()} 字</span>`;
+
+    if (!list.length) {
+      bodyEl.innerHTML = `<div class="missing-empty">当前筛选条件下暂无「拆字≠笔顺」汉字。可切换其他拼音字母、原因分类或清空过滤词。</div>`;
+      return;
+    }
+
+    const visible = list.slice(0, state.orderDiffPageSize);
+    const cardsHtml = visible.map(it => {
+      const meta = ORDER_DIFF_CAT_META[it.cat] || { label: '拆码≠笔顺', short: '拆码≠笔顺', desc: '' };
+      const allCodesTip = [
+        it.c98 ? `98:${it.c98}${it.cat98 ? '⚠' : ''}` : '',
+        it.c86 ? `86:${it.c86}${it.cat86 ? '⚠' : ''}` : '',
+        it.c06 ? `06:${it.c06}${it.cat06 ? '⚠' : ''}` : ''
+      ].filter(Boolean).join(' · ');
+      const tip = `点击查看「${it.ch}」(${it.cpHex} · ${it.block}${it.py ? ' · ' + it.py : ''}) 的三版拆解与笔顺动画\n${allCodesTip}\n${meta.label}：${meta.desc}`;
+      return `<button type="button" class="missing-char-card" data-od-ch="${esc(it.ch)}" title="${esc(tip)}">
+        <span class="mc-ch" data-glyph-char="${esc(it.ch)}">${esc(it.ch)}</span>
+        ${it.py ? `<span class="mc-py">${esc(it.py)}</span>` : `<span class="mc-cp">${it.cpHex}</span>`}
+        <div class="mc-codes">
+          ${it.code ? `<span class="mc-cd is-ver">${esc(it.code)}</span>` : ''}
+          <span class="od-cat-tag cat-${esc(it.cat)}">${esc(meta.short)}</span>
+        </div>
+      </button>`;
+    }).join('');
+    const remain = list.length - visible.length;
+    const moreHtml = remain > 0
+      ? `<div class="missing-more-wrap"><button id="od-load-more" class="copy-mini" type="button" style="padding:7px 18px;font-size:13px;">继续加载更多（剩余 ${remain.toLocaleString()} 字）</button></div>`
+      : '';
+    bodyEl.innerHTML = `<div class="missing-grid">${cardsHtml}</div>${moreHtml}`;
+
+    bodyEl.querySelectorAll('[data-od-ch]').forEach(btn => {
+      btn.onclick = () => {
+        jumpToLookupChar(btn.dataset.odCh, {
+          tab: 'orderdiff',
+          label: `拆字≠笔顺（${verLbl} · ${letterLbl}${catLbl}）`
+        });
+      };
+    });
+    const moreBtn = document.getElementById('od-load-more');
+    if (moreBtn) {
+      moreBtn.onclick = () => {
+        state.orderDiffPageSize += 240;
+        renderOrderDiffTab();
       };
     }
     ensureDynExtFontsForChars(visible.map(it => it.ch), HERO_FONT_FAM);
@@ -7979,6 +8356,7 @@
   document.getElementById('tab-chart').onclick = () => switchTab('chart');
   document.getElementById('tab-learn').onclick = () => switchTab('learn');
   document.getElementById('tab-missing').onclick = () => switchTab('missing');
+  document.getElementById('tab-orderdiff').onclick = () => switchTab('orderdiff');
   document.getElementById('tab-game').onclick = () => switchTab('game');
   const setMissingVer = (v) => {
     state.missingVersion = v;
@@ -7999,6 +8377,29 @@
     state.missingQuery = e.target.value;
     state.missingPageSize = 240;
     renderMissingTab();
+  });
+  const setOrderDiffVer = (v) => {
+    state.orderDiffVersion = v;
+    state.orderDiffSubFilter = '';
+    state.orderDiffPageSize = 240;
+    if (ORDERDIFF_DATA && ORDERDIFF_DATA[v]) {
+      if (state.orderDiffCat && !ORDERDIFF_DATA[v].catCounts[state.orderDiffCat]) {
+        state.orderDiffCat = '';
+      }
+      const curL = state.orderDiffLetter;
+      if (curL !== 'ALL' && curL !== '#' && !(ORDERDIFF_DATA[v].byLetter[curL] || []).length) {
+        state.orderDiffLetter = ORDERDIFF_DATA[v].withPyCount > 0 ? 'A' : 'ALL';
+      }
+    }
+    renderOrderDiffTab();
+  };
+  document.getElementById('od-v98').onclick = () => setOrderDiffVer('98');
+  document.getElementById('od-v86').onclick = () => setOrderDiffVer('86');
+  document.getElementById('od-v06').onclick = () => setOrderDiffVer('06');
+  document.getElementById('od-search').addEventListener('input', (e) => {
+    state.orderDiffQuery = e.target.value;
+    state.orderDiffPageSize = 240;
+    renderOrderDiffTab();
   });
   document.getElementById('learn-v98').onclick = () => { state.learnVersion = '98'; renderLearn(); };
   document.getElementById('learn-v86').onclick = () => { state.learnVersion = '86'; renderLearn(); };
