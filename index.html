@@ -1431,7 +1431,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.71</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.72</span></div>
         <div class="boot-sub">98 / 86 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1452,7 +1452,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.71</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.72</span></h1>
         <div class="sub">98 / 86 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1638,7 +1638,7 @@
         <div id="poster-sheet" class="poster-sheet">
           <div class="poster-banner">
             <div id="poster-title" class="poster-title">五笔字型 98 版全码元（字根）高清矢量图</div>
-            <div id="poster-subtitle" class="poster-subtitle">完整收录 286 个 98 版官方码元 + 22 个扩展/繁体变体 · 任意放大不模糊 · 点击码元看例字与双码规则</div>
+            <div id="poster-subtitle" class="poster-subtitle">完整收录 286 个 98 版官方码元 + 21 个扩展/繁体变体 · 任意放大不模糊 · 点击码元看例字与双码规则</div>
           </div>
           <div id="poster-rows" class="poster-rows"></div>
           <div class="poster-legend-bar">
@@ -1920,12 +1920,12 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.71';
-  const DATA_URL = './wubi-core.json?v=71';
+  const APP_VERSION = 'v1.72';
+  const DATA_URL = './wubi-core.json?v=72';
   const DATA_BYTES = 1117576;
-  const DICT_URL = './wubi-core-dict.json?v=71';
-  const MISSING_URL = './wubi-missing.json?v=71';
-  const CODES_URL = './wubi-codes.json?v=71';
+  const DICT_URL = './wubi-core-dict.json?v=72';
+  const MISSING_URL = './wubi-missing.json?v=72';
+  const CODES_URL = './wubi-codes.json?v=72';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2566,7 +2566,7 @@
     Z: { zone: 0, pos: '--', name98: '万能', hint98: '学习查询键（代替未知键）', name86: '万能', name06: '万能', hint06: '学习查询键（代替未知键）' }
   };
 
-  // 新世纪（06）开源全量字库收录的扩展/繁体变体字根（共 27 个，非王永民简体官方字根表主根）
+  // 新世纪（06）开源全量字库收录的扩展/繁体变体字根（共 26 个，非王永民简体官方字根表主根）
   const EXT_VARIANT_06_MAP = {
     'U+E020': '繁体「亞」字根变体',
     'U+E08A': '繁体「斉/濟」下部变体',
@@ -2589,7 +2589,6 @@
     'U+E1C6': '「凹/兕」罕用折笔变体',
     'U+E1D8': '罕用复合折笔变体',
     'U+E1EC': '繁体「齒」下部字根变体',
-    'U+E1E0': '繁体「兪」字根变体',
     'U+E215': '繁体「馬」无四点字根变体',
     'U+E222': '繁体「糹」绞丝旁变体',
     'U+E228': '繁体「黽」字根变体',
@@ -2597,7 +2596,7 @@
     'U+E22D': '「毌/毐」罕用字根变体'
   };
 
-  // 98 版大字集（Unicode 扩展/繁体）高频扩展码元（共 22 个，补齐官方 286 简体码元未单列的繁体/大字集实际部件）
+  // 98 版大字集（Unicode 扩展/繁体）高频扩展码元（共 21 个，补齐官方 286 简体码元未单列的繁体/大字集实际部件）
   const EXT_VARIANT_98_LIST = [
     { rid: 'U+F0071', key: 'W', note: '繁体「飠」食旁变体（双码 WV）', svg86Ref: 'U+E116', ex: '飯飲飽餓館飾' },
     { rid: 'U+F000B', key: 'C', note: '繁体「馬」无四点变体', svg86Ref: 'U+E215', ex: '馬媽嗎瑪碼馭' },
@@ -2619,8 +2618,7 @@
     { rid: 'U+F003B', key: 'L', note: '繁体「婁」中部「肀」变体', svg86Ref: 'U+E0AF', ex: '婁樓屢數縷嶁' },
     { rid: 'U+F0131', key: 'X', note: '繁体「黽」字根变体', svg86Ref: 'U+E228', ex: '黽繩蠅竈澠鼉' },
     { rid: 'U+F0075', key: 'X', note: '繁体「龜」字根变体', svg86Ref: 'U+E22C', ex: '龜鬮龝龞櫷䶯' },
-    { rid: 'U+F0058', key: 'O', note: '繁体「鹵/鬯」四点框变体', svg86Ref: 'U+E190', ex: '鹵滷鬯儍磠樐' },
-    { rid: 'U+F013D', key: 'B', note: '繁体「兪」底「巜」变体', svg86Ref: 'U+E1E0', ex: '兪偸喩婾楡巜' }
+    { rid: 'U+F0058', key: 'O', note: '繁体「鹵/鬯」四点框变体', svg86Ref: 'U+E190', ex: '鹵滷鬯儍磠樐' }
   ];
   const EXT_98_INLINE_SVGS = {
     'U+F0034': ["translate(-2.22,31.56) scale(0.7345)", "M90,11q3,2 7,6 3,2 7,2 1,0 2,-3 1,-4-2,-9-2,-5-16,-6-3,0-4,1-1,1-1,3 1,2 7,6z M42,31q-5,1-2,4 7,6 14,4 37,-10 104,-10 4,0 5,-1 1,-3-2,-6-11,-7-18,-6-24,5-101,15z M72,46q6,10 12,11 2,0 4,-4 0,-2-1,-7-3,-5-13,-6-2,-1-3,2 0,1 1,4z M101,66q0,-1 0,-1 12,-13 18,-19 3,-1 2,-3-2,-3-6,-5-4,-2-8,-2-2,1-1,4 1,4-8,23c-2,5-1,7 3,3z M98,63q0,-1-1,-1-1,-1-4,-2-2,-1-4,0-1,1 0,3 4,13 1,28-2,10 4,17 2,3 3,1 3,-4 3,-13 1,-24 1,-25 1,-4 0,-5 0,-1 0,0l-3,-3z M52,73q8,-2 14,-3 2,0 3,0 1,2 1,7 0,12-3,18-3,5-7,5l-6,-2q-4,-1-1,3 6,6 9,11 2,3 5,0 7,-5 11,-25 1,-13 4,-17 2,-3 1,-4-1,-2-10,-5-3,-2-7,1-3,2-14,5-11,4-21,5-3,0-4,1 0,2 4,4 5,2 8,1 3,-2 6,-2l7,-3z M45,76q0,15-26,41-1,1-1,2 0,1 1,1 15,-4 33,-31 2,-5 4,-6 1,-2 0,-5-2,-3-4,-5c-4,-4-7,-3-7,3z M133,60q3,-3 13,-8 1,0 3,-1 4,-1 2,-4-2,-3-6,-6-4,-2-6,-2-2,0-2,3 0,4-14,20c-4,4-3,5 2,2q2,-1 4,-2l4,-2z M123,62q-3,-4-6,-4-2,-1-3,0-1,1 0,3 5,7 4,27-1,4-3,7-2,3 0,7 2,4 4,6 2,1 3,-2 4,-5 17,-19 3,-2 3,-3 0,-2-3,0-13,6-14,6-1,-1-1,-4 0,-16 1,-20 0,-1 0,-2c0,-1 0,-1-2,-2z M129,62q0,0 1,1 12,17 26,32 3,5 10,5 12,1 25,0 3,-1 3,-1 1,-2-2,-3-34,-14-46,-24-13,-12-13,-12c-5,-4-7,-3-4,2z"],
@@ -2630,7 +2628,11 @@
   };
   const EXT_VARIANT_98_MAP = Object.create(null);
   const EXT_98_SVG86_REF = {
-    'U+F0141': 'U+E116' // ⻞ 异体食旁同样复用 飠 矢量轮廓
+    'U+F0141': 'U+E116', // ⻞ 异体食旁同样复用 飠 矢量轮廓
+    'U+F013D': 'U+E1E0'  // 两折「巜」（B 键官方已有两折码元 U+F0005，仅保留拆解矢量轮廓）
+  };
+  const POSTER_RID_ALIAS_98 = {
+    'U+F013D': 'U+F0005'
   };
   const EXT_98_SVG98_REF = {
     'U+F015E': 'U+F0123', // 飠第二码「艮」复用 98 艮矢量轮廓
@@ -4212,7 +4214,8 @@
   function inspectRootFromBox(box) {
     state.kbVersion = box.dataset.inspectVer;
     state.inspectedKey = box.dataset.inspectKey;
-    state.inspectedRid = box.dataset.inspectRid || null;
+    const rid98 = box.dataset.inspectRid || null;
+    state.inspectedRid = (state.kbVersion === '98' && rid98 && POSTER_RID_ALIAS_98[rid98]) ? POSTER_RID_ALIAS_98[rid98] : rid98;
     updateKbToggleUI();
     renderKeyboard();
     requestAnimationFrame(() => {
@@ -5312,18 +5315,14 @@
       ? '五笔字型 98 版全码元（字根）高清矢量图'
       : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图' : '五笔字型 86 版完整字根高清全图');
     document.getElementById('poster-subtitle').textContent = is98
-      ? '完整收录 286 个官方码元 + 22 个扩展/繁体码元（角标「扩」· 左上标示双码）· ⌘+滚轮/双指缩放 · 点击码元看例字与双码规则'
+      ? '完整收录 286 个官方码元 + 21 个扩展/繁体码元（角标「扩」· 左上标示双码）· ⌘+滚轮/双指缩放 · 点击码元看例字与双码规则'
       : (is06
-        ? '完整收录 296 个新世纪（06）版矢量字根（角标「扩」为 27 个扩展/繁体变体 · 左上标示双码）· ⌘+滚轮/双指缩放 · 点击看例字'
-        : '完整 86 版五区二十五键标准字根表（左上角标示双码字根）· 支持无极缩放、拖拽平移 · 点击任意字根看 86 版同根例字与双码说明');
-    const dualLegendTxt = document.getElementById('poster-legend-dual-txt');
-    if (dualLegendTxt) dualLegendTxt.textContent = is98
-      ? '双码字根（犭QT / 礻PY / 衤PU / 飠WV）'
-      : (is06 ? '双码字根（犭QT / 礻PY / 衤PU / 飠WY）' : '双码字根（犭QT / 礻PY / 衤PU）');
-    const extLegendEl = document.getElementById('poster-legend-ext');
-    if (extLegendEl) extLegendEl.classList.toggle('hidden', ver === '86');
+        ? '完整收录 296 个新世纪（06）版矢量字根（角标「扩」为 26 个扩展/繁体变体 · 左上标示双码）· ⌘+滚轮/双指缩放 · 点击看例字'
+        : '完整收录 86 版 25 键全部基本字根与口诀（左上标示双码字根）· ⌘+滚轮/双指缩放 · 点击字根看例字');
+    const extLegend = document.getElementById('poster-legend-ext');
     const extLegendTxt = document.getElementById('poster-legend-ext-txt');
-    if (extLegendTxt) extLegendTxt.textContent = is98 ? '扩展/繁体码元（22 个）' : '扩展/繁体变体字根（27 个）';
+    if (extLegend) extLegend.classList.toggle('hidden', !is98 && !is06);
+    if (extLegendTxt) extLegendTxt.textContent = is98 ? '扩展/繁体码元（21 个）' : '扩展/繁体变体字根（26 个）';
 
     const q = (state.posterSpotQuery || '').trim();
     document.getElementById('poster-find-clear').classList.toggle('hidden', !q);
@@ -5340,7 +5339,8 @@
           if (d98 && d98.steps.length) {
             d98.steps.forEach((st, i) => {
               spotKeys.add(st.key);
-              spotRootMap[st.id] = (spotRootMap[st.id] || '') + (circled[i] || (i + 1));
+              const mappedId = POSTER_RID_ALIAS_98[st.id] || st.id;
+              spotRootMap[mappedId] = (spotRootMap[mappedId] || '') + (circled[i] || (i + 1));
             });
           } else if (c98) {
             for (const k of c98) spotKeys.add(k);
@@ -5477,11 +5477,11 @@
     const W = 1600, H = 980;
     const tileW = 148, tileH = 248, gap = 10, startY = 124;
     const rowOffsets = [15, 58, 138];
-    const title = is98 ? '五笔字型 98 版全码元高清矢量字根图（286+22 扩展码元）' : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图（296 字根）' : '五笔字型 86 版完整字根高清矢量图');
+    const title = is98 ? '五笔字型 98 版全码元高清矢量字根图（286+21 扩展码元）' : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图（296 字根）' : '五笔字型 86 版完整字根高清矢量图');
     const subTitle = is98
-      ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 22 个繁体/扩展码元 · Wubi Explorer 导出'
+      ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 21 个繁体/扩展码元 · Wubi Explorer 导出'
       : (is06
-        ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 27 个扩展/繁体变体字根 · Wubi Explorer 导出'
+        ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 26 个扩展/繁体变体字根 · Wubi Explorer 导出'
         : '五区二十五键完整字根与助记口诀 · 左上角标示双码字根（犭/礻/衤）· Wubi Explorer 高清无损导出');
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
@@ -6010,7 +6010,7 @@
           ])}
           <div class="learn-sec">
             <h3>2.1 98 版主码元、次码元与大字集扩展码元</h3>
-            <p>除 5 个单笔画外，98 版标准选取 <strong>150 个主码元</strong> 与 <strong>90 个次码元</strong>（本工具内置 <strong>286 个官方简体矢量形态</strong>，并在大字集/繁体模式下补齐 <strong>22 个高频扩展码元</strong>，第 6 章专题详解）。主、次码元通过两类规律大幅压缩记忆量：</p>
+            <p>除 5 个单笔画外，98 版标准选取 <strong>150 个主码元</strong> 与 <strong>90 个次码元</strong>（本工具内置 <strong>286 个官方简体矢量形态</strong>，并在大字集/繁体模式下补齐 <strong>21 个高频扩展码元</strong>，第 6 章专题详解）。主、次码元通过两类规律大幅压缩记忆量：</p>
             <ul>
               <li><strong>同源码元（字源演化）</strong>：同一部首在独体与偏旁时的变形归同一键，如 <code>阝</code>（主）← <code>耳、卩</code>（次，均在 B）；<code>水</code>（主）← <code>氵、氺、乑</code>（次，均在 I）；<code>人</code>（主）← <code>亻、入</code>（次，均在 W）。</li>
               <li><strong>形似码元（外轮廓相近）</strong>：形态高度相似、易产生视觉联想的部件归同一键，如 <code>艹</code>（主）← <code>廿、廾、</code>（次，均在 A）；<code>又</code>（主）← <code>、ス</code>（次，均在 C）；<code>立</code>（主）← <code>辛、六、疒、门</code>（次，均在 U）。</li>
@@ -6235,14 +6235,14 @@
       {
         num: '第 6 章',
         short: '双码字根与扩展/繁体码元',
-        title: '第 6 章 · 进阶专题：98 版双码字根与 22 个扩展/繁体码元',
+        title: '第 6 章 · 进阶专题：98 版双码字根与 21 个扩展/繁体码元',
         source: '依据王码 98 版规范强制补码清单与 Unicode 大字集 99,063 字全库码表',
         lead: '很多五笔学习者在看字根图或打繁体字、古籍生僻字时常产生两个疑惑：① 为什么「犭、礻、衤、飠」画作一个偏旁却要打两键？② 繁体字里的「釒、糹、鳥、馬、門、車、貝、齒」到底怎么拆？本章一次讲透！',
         html: () => `
           ${goalsBox([
             '彻底掌握五笔规范中真正强制补码的 4 组双码字根（犭QT / 礻PY / 衤PU / 飠WV）',
             '明确双码字根在「截长（≥4码）」与「补短（<4码）」单字中各自占 2 个码位',
-            '系统认识 98 版大字集 22 个高频扩展/繁体码元及其五区键位归属',
+            '系统认识 98 版大字集 21 个高频扩展/繁体码元及其五区键位归属',
             '学会把简体主码元规则迁移到大字集繁体字，轻松打出 99,063 全库汉字'
           ])}
           <div class="learn-sec">
@@ -6263,25 +6263,25 @@
             ${exRow([['狗','QTQK'], ['猫','QTAL'], ['社','PYFG'], ['神','PYJH'], ['补','PUHY'], ['被','PUBY'], ['飯','WVRC'], ['館','WVPN']])}
           </div>
           <div class="learn-sec">
-            <h3>6.2 98 版大字集 22 个扩展/繁体码元全景表</h3>
-            <p>王永民 98 版简体官方标准表包含 286 个矢量码元形态。面向 GBK / GB18030 / Unicode 大字集的繁体字与古籍用字时，98 版全量字库补齐了 <strong>22 个高频繁体/扩展码元</strong>（在高清字根图右下角以琥珀色 <span class="learn-badge-ext">扩</span> 角标清晰标出）。它们全都遵循<strong>「繁随简键」</strong>原则，极易记忆：</p>
+            <h3>6.2 98 版大字集 21 个扩展/繁体码元全景表</h3>
+            <p>王永民 98 版简体官方标准表包含 286 个矢量码元形态。面向 GBK / GB18030 / Unicode 大字集的繁体字与古籍用字时，98 版全量字库补齐了 <strong>21 个高频繁体/扩展码元</strong>（在高清字根图右下角以琥珀色 <span class="learn-badge-ext">扩</span> 角标清晰标出）。它们全都遵循<strong>「繁随简键」</strong>原则，极易记忆：</p>
             <div class="learn-table-wrap">
               <table class="learn-table">
-                <thead><tr><th>分区</th><th>键位</th><th>扩展/繁体码元（共 22 个）</th><th>归键规律</th><th>繁体代表例字与 98 编码</th></tr></thead>
+                <thead><tr><th>分区</th><th>键位</th><th>扩展/繁体码元（共 21 个）</th><th>归键规律</th><th>繁体代表例字与 98 编码</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1 横区</strong></td><td><code>F / D</code></td><td><code>F</code>: 亞 · <code>D</code>: 長（上部）</td><td>随简体「亚/长」或首二笔归横区</td><td>亞 GFGD · 惡 GFGN · 長 DEU · 張 XDEY</td></tr>
-                  <tr><td><strong>2 竖区</strong></td><td><code>J / L / M</code></td><td><code>J</code>: 齊下、肅/淵爿 · <code>L</code>: 車、婁中肀 · <code>M</code>: 貝</td><td>車→车(L)、貝→贝(M)、雙豎/爿→J</td><td>齊 YJF · 肅 VFJK · 車 LGHH · 婁 LVF · 貝 MHNY</td></tr>
-                  <tr><td><strong>3 撇区</strong></td><td><code>W / Q</code></td><td><code>W</code>: 飠（双码 WV）· <code>Q</code>: 釒、鳥无四点、烏无四点</td><td>釒→钅(Q)、鳥/烏→鸟(Q)、飠→人头(W)</td><td>飯 WVRC · 鐵 QFAG · 銀 QVY · 鳥 QOI · 烏 QOI</td></tr>
-                  <tr><td><strong>4 捺区</strong></td><td><code>Y / U / O</code></td><td><code>Y</code>: 言旁、齊上 · <code>U</code>: 門 · <code>O</code>: 鹵/鬯四点框</td><td>言→讠(Y)、門→门(U)、四点框→火(O)</td><td>語 YGKG · 說 YWKQ · 門 UHNG · 問 UKD · 鹵 HLOU</td></tr>
-                  <tr><td><strong>5 折区</strong></td><td><code>N / B / C / X</code></td><td><code>N</code>: 韋 · <code>B</code>: 齒下、兪底巜 · <code>C</code>: 馬无四点 · <code>X</code>: 糹、黽、龜</td><td>糹→纟(X)、馬→马头(C)、折框/齒底→N/B/X</td><td>韋 NKGJ · 齒 HBJ · 兪 WGEB · 馬 COI · 紅 XAG · 黽 XNNG · 龜 TXD</td></tr>
+                  <tr><td><strong>1 横区</strong></td><td><code>F / D</code></td><td><code>F</code>: 亞 · <code>D</code>: 長上</td><td>繁体整根归对应简根或首笔键</td><td>亞 GFGD · 長 DAEV · 張 XDAE</td></tr>
+                  <tr><td><strong>2 竖区</strong></td><td><code>J / L / M</code></td><td><code>J</code>: 齊下、肅/淵爿 · <code>L</code>: 車、婁中 · <code>M</code>: 貝</td><td>車→车(L)、貝→贝(M)、竖部→J</td><td>車 LGHH · 婁 LVF · 貝 MHNY · 肅 VFJK</td></tr>
+                  <tr><td><strong>3 撇区</strong></td><td><code>W / Q</code></td><td><code>W</code>: 飠(<span class="learn-badge-dual">WV</span>) · <code>Q</code>: 釒、鳥、烏</td><td>釒→钅(Q)、鳥/烏→鸟/乌(Q)、飠→饣(W)</td><td>飯 WVRC · 鐵 QFAG · 鳥 QOI · 烏 QOI</td></tr>
+                  <tr><td><strong>4 捺区</strong></td><td><code>Y / U / O</code></td><td><code>Y</code>: 齊上、言旁 · <code>U</code>: 門 · <code>O</code>: 鹵/鬯框</td><td>言→讠(Y)、門→门(U)、四点框→O</td><td>語 YGK · 齊 YJF · 門 UHNG · 鹵 OLFK</td></tr>
+                  <tr><td><strong>5 折区</strong></td><td><code>N / B / C / X</code></td><td><code>N</code>: 韋 · <code>B</code>: 齒下 · <code>C</code>: 馬无四点 · <code>X</code>: 糹、黽、龜</td><td>糹→纟(X)、馬→马头(C)、折框/齒底→N/B/X</td><td>韋 NKGJ · 齒 HBJ · 馬 COI · 紅 XAG · 黽 XNNG · 龜 TXD</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="learn-tip"><strong>对比亮点：</strong>拥有这 22 个扩展码元后，98 版打繁体高频字极为简洁流畅——例如 <code>馬(COI)</code>、<code>鳥(QOI)</code>、<code>齒(HBJ)</code>、<code>龜(TXD)</code>、<code>繩(XXG)</code>、<code>婁(LVF)</code> 均为 3 码短码，不必像 86 版那样拆成 4 个零碎部件！</div>
+            <div class="learn-tip"><strong>对比亮点：</strong>拥有这 21 个扩展码元后，98 版打繁体高频字极为简洁流畅——例如 <code>馬(COI)</code>、<code>鳥(QOI)</code>、<code>齒(HBJ)</code>、<code>龜(TXD)</code>、<code>繩(XXG)</code>、<code>婁(LVF)</code> 均为 3 码短码，不必像 86 版那样拆成 4 个零碎部件！</div>
             ${exRow([['飯','WVRC'], ['鐵','QFAG'], ['鳥','QOI'], ['馬','COI'], ['門','UHNG'], ['車','LGHH'], ['貝','MHNY'], ['齊','YJF'], ['齒','HBJ'], ['韋','NKGJ'], ['龜','TXD'], ['繩','XXG']])}
           </div>
           ${studyBox([
-            '<strong>可视化查阅：</strong>点击下方「在 98 字根图中高亮双码」，即可直接打开高清 98 版字根图并自动点亮 4 组双码字根，同时用右下角 <span class="learn-badge-ext">扩</span> 角标浏览全部 22 个扩展码元的矢量字形。',
+            '<strong>可视化查阅：</strong>点击下方「在 98 字根图中高亮双码」，即可直接打开高清 98 版字根图并自动点亮 4 组双码字根，同时用右下角 <span class="learn-badge-ext">扩</span> 角标浏览全部 21 个扩展码元的矢量字形。',
             '<strong>深度对照：</strong>也可以打开「三版口诀表」，页面顶部内置《三版双码字根速查表》可直接对比 98 / 86 / 06 拆法差异。'
           ], [
             { label: '✨ 在 98 字根图中高亮双码', nav: 'poster', ver: '98', dual: true },
@@ -6629,7 +6629,7 @@
           </div>
           <div class="learn-sec">
             <h3>5.2 86 版如何拆繁体与大字集高频偏旁（无扩展表时的两大思路）</h3>
-            <p>98 版（22 个）和 06 版（27 个）通过扩展字根表收纳了大量繁体整根；86 版大字集码表则主要通过以下两种思路兼容繁体字：</p>
+            <p>98 版（21 个）和 06 版（26 个）通过扩展字根表收纳了大量繁体整根；86 版大字集码表则主要通过以下两种思路兼容繁体字：</p>
             <ol>
               <li><strong>思路一 · 同源繁偏旁直接归入简体一键（单码省力）</strong>：例如 <code>釒(Q)</code>、<code>糹(X)</code>、<code>門(U)</code>、<code>車(L)</code>、<code>貝(M)</code>、<code>言(Y)</code> 在作为偏旁时与简体完全同键，无需重学！</li>
               <li><strong>思路二 · 未收整根的复杂繁体部件按 86 基本字根拆散</strong>：例如 <code>馬</code>、<code>鳥/烏</code>、<code>齒</code>、<code>韋</code>、<code>亞</code>、<code>婁</code>、<code>黽</code>、<code>龜</code> 在 86 版中多需拆出 2–4 个基本字根，记住下面对照表即可举一反三：</li>
@@ -6760,7 +6760,7 @@
               <li><strong>全面贴合国家《现代汉语通用字笔顺规范》</strong>：大量字改按小学语文标准笔顺取码，告别旧版反笔顺特例（如 <code>万 GQE</code>、<code>建 VGPK</code>、<code>兜 RQNQ</code>、<code>乐 TNII</code>、<code>瓦 GNNY</code>）。</li>
               <li><strong>「戈 / 戊 / 弋」斜钩部件自然顺拆</strong>：将 <code>我 TRXY</code>、<code>成 DNXY</code>、<code>载 FLXY</code>、<code>哉 FKXY</code> 的斜钩、撇、点按真实笔顺拆取，消除传统五笔「先拆外框再折返」的困惑。</li>
               <li><strong>兼采 86 直观拆法 + 98 科学键位</strong>：保留 86 版顺手的 <code>面、业、未、夫、气、年、速、赢</code> 等高频拆法，同时采纳更合理的 <code>广(O)、力(E)、几/风(W)、牛(T)、乃(B)、幺(X)</code> 键位。</li>
-              <li><strong>超大字符集全覆盖</strong>：本工具完整收录 <strong>103,329 字</strong>（涵盖 Unicode 18.0 扩展 A–J 区）与 <strong>27,408</strong> 条精确矢量字根拆解、<strong>296</strong> 个全矢量字根（含 27 个扩展/繁体变体）。</li>
+              <li><strong>超大字符集全覆盖</strong>：本工具完整收录 <strong>103,329 字</strong>（涵盖 Unicode 18.0 扩展 A–J 区）与 <strong>27,408</strong> 条精确矢量字根拆解、<strong>296</strong> 个全矢量字根（含 26 个扩展/繁体变体）。</li>
             </ul>
             ${exRow([['养','UFWJ'], ['万','GQE'], ['我','TRXY'], ['载','FLXY'], ['建','VGPK'], ['凹','HNMG'], ['垂','TFAG'], ['赢','YNKY']])}
           </div>
@@ -6964,16 +6964,16 @@
       },
       {
         num: '第 6 章',
-        short: '双码字根与 27 个扩展变体',
-        title: '第 6 章 · 进阶专题：新世纪双码字根与 27 个扩展/繁体变体字根',
+        short: '双码字根与 26 个扩展变体',
+        title: '第 6 章 · 进阶专题：新世纪双码字根与 26 个扩展/繁体变体字根',
         source: '依据新世纪官方补码规范与本工具 103,329 字全量字库（296 矢量字根）',
-        lead: '本工具的新世纪（06）高清字根图共收录 296 个全矢量字根，其中 4 组带有左上角粉红「双」标示（规范双码字根），27 个带有右下角琥珀「扩」标示（大字集/繁体扩展变体）。本章为你系统梳理！',
+        lead: '本工具的新世纪（06）高清字根图共收录 296 个全矢量字根，其中 4 组带有左上角粉红「双」标示（规范双码字根），26 个带有右下角琥珀「扩」标示（大字集/繁体扩展变体）。本章为你系统梳理！',
         html: () => `
           ${goalsBox([
             '掌握新世纪版 4 组规范强制补码双码字根（犭QT / 礻PY / 衤PU / 飠WY）',
             '特别区分繁体食旁「飠」在三版中的不同拆法（06: WY · 98: WV · 86: WYV）',
-            '系统认识 27 个扩展/繁体变体字根的两大分类（18 高频繁体偏旁 + 9 大字集细分变体）',
-            '明确这 27 个变体字根属于全量开源字库扩展、非王永民简体官方表主根，按需查阅即可'
+            '系统认识 26 个扩展/繁体变体字根的两大分类（17 高频繁体偏旁 + 9 大字集细分变体）',
+            '明确这 26 个变体字根属于全量开源字库扩展、非王永民简体官方表主根，按需查阅即可'
           ])}
           <div class="learn-sec">
             <h3>6.1 新世纪（06）版 4 组规范双码字根详解</h3>
@@ -6993,16 +6993,16 @@
             ${exRow([['狗','QTQK'], ['猫','QTAL'], ['社','PYFG'], ['福','PYGL'], ['补','PUHY'], ['初','PUVT'], ['飯','WYRC'], ['飲','WYQW'], ['飽','WYQN'], ['館','WYPN']])}
           </div>
           <div class="learn-sec">
-            <h3>6.2 新世纪全量字库 27 个扩展/繁体变体字根全景梳理</h3>
-            <p>王永民简体官方新世纪字根表以简体规范字为主。为完整覆盖 <strong>103,329 字</strong>（含大量繁体字与 Unicode 扩展 A–J 生僻字），开源全量新世纪字库增收了 <strong>27 个扩展变体字根</strong>（高清字根图右下角均标有 <span class="learn-badge-ext">扩</span> 角标），按实用频率分为两大类：</p>
+            <h3>6.2 新世纪全量字库 26 个扩展/繁体变体字根全景梳理</h3>
+            <p>王永民简体官方新世纪字根表以简体规范字为主。为完整覆盖 <strong>103,329 字</strong>（含大量繁体字与 Unicode 扩展 A–J 生僻字），开源全量新世纪字库增收了 <strong>26 个扩展变体字根</strong>（高清字根图右下角均标有 <span class="learn-badge-ext">扩</span> 角标），按实用频率分为两大类：</p>
             <div class="learn-table-wrap">
               <table class="learn-table">
                 <thead><tr><th>分类</th><th>键位分布与具体字根</th><th>说明与 06 代表例字</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>一、高频繁体偏旁变体<br>（18 个，打繁体必看）</strong></td><td>
+                  <tr><td><strong>一、高频繁体偏旁变体<br>（17 个，打繁体必看）</strong></td><td>
                     <code>F</code>: 亞 · <code>J</code>: 斉/濟下、肅/淵爿 · <code>L</code>: 車、婁中 · <code>M</code>: 貝<br>
                     <code>W</code>: 飠(<span class="learn-badge-dual">WY</span>) · <code>Q</code>: 釒 · <code>U</code>: 門 · <code>O</code>: 鬯/滷<br>
-                    <code>N</code>: 韋、與/舉旁、吳/卐 · <code>B</code>: 齒下、兪<br>
+                    <code>N</code>: 韋、與/舉旁、吳/卐 · <code>B</code>: 齒下<br>
                     <code>C</code>: 馬无四点 · <code>X</code>: 糹、黽、龜
                   </td><td>全部按<strong>「繁随简键」</strong>或首笔归区：<code>亞 GFGD</code>、<code>肅 VFJK</code>、<code>車 LGHH</code>、<code>婁 LVF</code>、<code>貝 MHNY</code>、<code>鐵 QFKY</code>、<code>門 UHNG</code>、<code>韋 NKAH</code>、<code>與 EGNW</code>、<code>齒 HBJ</code>、<code>馬 COI</code>、<code>紅 XAG</code>、<code>黽 XHNG</code>、<code>龜 TXD</code></td></tr>
                   <tr><td><strong>二、大字集生僻细分变体<br>（9 个，仅查生僻字用）</strong></td><td>
@@ -7012,7 +7012,7 @@
                 </tbody>
               </table>
             </div>
-            <div class="learn-tip"><strong>与 98 版 22 个扩展码元的异同：</strong>① 两者绝大部分高频繁体根（亞/車/貝/釒/門/韋/齒/馬/糹/黽/龜/肅/婁/鹵/兪）高度一致；② 98 版单列了 <code>鳥/烏(Q)</code>、<code>長上(D)</code>、<code>齊上(Y)</code>、<code>言(Y)</code>，而 06 版在 <code>鳥(WVGO) / 烏(WNGO)</code> 回归四码拆法，并多收录了 <code>與/舉(N)</code>、<code>吳/卐(N)</code> 及大字集折笔细分变体。</div>
+            <div class="learn-tip"><strong>与 98 版 21 个扩展码元的异同：</strong>① 两者绝大部分高频繁体根（亞/車/貝/釒/門/韋/齒/馬/糹/黽/龜/肅/婁/鹵）高度一致；② 98 版单列了 <code>鳥/烏(Q)</code>、<code>長上(D)</code>、<code>齊上(Y)</code>、<code>言(Y)</code>，而 06 版在 <code>鳥(WVGO) / 烏(WNGO)</code> 回归四码拆法，并多收录了 <code>與/舉(N)</code>、<code>吳/卐(N)</code> 及大字集折笔细分变体。</div>
             ${exRow([['飯','WYRC'], ['亞','GFGD'], ['車','LGHH'], ['貝','MHNY'], ['鐵','QFKY'], ['門','UHNG'], ['韋','NKAH'], ['與','EGNW'], ['齒','HBJ'], ['馬','COI'], ['繩','XXG'], ['龜','TXD']])}
           </div>
           ${studyBox([
