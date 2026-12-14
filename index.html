@@ -1448,7 +1448,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.78</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.79</span></div>
         <div class="boot-sub">86 / 98 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1469,7 +1469,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.78</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.79</span></h1>
         <div class="sub">86 / 98 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1966,13 +1966,13 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.78';
-  const DATA_URL = './wubi-core.json?v=78';
+  const APP_VERSION = 'v1.79';
+  const DATA_URL = './wubi-core.json?v=79';
   const DATA_BYTES = 1121075;
-  const DICT_URL = './wubi-core-dict.json?v=78';
-  const MISSING_URL = './wubi-missing.json?v=78';
-  const ORDERDIFF_URL = './wubi-orderdiff.json?v=78';
-  const CODES_URL = './wubi-codes.json?v=78';
+  const DICT_URL = './wubi-core-dict.json?v=79';
+  const MISSING_URL = './wubi-missing.json?v=79';
+  const ORDERDIFF_URL = './wubi-orderdiff.json?v=79';
+  const CODES_URL = './wubi-codes.json?v=79';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2162,14 +2162,14 @@
     const last = d98.steps[d98.steps.length - 1];
     return RECOG_RIDS_98[last.id] ? last.key : '';
   }
-  function getRecogKey86(ch, d86, c86, d98) {
+  function getRecogKey86(ch, d86, c86, d98, d06) {
     if (d86 && d86.steps && d86.steps.length >= 2) {
       const last = d86.steps[d86.steps.length - 1];
       if (last.isRecog || (last.label && last.label.includes('识别码'))) return last.key;
       return '';
     }
     if (c86 && c86.length >= 2) {
-      const fb = resolveFallback86Steps(ch, c86, d98);
+      const fb = resolveFallback86Steps(ch, c86, d98, d06);
       const last = fb[fb.length - 1];
       if (last && last.isRecog) return c86[c86.length - 1];
     }
@@ -2566,35 +2566,123 @@
       : '';
     return `<div class="homocode-strip"><span class="hc-label v${ver}">${verLabel}重码 <code>${esc(codeUpper)}</code>（${list.length} 字）</span><div class="hc-list">${chips}${moreBtn}</div></div>`;
   }
-  function resolveFallback86Steps(ch, c86, d98) {
+  function resolveFallback86Steps(ch, c86, d98, d06) {
     const len = c86.length;
     const resolved = new Array(len).fill(null);
-    const ids = CHAR_IDS[ch] || '';
-    const idsChars = ids ? Array.from(ids) : [];
-    if (idsChars.length === 3 && '⿰⿱⿸⿺⿵⿶⿷'.includes(idsChars[0])) {
-      const dLeft = parseD86(idsChars[1]);
+    const ids = getIdsExprForChar(ch);
+    const toks = ids ? Array.from(ids) : [];
+    // 1. Primary: decompose via IDS parts using native 86 vector entries
+    if (toks.length === 3 && '⿰⿱⿸⿺⿵⿶⿷⿴'.includes(toks[0])) {
+      const dLeft = parseD86(toks[1]);
+      let p = 0;
       if (dLeft && dLeft.isVector && dLeft.steps.length) {
         const lSteps = dLeft.steps.filter(s => !s.isRecog);
         const maxPrefix = Math.min(len - 1, lSteps.length, 3);
-        let p = 0;
-        while (p < maxPrefix && lSteps[p].key === c86[p]) p++;
-        for (let i = 0; i < p; i++) resolved[i] = { ver: '86', id: lSteps[i].id, isRecog: false };
+        while (p < maxPrefix && lSteps[p].key === c86[p]) {
+          resolved[p] = { ver: '86', id: lSteps[p].id, isRecog: false };
+          p++;
+        }
       }
-      const dRight = parseD86(idsChars[2]);
+      const dRight = parseD86(toks[2]);
       if (dRight && dRight.isVector && dRight.steps.length) {
         const rSteps = dRight.steps.filter(s => !s.isRecog);
-        if (rSteps.length && !resolved[len - 1] && rSteps[rSteps.length - 1].key === c86[len - 1]) {
-          resolved[len - 1] = { ver: '86', id: rSteps[rSteps.length - 1].id, isRecog: false };
+        if (rSteps.length) {
+          const rem = len - p;
+          if (rSteps.length === rem && rSteps.every((s, j) => s.key === c86[p + j])) {
+            for (let j = 0; j < rem; j++) {
+              if (!resolved[p + j]) resolved[p + j] = { ver: '86', id: rSteps[j].id, isRecog: false };
+            }
+          } else {
+            if (p < len - 1 && !resolved[p] && rSteps[0].key === c86[p]) {
+              resolved[p] = { ver: '86', id: rSteps[0].id, isRecog: false };
+              if (p + 1 < len - 1 && rSteps.length >= 2 && !resolved[p + 1] && rSteps[1].key === c86[p + 1]) {
+                resolved[p + 1] = { ver: '86', id: rSteps[1].id, isRecog: false };
+              }
+            }
+            if (!resolved[len - 1] && rSteps[rSteps.length - 1].key === c86[len - 1]) {
+              resolved[len - 1] = { ver: '86', id: rSteps[rSteps.length - 1].id, isRecog: false };
+            }
+          }
+        }
+      }
+    } else if (toks.length === 4 && '⿲⿳'.includes(toks[0])) {
+      const d1 = parseD86(toks[1]), d2 = parseD86(toks[2]), d3 = parseD86(toks[3]);
+      let p = 0;
+      if (d1 && d1.isVector && d1.steps.length) {
+        const s1 = d1.steps.filter(s => !s.isRecog);
+        const mx1 = Math.min(len - 2, s1.length, 2);
+        while (p < mx1 && s1[p].key === c86[p]) {
+          resolved[p] = { ver: '86', id: s1[p].id, isRecog: false };
+          p++;
+        }
+      }
+      if (d2 && d2.isVector && d2.steps.length && p < len - 1) {
+        const s2 = d2.steps.filter(s => !s.isRecog);
+        const mx2 = Math.min(len - 1 - p, s2.length, 2);
+        let q = 0;
+        while (q < mx2 && s2[q].key === c86[p + q]) {
+          resolved[p + q] = { ver: '86', id: s2[q].id, isRecog: false };
+          q++;
+        }
+      }
+      if (d3 && d3.isVector && d3.steps.length && !resolved[len - 1]) {
+        const s3 = d3.steps.filter(s => !s.isRecog);
+        if (s3.length && s3[s3.length - 1].key === c86[len - 1]) {
+          resolved[len - 1] = { ver: '86', id: s3[s3.length - 1].id, isRecog: false };
+        }
+      }
+    } else if (toks.length > 3 && '⿰⿱⿸⿺⿵⿶⿷⿴⿲⿳'.includes(toks[0])) {
+      if (idsSubtreeLen(toks, 1) === 1) {
+        const dFirst = parseD86(toks[1]);
+        if (dFirst && dFirst.isVector && dFirst.steps.length) {
+          const fSteps = dFirst.steps.filter(s => !s.isRecog);
+          const mx = Math.min(len - 1, fSteps.length, 3);
+          let p = 0;
+          while (p < mx && fSteps[p].key === c86[p]) {
+            resolved[p] = { ver: '86', id: fSteps[p].id, isRecog: false };
+            p++;
+          }
+        }
+      }
+      const lastTok = toks[toks.length - 1];
+      if (!'⿰⿱⿴⿸⿹⿺⿵⿶⿷⿻⿲⿳'.includes(lastTok) && !resolved[len - 1]) {
+        const dLast = parseD86(lastTok);
+        if (dLast && dLast.isVector && dLast.steps.length) {
+          const eSteps = dLast.steps.filter(s => !s.isRecog);
+          if (eSteps.length && eSteps[eSteps.length - 1].key === c86[len - 1]) {
+            resolved[len - 1] = { ver: '86', id: eSteps[eSteps.length - 1].id, isRecog: false };
+          }
         }
       }
     }
+    // 2. Secondary: reuse native 06 vector steps ONLY when the root ID legitimately belongs to that key in 86
+    const d06Obj = d06 || parseD06(ch);
+    if (d06Obj && d06Obj.steps.length) {
+      for (let i = 0; i < len; i++) {
+        if (!resolved[i] && d06Obj.steps[i] && d06Obj.steps[i].key === c86[i] && isValidRoot86OnKey(c86[i], d06Obj.steps[i].id)) {
+          const isRec = i === len - 1 && len >= 2 && Boolean(d06Obj.steps[i].isRecog || RECOG_RIDS_86[d06Obj.steps[i].id]);
+          resolved[i] = { ver: '86', id: d06Obj.steps[i].id, isRecog: isRec };
+        }
+      }
+    }
+    // 3. Tertiary: same-key 98 vector fallback (auto-mapped to native 86 rid when unambiguous on the same key)
     const used98 = new Set();
     if (d98 && d98.steps.length) {
+      const assignFrom98 = (i, st, isRec) => {
+        if (isRec) {
+          resolved[i] = { ver: '86', id: RECOG_KEY_TO_RID_86[c86[i]] || st.id, isRecog: true };
+          return;
+        }
+        const mapped86 = map98RidTo86OnKey(c86[i], st.id);
+        resolved[i] = mapped86
+          ? { ver: '86', id: mapped86, isRecog: false }
+          : { ver: '98', id: st.id, isRecog: false };
+      };
       for (let i = 0; i < len; i++) {
         if (!resolved[i] && d98.steps[i] && d98.steps[i].key === c86[i]) {
           used98.add(i);
           const isRec = i === len - 1 && len >= 2 && Boolean(RECOG_RIDS_98[d98.steps[i].id]);
-          resolved[i] = { ver: '98', id: d98.steps[i].id, isRecog: isRec };
+          assignFrom98(i, d98.steps[i], isRec);
         }
       }
       for (let i = 0; i < len; i++) {
@@ -2605,7 +2693,7 @@
           const stRec = Boolean(RECOG_RIDS_98[st.id]);
           if (st.key === c86[i] && (i === len - 1 || !stRec)) {
             used98.add(j);
-            resolved[i] = { ver: '98', id: st.id, isRecog: i === len - 1 && len >= 2 && stRec };
+            assignFrom98(i, st, i === len - 1 && len >= 2 && stRec);
             break;
           }
         }
@@ -4396,7 +4484,7 @@
       ? `<div class="ver-header"><div class="ver-title-wrap"><span class="ver-pill v98">98 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">主码元矢量视图</span></div><div class="code-keycaps">${renderKeycaps(pr.key)}<button class="copy-mini" id="btn-show-root-poster" type="button">在字根图中定位</button></div></div>${rootBoxHtml}`
       : makeEmptyCard('v98', '98 版五笔');
     card86.innerHTML = ver === '86'
-      ? `<div class="ver-header"><div class="ver-title-wrap"><span class="ver-pill v86">86 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">主字根矢量视图</span></div><div class="code-keycaps">${renderKeycaps(pr.key)}</div></div>${rootBoxHtml}`
+      ? `<div class="ver-header"><div class="ver-title-wrap"><span class="ver-pill v86">86 版五笔</span><span style="font-size:12.5px;color:var(--text-3);">主字根矢量视图</span></div><div class="code-keycaps">${renderKeycaps(pr.key)}<button class="copy-mini" id="btn-show-root-poster" type="button">在字根图中定位</button></div></div>${rootBoxHtml}`
       : makeEmptyCard('v86', '86 版五笔');
     if (card06) {
       card06.innerHTML = is06
@@ -4408,11 +4496,11 @@
     const posterBtn = document.getElementById('btn-show-root-poster');
     if (posterBtn) {
       posterBtn.onclick = () => {
-        const ver = is06 ? '06' : '98';
+        const targetVer = is06 ? '06' : (is98 ? '98' : '86');
         jumpToPosterLocate({
-          ver,
-          selectedRoot: { ver, rid: pr.rid, key: pr.key },
-          desc: `${ver === '06' ? '新世纪(06)' : ver} 版 ${pr.key} 键字根`
+          ver: targetVer,
+          selectedRoot: { ver: targetVer, rid: pr.rid, key: pr.key },
+          desc: `${targetVer === '06' ? '新世纪(06)' : targetVer} 版 ${pr.key} 键字根`
         });
       };
     }
@@ -4465,7 +4553,7 @@
 
     // Always display both traditional structure and Wubi shape; prefer exact recognition-code shape when present
     const r98Key = getRecogKey98(d98);
-    const r86Key = getRecogKey86(ch, d86, c86, d98);
+    const r86Key = getRecogKey86(ch, d86, c86, d98, d06);
     const r06Key = getRecogKey06(d06);
     const rInfo = RECOG_MAP[r98Key || r06Key || r86Key] || '';
     const wubiFromRecog = rInfo ? (rInfo.split('·')[1] || '').trim() + '型' : '';
@@ -4662,21 +4750,28 @@
       }).join('') + '</div>';
     } else if (c86) {
       const sameCode = Boolean(d98 && d98.steps.length === c86.length && c98 === c86);
+      const fallbackSteps = resolveFallback86Steps(ch, c86, d98, d06);
+      const resolvedCount = fallbackSteps.filter(Boolean).length;
       if (sameCode) sub86 = '86 / 98 同码矢量拆解';
-      const fallbackSteps = resolveFallback86Steps(ch, c86, d98);
+      else if (!diff86 && resolvedCount === c86.length) sub86 = '部件 / 同码矢量拆解';
       body86 = '<div class="steps-flow">' + Array.from(c86).map((k, idx) => {
         const h86 = ROOTS86[k.toLowerCase()]?.hint || '';
         const plus = idx > 0 ? '<div class="step-plus">+</div>' : '';
         const resolved = fallbackSteps[idx];
         const isLastRecog = Boolean(resolved && resolved.isRecog);
+        const inspectRid = resolved && resolved.ver === '86' && !isLastRecog ? (resolved.id || '') : '';
+        const ex = inspectRid ? (ROOT_EX_86_VEC[inspectRid] || '') : '';
+        const exPreview = ex ? Array.from(ex).slice(0, 5).join('') : '';
         const visualHtml = resolved
-          ? `<div class="root-svg-wrap">${resolved.ver === '86' ? svgForRoot86(resolved.id, k) : svgForRoot98(resolved.id, k)}</div>`
+          ? `<div class="root-svg-wrap">${isLastRecog ? svgForRoot86(RECOG_KEY_TO_RID_86[k] || resolved.id, k) : (resolved.ver === '86' ? svgForRoot86(resolved.id, k) : svgForRoot98(resolved.id, k))}</div>`
           : `<div class="root-text-glyph recog">${k} 键字根<br><span style="font-size:11px;font-weight:400;opacity:.75;">点此展开</span></div>`;
-        const caption = isLastRecog ? `末笔识别码（${RECOG_MAP[k] || ''}）` : (h86.slice(0, 12) || '');
-        return `${plus}<div class="root-box ${zoneClass(k)}" data-inspect-key="${k}" data-inspect-ver="86" data-inspect-rid="${esc(resolved && resolved.ver === '86' ? (resolved.id || '') : '')}" title="点击查看 ${k} 键 86 版口诀与字根">
+        const caption = isLastRecog
+          ? `末笔识别码（${RECOG_MAP[k] || ''}）`
+          : (exPreview ? `同根：${exPreview}` : (h86.slice(0, 12) || ''));
+        return `${plus}<div class="root-box ${zoneClass(k)}" data-inspect-key="${k}" data-inspect-ver="86" data-inspect-rid="${esc(inspectRid)}" title="点击查看 ${k} 键 86 版口诀与字根">
           <div class="step-idx"><span>${isLastRecog ? '识别码' : `第 ${idx+1} 码`}</span><span class="key-badge ${zoneClass(k)}">${k}</span></div>
           ${visualHtml}
-          <div class="root-caption">${esc(caption)}</div>
+          <div class="root-caption">${escWithRareGlyphSpans(caption)}</div>
         </div>`;
       }).join('') + '</div>';
     } else {
@@ -4889,9 +4984,15 @@
   }
 
   let KEY_ROOTS_86_VEC = null;
+  let KEY_ROOTS_86_SET = null;
+  let R98_TO_R86_SAME_KEY = null;
+  let LABEL_TO_R86_SAME_KEY = null;
   function ensureKeyRoots86Vec() {
     if (KEY_ROOTS_86_VEC) return;
     KEY_ROOTS_86_VEC = Object.create(null);
+    KEY_ROOTS_86_SET = Object.create(null);
+    R98_TO_R86_SAME_KEY = Object.create(null);
+    LABEL_TO_R86_SAME_KEY = Object.create(null);
     const byKey = Object.create(null);
     for (const [ch, vf] of Object.entries(D86_FULL)) {
       const code = vf.code, enc = vf.enc;
@@ -4899,18 +5000,72 @@
       for (let i = 0; i < code.length && i * 2 + 1 < enc.length; i++) {
         const k = code[i].toUpperCase();
         const rid = RID_LIST_86[parseInt(enc.slice(i * 2, i * 2 + 2), 36)];
-        if (!rid || !SVGS86[rid]) continue;
+        if (!rid || !SVGS86[rid] || RECOG_RIDS_86[rid]) continue;
         if (!byKey[k]) byKey[k] = Object.create(null);
         if (!byKey[k][rid]) byKey[k][rid] = { rid, count: 0, ex: [] };
         byKey[k][rid].count++;
         if (byKey[k][rid].ex.length < 12 && !byKey[k][rid].ex.includes(ch)) byKey[k][rid].ex.push(ch);
       }
     }
-    for (const [k, map] of Object.entries(byKey)) {
-      KEY_ROOTS_86_VEC[k] = Object.values(map)
-        .sort((a, b) => b.count - a.count)
-        .map(item => ({ rid: item.rid, ex: ROOT_EX_86_VEC[item.rid] || item.ex.join('') }));
+    const ridTotals = Object.create(null);
+    for (const map of Object.values(byKey)) {
+      for (const [rid, item] of Object.entries(map)) {
+        ridTotals[rid] = (ridTotals[rid] || 0) + item.count;
+      }
     }
+    for (const [k, map] of Object.entries(byKey)) {
+      const keyMain = (KEYS_META[k] && KEYS_META[k].name86) || '';
+      const filtered = Object.values(map).filter(item => !(item.count === 1 && ridTotals[item.rid] >= 50));
+      KEY_ROOTS_86_VEC[k] = filtered
+        .sort((a, b) => {
+          const aKey = keyMain && ROOT_MAIN_86[a.rid] === keyMain ? 1 : 0;
+          const bKey = keyMain && ROOT_MAIN_86[b.rid] === keyMain ? 1 : 0;
+          if (aKey !== bKey) return bKey - aKey;
+          return b.count - a.count;
+        })
+        .map(item => ({ rid: item.rid, ex: ROOT_EX_86_VEC[item.rid] || item.ex.join('') }));
+      const set = new Set();
+      for (const item of KEY_ROOTS_86_VEC[k]) {
+        set.add(item.rid);
+        const mc = ROOT_MAIN_86[item.rid];
+        if (mc && !LABEL_TO_R86_SAME_KEY[`${k}:${mc}`]) LABEL_TO_R86_SAME_KEY[`${k}:${mc}`] = item.rid;
+      }
+      KEY_ROOTS_86_SET[k] = set;
+      for (const r98 of (KEY_ROOTS_98[k] || [])) {
+        const mc = ROOT_MAIN_98[r98];
+        if (mc && LABEL_TO_R86_SAME_KEY[`${k}:${mc}`]) {
+          R98_TO_R86_SAME_KEY[`${k}:${r98}`] = LABEL_TO_R86_SAME_KEY[`${k}:${mc}`];
+        }
+      }
+      for (const entry of (KEY_ROOTS_86[k] || [])) {
+        const aliases = entry[1] || [];
+        const r98 = entry[2];
+        if (!r98 || R98_TO_R86_SAME_KEY[`${k}:${r98}`]) continue;
+        for (const a of aliases) {
+          if (LABEL_TO_R86_SAME_KEY[`${k}:${a}`]) {
+            R98_TO_R86_SAME_KEY[`${k}:${r98}`] = LABEL_TO_R86_SAME_KEY[`${k}:${a}`];
+            break;
+          }
+        }
+      }
+    }
+  }
+  function isValidRoot86OnKey(k, rid) {
+    if (!k || !rid) return false;
+    ensureKeyRoots86Vec();
+    const set = KEY_ROOTS_86_SET[k.toUpperCase()];
+    return Boolean((set && set.has(rid)) || RECOG_RIDS_86[rid]);
+  }
+  function map98RidTo86OnKey(k, r98) {
+    if (!k || !r98) return '';
+    ensureKeyRoots86Vec();
+    const mapped = POSTER_RID_ALIAS_98[r98] || r98;
+    return R98_TO_R86_SAME_KEY[`${k.toUpperCase()}:${mapped}`] || R98_TO_R86_SAME_KEY[`${k.toUpperCase()}:${r98}`] || '';
+  }
+  function mapLabelTo86OnKey(k, lbl) {
+    if (!k || !lbl) return '';
+    ensureKeyRoots86Vec();
+    return LABEL_TO_R86_SAME_KEY[`${k.toUpperCase()}:${lbl}`] || '';
   }
 
   function renderKeyInspector() {
@@ -5435,6 +5590,7 @@
       for (const [ch, code] of Object.entries(C06)) { if (code && !(ch in ALL_C06)) ALL_C06[ch] = code; }
     }
     EXACT98 = null; EXACT86 = null; EXACT06 = null;
+    KEY_ROOTS_86_VEC = null; KEY_ROOTS_86_SET = null; R98_TO_R86_SAME_KEY = null; LABEL_TO_R86_SAME_KEY = null;
   }
 
   function fetchExtShardPromise(hex) {
@@ -5541,14 +5697,18 @@
     const dualBtn = document.getElementById('poster-dual-btn');
     if (dualBtn) dualBtn.classList.toggle('on', state.posterHighlightDual);
 
+    if (!is98 && !is06) ensureKeyRoots86Vec();
+    const total86PosterRoots = (!is98 && !is06)
+      ? Object.values(KEY_ROOTS_86_VEC || {}).reduce((s, arr) => s + arr.length, 0)
+      : 0;
     document.getElementById('poster-title').textContent = is98
       ? '五笔字型 98 版全码元（字根）高清矢量图'
-      : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图' : '五笔字型 86 版完整字根高清全图');
+      : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图' : '五笔字型 86 版全字根高清矢量图');
     document.getElementById('poster-subtitle').textContent = is98
       ? '完整收录 286 个官方码元 + 21 个扩展/繁体码元（角标「扩」· 左上标示双码）· ⌘+滚轮/双指缩放 · 点击码元看例字与双码规则'
       : (is06
         ? '完整收录 296 个新世纪（06）版矢量字根（角标「扩」为 26 个扩展/繁体变体 · 左上标示双码）· ⌘+滚轮/双指缩放 · 点击看例字'
-        : '完整收录 86 版 25 键全部基本字根与口诀（左上标示双码字根）· ⌘+滚轮/双指缩放 · 点击字根看例字');
+        : `完整收录 ${total86PosterRoots || 313} 个 86 版矢量字根与口诀（左上标示双码字根）· ⌘+滚轮/双指缩放 · 点击字根看例字`);
     const extLegend = document.getElementById('poster-legend-ext');
     const extLegendTxt = document.getElementById('poster-legend-ext-txt');
     if (extLegend) extLegend.classList.toggle('hidden', !is98 && !is06);
@@ -5557,7 +5717,7 @@
     const q = (state.posterSpotQuery || '').trim();
     document.getElementById('poster-find-clear').classList.toggle('hidden', !q);
     const spotKeys = new Set();
-    const spotRootMap = Object.create(null); // 98/06: rid -> "①"; 86: "K:alias" -> "①"
+    const spotRootMap = Object.create(null); // 98/06/86: rid -> "①"
     const circled = ['①','②','③','④'];
     if (q) {
       if (/^[a-yA-Y]+$/.test(q)) {
@@ -5597,16 +5757,29 @@
           if (d86 && d86.steps.length) {
             d86.steps.forEach((st, i) => {
               spotKeys.add(st.key);
-              if (!st.isRecog && st.label) {
-                const mk = `${st.key}:${st.label}`;
-                spotRootMap[mk] = (spotRootMap[mk] || '') + (circled[i] || (i + 1));
+              if (st.isRecog) return;
+              const rid86 = (st.id && !RECOG_RIDS_86[st.id]) ? st.id : mapLabelTo86OnKey(st.key, st.label);
+              if (rid86) {
+                spotRootMap[rid86] = (spotRootMap[rid86] || '') + (circled[i] || (i + 1));
               }
             });
           } else if (c86) {
-            for (const k of c86) spotKeys.add(k);
+            const fb86 = resolveFallback86Steps(ch, c86, d98, d06);
+            Array.from(c86).forEach((k, i) => {
+              spotKeys.add(k);
+              const r = fb86[i];
+              if (r && r.ver === '86' && r.id && !r.isRecog && !RECOG_RIDS_86[r.id]) {
+                spotRootMap[r.id] = (spotRootMap[r.id] || '') + (circled[i] || (i + 1));
+              }
+            });
           }
         }
       }
+    } else if (state.posterSelectedRoot && state.posterSelectedRoot.ver === ver && state.posterSelectedRoot.rid) {
+      const selR = state.posterSelectedRoot;
+      const mappedSelRid = is98 ? (POSTER_RID_ALIAS_98[selR.rid] || selR.rid) : selR.rid;
+      if (selR.key) spotKeys.add(selR.key);
+      spotRootMap[mappedSelRid] = '●';
     }
     const hasSpot = spotKeys.size > 0;
     const hlDual = !hasSpot && state.posterHighlightDual;
@@ -5658,23 +5831,19 @@
             </div>`;
           }).join('');
         } else {
-          const list86 = KEY_ROOTS_86[k] || [];
-          colCls = list86.length > 12 ? 'c4' : '';
-          rootsHtml = list86.map((entry, idx86) => {
-            const [disp, aliases] = entry;
-            let spotNum = '';
-            for (const a of aliases) {
-              if (spotRootMap[`${k}:${a}`]) spotNum += spotRootMap[`${k}:${a}`];
-            }
-            const dual = getDualInfo('86', null, `${k}:${disp}`);
+          const items86 = KEY_ROOTS_86_VEC[k] || [];
+          colCls = items86.length > 20 ? 'c5' : (items86.length > 12 ? 'c4' : '');
+          rootsHtml = items86.map(item => {
+            const rid = item.rid;
+            const ex = item.ex || ROOT_EX_86_VEC[rid] || '';
+            const spotNum = spotRootMap[rid] || '';
+            const dual = getDualInfo('86', rid);
             const hlCls = hlDual ? (dual ? `dual-hl ${dual.tier === 'part' ? 'part-hl' : ''}` : 'dual-dim') : '';
-            const exArr = examplesFor86Root(k, aliases);
-            const tip = `${m.pos} ${k}（${m.name86}）· ${disp}${dual ? ' · 【双码 ' + dual.code + '】' + dual.detail : ''}${exArr.length ? ' · 例字：' + exArr.slice(0, 6).join('') : ''}`;
-            const isSmall = Array.from(disp).length > 1;
-            return `<div class="p-root ${spotNum ? 'spot-root' : ''} ${hlCls}" data-ver="86" data-pidx="${idx86}" data-pkey="${k}" title="${esc(tip)}">
+            const tip = `${m.pos} ${k}（${m.name86}）${dual ? ' · 【双码 ' + dual.code + '】' + dual.detail : ''}${ex ? ' · 例字：' + ex : ''}`;
+            return `<div class="p-root ${spotNum ? 'spot-root' : ''} ${hlCls}" data-ver="86" data-proot="${esc(rid)}" data-pkey="${k}" title="${esc(tip)}">
               ${spotNum ? `<span class="spot-num">${spotNum}</span>` : ''}
               ${dual ? `<span class="dual-tag ${dual.tier}">${esc(dual.tag)}</span>` : ''}
-              <span class="p-txt ${isSmall ? 'sm' : ''}">${esc(disp)}</span>
+              ${svgForRoot86(rid, k)}
             </div>`;
           }).join('');
         }
@@ -5691,11 +5860,7 @@
     rowsEl.querySelectorAll('.p-root').forEach(el => {
       el.onclick = (e) => {
         e.stopPropagation();
-        if (el.dataset.ver === '98' || el.dataset.ver === '06') {
-          state.posterSelectedRoot = { ver: el.dataset.ver, rid: el.dataset.proot, key: el.dataset.pkey };
-        } else {
-          state.posterSelectedRoot = { ver: '86', idx: Number(el.dataset.pidx), key: el.dataset.pkey };
-        }
+        state.posterSelectedRoot = { ver: el.dataset.ver, rid: el.dataset.proot, key: el.dataset.pkey };
         renderPosterDetailBar();
       };
     });
@@ -5714,12 +5879,20 @@
     const W = 1600, H = 980;
     const tileW = 148, tileH = 248, gap = 10, startY = 124;
     const rowOffsets = [15, 58, 138];
-    const title = is98 ? '五笔字型 98 版全码元高清矢量字根图（286+21 扩展码元）' : (is06 ? '五笔字型新世纪（06）版全字根高清矢量图（296 字根）' : '五笔字型 86 版完整字根高清矢量图');
+    if (!is98 && !is06) ensureKeyRoots86Vec();
+    const total86SvgRoots = (!is98 && !is06)
+      ? Object.values(KEY_ROOTS_86_VEC || {}).reduce((s, arr) => s + arr.length, 0)
+      : 0;
+    const title = is98
+      ? '五笔字型 98 版全码元高清矢量字根图（286+21 扩展码元）'
+      : (is06
+        ? '五笔字型新世纪（06）版全字根高清矢量图（296 字根）'
+        : `五笔字型 86 版全字根高清矢量图（${total86SvgRoots || 313} 字根）`);
     const subTitle = is98
       ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 21 个繁体/扩展码元 · Wubi Explorer 导出'
       : (is06
         ? '五区二十五键完整码元与助记口诀 · 左上角标示双码字根（犭/礻/衤/飠）· 右下角标「扩」为 26 个扩展/繁体变体字根 · Wubi Explorer 导出'
-        : '五区二十五键完整字根与助记口诀 · 左上角标示双码字根（犭/礻/衤）· Wubi Explorer 高清无损导出');
+        : '五区二十五键完整矢量字根与助记口诀 · 左上角标示双码字根（犭/礻/衤）· Wubi Explorer 高清无损导出');
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
       `<rect width="${W}" height="${H}" fill="#ffffff"/>`,
@@ -5743,50 +5916,33 @@
         const mn = is98 ? m.hint98 : (is06 ? (m.hint06 || '') : (ROOTS86[k.toLowerCase()]?.hint || ''));
         parts.push(`<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${bg}" stroke="${bd}" stroke-width="2"/>`);
         const areaH = showMn ? 174 : 204;
-        if (is98 || is06) {
-          const rids = (is98 ? KEY_ROOTS_98[k] : KEY_ROOTS_06[k]) || [];
-          const cols = rids.length > 20 ? 5 : (rids.length > 12 ? 4 : 3);
-          const rows = Math.max(1, Math.ceil(rids.length / cols));
-          const cellW = (tileW - 12) / cols;
-          const cellH = Math.min(36, areaH / rows);
-          const gSize = Math.min(cellW - 2, cellH - 2);
-          rids.forEach((rid, idx) => {
-            const info = is98 ? getSvg98Info(rid) : SVGS86[rid];
-            const gx = x + 6 + (idx % cols) * cellW + (cellW - gSize) / 2;
-            const gy = y + 8 + Math.floor(idx / cols) * cellH + (cellH - gSize) / 2;
-            if (info) {
-              const [tr, d] = info;
-              const s = gSize / 152;
-              parts.push(`<g transform="translate(${gx.toFixed(1)},${gy.toFixed(1)}) scale(${s.toFixed(4)})"><g fill="${fg}" ${tr ? `transform="${esc(tr)}"` : ''}><path d="${esc(d)}"/></g></g>`);
-            } else if (is98 && FALLBACK_GLYPHS_98[rid]) {
-              parts.push(`<text x="${(gx + gSize / 2).toFixed(1)}" y="${(gy + gSize * 0.78).toFixed(1)}" text-anchor="middle" font-family="PingFang SC,Songti SC,sans-serif" font-size="${(gSize * 0.76).toFixed(1)}" font-weight="700" fill="${fg}">${esc(FALLBACK_GLYPHS_98[rid])}</text>`);
-            }
-            const dual = getDualInfo(ver, rid);
-            if (dual) pushDualBadge(gx - 1, gy - 1, dual);
-            const isExt = is98 ? Boolean(EXT_VARIANT_98_MAP[rid]) : Boolean(EXT_VARIANT_06_MAP[rid]);
-            if (isExt) {
-              const bx = gx + gSize - 8.5, by = gy + gSize - 8.5;
-              parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="9" height="9" rx="2" fill="#b45309" stroke="#ffffff" stroke-width="0.8"/><text x="${(bx + 4.5).toFixed(1)}" y="${(by + 7.1).toFixed(1)}" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="6.8" font-weight="800" fill="#ffffff">扩</text>`);
-            }
-          });
-        } else {
-          const list86 = KEY_ROOTS_86[k] || [];
-          const cols = list86.length > 12 ? 4 : 3;
-          const rows = Math.max(1, Math.ceil(list86.length / cols));
-          const cellW = (tileW - 12) / cols;
-          const cellH = Math.min(40, areaH / rows);
-          list86.forEach((entry, idx) => {
-            const disp = entry[0];
-            const cx = x + 6 + (idx % cols) * cellW;
-            const cy = y + 10 + Math.floor(idx / cols) * cellH;
-            const tx = cx + cellW / 2;
-            const ty = cy + cellH * 0.65;
-            const fs = Array.from(disp).length > 1 ? 13 : 22;
-            parts.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="PingFang SC,Songti SC,sans-serif" font-size="${fs}" font-weight="700" fill="${fg}">${esc(disp)}</text>`);
-            const dual = getDualInfo('86', null, `${k}:${disp}`);
-            if (dual) pushDualBadge(cx + 1, cy - 1, dual);
-          });
-        }
+        const rids = is98
+          ? (KEY_ROOTS_98[k] || [])
+          : (is06 ? (KEY_ROOTS_06[k] || []) : (KEY_ROOTS_86_VEC[k] || []).map(x => x.rid));
+        const cols = rids.length > 20 ? 5 : (rids.length > 12 ? 4 : 3);
+        const rows = Math.max(1, Math.ceil(rids.length / cols));
+        const cellW = (tileW - 12) / cols;
+        const cellH = Math.min(36, areaH / rows);
+        const gSize = Math.min(cellW - 2, cellH - 2);
+        rids.forEach((rid, idx) => {
+          const info = is98 ? getSvg98Info(rid) : SVGS86[rid];
+          const gx = x + 6 + (idx % cols) * cellW + (cellW - gSize) / 2;
+          const gy = y + 8 + Math.floor(idx / cols) * cellH + (cellH - gSize) / 2;
+          if (info) {
+            const [tr, d] = info;
+            const s = gSize / 152;
+            parts.push(`<g transform="translate(${gx.toFixed(1)},${gy.toFixed(1)}) scale(${s.toFixed(4)})"><g fill="${fg}" ${tr ? `transform="${esc(tr)}"` : ''}><path d="${esc(d)}"/></g></g>`);
+          } else if (is98 && FALLBACK_GLYPHS_98[rid]) {
+            parts.push(`<text x="${(gx + gSize / 2).toFixed(1)}" y="${(gy + gSize * 0.78).toFixed(1)}" text-anchor="middle" font-family="PingFang SC,Songti SC,sans-serif" font-size="${(gSize * 0.76).toFixed(1)}" font-weight="700" fill="${fg}">${esc(FALLBACK_GLYPHS_98[rid])}</text>`);
+          }
+          const dual = getDualInfo(ver, rid);
+          if (dual) pushDualBadge(gx - 1, gy - 1, dual);
+          const isExt = is98 ? Boolean(EXT_VARIANT_98_MAP[rid]) : (is06 ? Boolean(EXT_VARIANT_06_MAP[rid]) : false);
+          if (isExt) {
+            const bx = gx + gSize - 8.5, by = gy + gSize - 8.5;
+            parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="9" height="9" rx="2" fill="#b45309" stroke="#ffffff" stroke-width="0.8"/><text x="${(bx + 4.5).toFixed(1)}" y="${(by + 7.1).toFixed(1)}" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="6.8" font-weight="800" fill="#ffffff">扩</text>`);
+          }
+        });
         if (showMn) {
           parts.push(`<text x="${x + tileW/2}" y="${y + tileH - 42}" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" font-weight="600" fill="${fg}" opacity="0.92">${esc(mn.slice(0, 10))}</text>`);
         }
@@ -5946,7 +6102,6 @@
 
     let glyphHtml = '';
     let exChars = [];
-    let disp86 = '';
     if (is98) {
       glyphHtml = svgForRoot98(sel.rid, sel.key);
       exChars = Array.from(ROOT_EX_98[sel.rid] || '');
@@ -5954,11 +6109,10 @@
       glyphHtml = svgForRoot86(sel.rid, sel.key);
       exChars = Array.from(ROOT_EX_06[sel.rid] || '');
     } else {
-      const entry = (KEY_ROOTS_86[sel.key] || [])[sel.idx];
-      disp86 = entry ? entry[0] : '';
-      const aliases = entry ? entry[1] : [];
-      glyphHtml = `<span style="font-size:${Array.from(disp86).length > 1 ? '16px' : '28px'};font-weight:700;font-family:var(--font-hero);">${esc(disp86)}</span>`;
-      exChars = examplesFor86Root(sel.key, aliases);
+      ensureKeyRoots86Vec();
+      const item86 = (KEY_ROOTS_86_VEC[sel.key] || []).find(x => x.rid === sel.rid);
+      glyphHtml = svgForRoot86(sel.rid, sel.key);
+      exChars = Array.from(ROOT_EX_86_VEC[sel.rid] || (item86 ? item86.ex : '') || '');
     }
 
     const exBtns = exChars.length
@@ -5974,7 +6128,7 @@
     const keyNameLbl = is98 ? m.name98 : (is06 ? (m.name06 || m.name98) : m.name86);
     const hintLbl = is98 ? '98 口诀：' + esc(m.hint98) : (is06 ? '新世纪口诀：' + esc(m.hint06 || '') : '86 口诀：' + esc(h86));
     const extNote = is98 ? (EXT_VARIANT_98_MAP[sel.rid] || '') : (is06 ? (EXT_VARIANT_06_MAP[sel.rid] || '') : '');
-    const dual = getDualInfo(ver, sel.rid, ver === '86' ? `${sel.key}:${disp86}` : '');
+    const dual = getDualInfo(ver, sel.rid);
 
     bar.innerHTML = `
       <div class="pdb-left">
@@ -5995,7 +6149,11 @@
       </div>
       <button id="pdb-close" class="copy-mini" type="button">关闭</button>
     `;
-    document.getElementById('pdb-close').onclick = () => { state.posterSelectedRoot = null; renderPosterDetailBar(); };
+    document.getElementById('pdb-close').onclick = () => {
+      state.posterSelectedRoot = null;
+      renderPosterDetailBar();
+      if (!(state.posterSpotQuery || '').trim()) renderPoster();
+    };
     bar.querySelectorAll('[data-jump-char]').forEach(btn => {
       btn.onclick = () => {
         jumpToLookupChar(btn.dataset.jumpChar, {
