@@ -456,6 +456,7 @@
   .sa-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   .sa-btn.primary:hover { filter: brightness(1.07); color: #fff; }
   .sa-btn.icon { width: 28px; padding: 0; font-size: 14px; }
+  .sa-btn:disabled { opacity: 0.6; cursor: wait; }
 
   .compare-stack { display: flex; flex-direction: column; gap: 12px; }
   .ver-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px 18px; box-shadow: var(--shadow-sm); }
@@ -1464,7 +1465,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.80</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.81</span></div>
         <div class="boot-sub">86 / 98 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1485,7 +1486,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.80</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.81</span></h1>
         <div class="sub">86 / 98 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1998,13 +1999,13 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.80';
-  const DATA_URL = './wubi-core.json?v=80';
+  const APP_VERSION = 'v1.81';
+  const DATA_URL = './wubi-core.json?v=81';
   const DATA_BYTES = 1121075;
-  const DICT_URL = './wubi-core-dict.json?v=80';
-  const MISSING_URL = './wubi-missing.json?v=80';
-  const ORDERDIFF_URL = './wubi-orderdiff.json?v=80';
-  const CODES_URL = './wubi-codes.json?v=80';
+  const DICT_URL = './wubi-core-dict.json?v=81';
+  const MISSING_URL = './wubi-missing.json?v=81';
+  const ORDERDIFF_URL = './wubi-orderdiff.json?v=81';
+  const CODES_URL = './wubi-codes.json?v=81';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -4411,6 +4412,7 @@
         <button type="button" class="sa-btn icon" id="sa-prev" title="上一笔">‹</button>
         <button type="button" class="sa-btn icon" id="sa-next" title="下一笔">›</button>
         <button type="button" class="sa-btn" id="sa-speed" title="切换书写速度">${strokeAnimState.speed}×</button>
+        <button type="button" class="sa-btn" id="sa-gif" title="导出当前笔顺书写动画为 GIF 动图">导出 GIF</button>
       </div>
       ${animNoteHtml}
     `;
@@ -4452,9 +4454,491 @@
       strokeAnimState.speed = SA_SPEEDS[(cur + 1) % SA_SPEEDS.length];
       updateStrokeAnimUI();
     };
+    const gifBtn = document.getElementById('sa-gif');
+    if (gifBtn) {
+      gifBtn.onclick = () => exportStrokeAnimGif(gifBtn);
+    }
 
     // Auto-play smoothly on character load
     animateStrokeIndex(0, true);
+  }
+
+  /* =========================================================
+     STROKE ANIMATION GIF89a EXPORTER (100% OFFLINE, ZERO DEPS)
+     ========================================================= */
+  function buildStrokeGifPalette(isDark) {
+    const pal = new Uint8Array(64 * 3);
+    const bg = isDark ? [24, 26, 31] : [255, 255, 255];
+    const stage = isDark ? [34, 37, 45] : [245, 246, 248];
+    const ink = isDark ? [243, 244, 246] : [29, 29, 31];
+    const accent = isDark ? [59, 130, 246] : [0, 113, 227];
+    const grid = isDark ? [75, 82, 99] : [199, 204, 214];
+    const muted = isDark ? [156, 163, 175] : [110, 110, 115];
+    const setC = (idx, r, g, b) => {
+      pal[idx * 3] = Math.max(0, Math.min(255, Math.round(r)));
+      pal[idx * 3 + 1] = Math.max(0, Math.min(255, Math.round(g)));
+      pal[idx * 3 + 2] = Math.max(0, Math.min(255, Math.round(b)));
+    };
+    const lerpC = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    // 0..31: smooth ramp bg -> ink (covers bg, stage, ghost, ink & anti-aliased edges)
+    for (let i = 0; i < 32; i++) {
+      const c = lerpC(bg, ink, i / 31);
+      setC(i, c[0], c[1], c[2]);
+    }
+    // 32..51: smooth ramp stage -> accent (covers active stroke anti-aliasing on stage)
+    for (let i = 0; i < 20; i++) {
+      const c = lerpC(stage, accent, (i + 1) / 20);
+      setC(32 + i, c[0], c[1], c[2]);
+    }
+    // 52..59: smooth ramp ink -> accent (covers overlapping active & done strokes)
+    for (let i = 0; i < 8; i++) {
+      const c = lerpC(ink, accent, (i + 1) / 9);
+      setC(52 + i, c[0], c[1], c[2]);
+    }
+    // 60..63: explicit UI colors (stage, grid, muted text, pure accent)
+    setC(60, stage[0], stage[1], stage[2]);
+    setC(61, grid[0], grid[1], grid[2]);
+    setC(62, muted[0], muted[1], muted[2]);
+    setC(63, accent[0], accent[1], accent[2]);
+
+    // Build 15-bit RGB555 LUT for O(1) nearest-color quantization
+    const lut = new Uint8Array(32768);
+    for (let r5 = 0; r5 < 32; r5++) {
+      const r = (r5 << 3) | (r5 >> 2);
+      for (let g5 = 0; g5 < 32; g5++) {
+        const g = (g5 << 3) | (g5 >> 2);
+        for (let b5 = 0; b5 < 32; b5++) {
+          const b = (b5 << 3) | (b5 >> 2);
+          let best = 0, bestD = 1e9;
+          for (let ci = 0; ci < 64; ci++) {
+            const dr = r - pal[ci * 3], dg = g - pal[ci * 3 + 1], db = b - pal[ci * 3 + 2];
+            const d = dr * dr + dg * dg + db * db;
+            if (d < bestD) { bestD = d; best = ci; if (d === 0) break; }
+          }
+          lut[(r5 << 10) | (g5 << 5) | b5] = best;
+        }
+      }
+    }
+    return { pal, lut };
+  }
+
+  function encodeGif89a(width, height, palette64, frames) {
+    const out = [];
+    const pushByte = (b) => out.push(b & 0xFF);
+    const pushU16 = (v) => { out.push(v & 0xFF, (v >> 8) & 0xFF); };
+    const pushStr = (s) => { for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); };
+
+    // Header + Logical Screen Descriptor (64-color Global Color Table, 6 bits)
+    pushStr('GIF89a');
+    pushU16(width);
+    pushU16(height);
+    pushByte(0x80 | (5 << 4) | 5); // GCT flag=1, color res=6b, sort=0, GCT size=2^(5+1)=64
+    pushByte(0); // bg index
+    pushByte(0); // pixel aspect
+    for (let i = 0; i < 64 * 3; i++) pushByte(palette64[i]);
+
+    // NETSCAPE2.0 Application Extension for infinite loop
+    pushByte(0x21); pushByte(0xFF); pushByte(0x0B);
+    pushStr('NETSCAPE2.0');
+    pushByte(0x03); pushByte(0x01); pushU16(0); pushByte(0x00);
+
+    const minCodeSize = 6;
+    const clearCode = 1 << minCodeSize; // 64
+    const eoiCode = clearCode + 1;      // 65
+    const HT_SIZE = 8191;
+    const htKeys = new Int32Array(HT_SIZE);
+    const htVals = new Int16Array(HT_SIZE);
+    const subBuf = new Uint8Array(255);
+
+    for (const frame of frames) {
+      const pixels = frame.pixels;
+      const delayCs = Math.max(2, Math.round((frame.delayMs || 80) / 10));
+
+      // Graphic Control Extension
+      pushByte(0x21); pushByte(0xF9); pushByte(0x04);
+      pushByte(0x04); // disposal=1 (do not dispose)
+      pushU16(delayCs);
+      pushByte(0x00); // transparent index (unused)
+      pushByte(0x00);
+
+      // Image Descriptor (full frame)
+      pushByte(0x2C);
+      pushU16(0); pushU16(0); pushU16(width); pushU16(height);
+      pushByte(0x00); // no local color table, non-interlaced
+
+      // LZW Image Data
+      pushByte(minCodeSize);
+      let bitBuf = 0, bitCnt = 0, subLen = 0;
+      const flushSub = () => {
+        if (!subLen) return;
+        pushByte(subLen);
+        for (let i = 0; i < subLen; i++) pushByte(subBuf[i]);
+        subLen = 0;
+      };
+      const emitCode = (code, bits) => {
+        bitBuf |= (code << bitCnt);
+        bitCnt += bits;
+        while (bitCnt >= 8) {
+          subBuf[subLen++] = bitBuf & 0xFF;
+          if (subLen === 255) flushSub();
+          bitBuf >>>= 8;
+          bitCnt -= 8;
+        }
+      };
+
+      htKeys.fill(-1);
+      let nextCode = eoiCode + 1; // 66
+      let codeSize = minCodeSize + 1; // 7
+      emitCode(clearCode, codeSize);
+
+      let prefix = pixels[0];
+      for (let i = 1; i < pixels.length; i++) {
+        const k = pixels[i];
+        const key = (prefix << 8) | k;
+        let h = ((key * 2654435761) >>> 0) % HT_SIZE;
+        let found = -1;
+        while (htKeys[h] !== -1) {
+          if (htKeys[h] === key) { found = htVals[h]; break; }
+          if (++h === HT_SIZE) h = 0;
+        }
+        if (found !== -1) {
+          prefix = found;
+        } else {
+          emitCode(prefix, codeSize);
+          if (nextCode < 4096) {
+            htKeys[h] = key;
+            htVals[h] = nextCode;
+            if (nextCode === (1 << codeSize) && codeSize < 12) codeSize++;
+            nextCode++;
+          } else {
+            emitCode(clearCode, codeSize);
+            htKeys.fill(-1);
+            nextCode = eoiCode + 1;
+            codeSize = minCodeSize + 1;
+          }
+          prefix = k;
+        }
+      }
+      emitCode(prefix, codeSize);
+      emitCode(eoiCode, codeSize);
+      if (bitCnt > 0) {
+        subBuf[subLen++] = bitBuf & 0xFF;
+      }
+      flushSub();
+      pushByte(0x00); // block terminator
+    }
+
+    pushByte(0x3B); // GIF Trailer
+    return new Uint8Array(out);
+  }
+
+  function applySvgTransformToCtx(ctx, tfStr) {
+    if (!tfStr) return;
+    const re = /(translate|scale|matrix)\s*\(([^)]+)\)/g;
+    let m;
+    while ((m = re.exec(tfStr)) !== null) {
+      const fn = m[1];
+      const nums = m[2].trim().split(/[\s,]+/).map(Number).filter(Number.isFinite);
+      if (fn === 'translate' && nums.length >= 1) {
+        ctx.translate(nums[0], nums[1] || 0);
+      } else if (fn === 'scale' && nums.length >= 1) {
+        ctx.scale(nums[0], nums.length >= 2 ? nums[1] : nums[0]);
+      } else if (fn === 'matrix' && nums.length >= 6) {
+        ctx.transform(nums[0], nums[1], nums[2], nums[3], nums[4], nums[5]);
+      }
+    }
+  }
+
+  function parseMedianPoints(medStr) {
+    if (!medStr) return [];
+    const pts = [];
+    for (const tok of medStr.trim().split(/\s+/)) {
+      const sp = tok.split(',');
+      if (sp.length >= 2) {
+        const x = Number(sp[0]), y = Number(sp[1]);
+        if (Number.isFinite(x) && Number.isFinite(y)) pts.push([x, y]);
+      }
+    }
+    return pts;
+  }
+
+  function traceMedianPolyline(ctx, pts, progress) {
+    if (!pts.length || progress <= 0) return false;
+    if (pts.length === 1) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      ctx.lineTo(pts[0][0] + 0.1, pts[0][1] + 0.1);
+      return true;
+    }
+    let total = 0;
+    const segs = [];
+    for (let i = 1; i < pts.length; i++) {
+      const dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1];
+      const d = Math.hypot(dx, dy);
+      segs.push(d);
+      total += d;
+    }
+    const target = total * Math.min(1, progress);
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    if (target <= 0.01) {
+      ctx.lineTo(pts[0][0] + 0.1, pts[0][1] + 0.1);
+      return true;
+    }
+    let acc = 0;
+    for (let i = 0; i < segs.length; i++) {
+      const seg = segs[i];
+      if (acc + seg >= target || i === segs.length - 1) {
+        const t = seg > 0 ? Math.max(0, Math.min(1, (target - acc) / seg)) : 1;
+        const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t;
+        const y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t;
+        ctx.lineTo(x, y);
+        break;
+      }
+      ctx.lineTo(pts[i + 1][0], pts[i + 1][1]);
+      acc += seg;
+    }
+    return true;
+  }
+
+  async function exportStrokeAnimGif(btn) {
+    const ch = strokeAnimState.ch;
+    const strokes = strokeAnimState.strokes || [];
+    if (!ch || !strokes.length) {
+      showToast('当前暂无可导出的笔画动画');
+      return;
+    }
+    if (typeof Path2D !== 'function') {
+      showToast('当前浏览器不支持 Path2D 导出 GIF');
+      return;
+    }
+    const prevTxt = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '导出中…'; }
+    try {
+      await nextFrame();
+      const isDark = theme === 'dark';
+      const W = 320, H = 320;
+      const stageX = 36, stageY = 40, stageSize = 248, scale = stageSize / 200;
+      const bgCol = isDark ? '#181a1f' : '#ffffff';
+      const stageCol = isDark ? '#22252d' : '#f5f6f8';
+      const gridCol = isDark ? '#4b5263' : '#c7ccd6';
+      const inkCol = isDark ? '#f3f4f6' : '#1d1d1f';
+      const accentCol = isDark ? '#3b82f6' : '#0071e3';
+      const mutedCol = isDark ? '#9ca3af' : '#6e6e73';
+      const ghostCol = isDark ? '#353a47' : '#dce0e6';
+
+      const { pal, lut } = buildStrokeGifPalette(isDark);
+      const canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) throw new Error('Canvas 2D context unavailable');
+
+      const { medians, transforms, isComposed, isSynthesized, isFiveStrokeDemo, strokeLabels } = strokeAnimState;
+      const total = strokes.length;
+      const pathObjs = strokes.map(d => new Path2D(d));
+      const medPtsList = medians.map(m => parseMedianPoints(m));
+      const isAnySynth = Boolean(isComposed || isSynthesized || isFiveStrokeDemo);
+      const hasTrueFontGhost = isAnySynth && !isFontGlyphMissing(ch, HERO_FONT_FAM);
+      const codes = getCodes(ch);
+      const codeParts = [];
+      if (codes.c86) codeParts.push(`86:${codes.c86}`);
+      if (codes.c98) codeParts.push(`98:${codes.c98}`);
+      if (codes.c06) codeParts.push(`06:${codes.c06}`);
+      const footerTxt = codeParts.join(' · ') + (isAnySynth ? (codeParts.length ? ' · 合成动画' : '合成动画') : '');
+
+      const uiFont = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+      const monoFont = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+      const renderToPixels = (doneCount, activeIdx, activeProg, headerRight) => {
+        ctx.save();
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(0, 0, W, H);
+
+        // Header bar
+        ctx.fillStyle = inkCol;
+        ctx.font = `700 18px ${HERO_FONT_FAM}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(ch, stageX, 21);
+
+        ctx.fillStyle = activeIdx >= 0 ? accentCol : mutedCol;
+        ctx.font = `700 13px ${uiFont}`;
+        ctx.textAlign = 'right';
+        ctx.fillText(headerRight, stageX + stageSize, 21);
+
+        // Rounded stage box + rice-grid
+        const r = 16;
+        ctx.beginPath();
+        ctx.moveTo(stageX + r, stageY);
+        ctx.arcTo(stageX + stageSize, stageY, stageX + stageSize, stageY + stageSize, r);
+        ctx.arcTo(stageX + stageSize, stageY + stageSize, stageX, stageY + stageSize, r);
+        ctx.arcTo(stageX, stageY + stageSize, stageX, stageY, r);
+        ctx.arcTo(stageX, stageY, stageX + stageSize, stageY, r);
+        ctx.closePath();
+        ctx.fillStyle = stageCol;
+        ctx.fill();
+        ctx.strokeStyle = gridCol;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.clip();
+        ctx.strokeStyle = gridCol;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(stageX + stageSize / 2, stageY);
+        ctx.lineTo(stageX + stageSize / 2, stageY + stageSize);
+        ctx.moveTo(stageX, stageY + stageSize / 2);
+        ctx.lineTo(stageX + stageSize, stageY + stageSize / 2);
+        ctx.stroke();
+        ctx.globalAlpha = 0.48;
+        ctx.beginPath();
+        ctx.moveTo(stageX, stageY);
+        ctx.lineTo(stageX + stageSize, stageY + stageSize);
+        ctx.moveTo(stageX + stageSize, stageY);
+        ctx.lineTo(stageX, stageY + stageSize);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+
+        // Coordinate space 0..200 matching SVG viewBox
+        ctx.translate(stageX, stageY);
+        ctx.scale(scale, scale);
+
+        if (isFiveStrokeDemo) {
+          const isDone = activeIdx < 0;
+          const showIdx = !isDone && activeIdx < total ? activeIdx : Math.max(0, Math.min(doneCount - 1, total - 1));
+          const lbl = strokeLabels[showIdx] || '';
+          if (hasTrueFontGhost) {
+            ctx.fillStyle = ghostCol;
+            ctx.font = `400 176px ${HERO_FONT_FAM}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(ch, 100, 102);
+          }
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 14;
+          ctx.strokeStyle = ghostCol;
+          ctx.stroke(pathObjs[showIdx]);
+          const prog = isDone ? 1 : Math.max(0, Math.min(1, activeProg));
+          if (traceMedianPolyline(ctx, medPtsList[showIdx], prog)) {
+            ctx.strokeStyle = isDone ? inkCol : accentCol;
+            ctx.stroke();
+          }
+          ctx.fillStyle = mutedCol;
+          ctx.font = `700 15px ${uiFont}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillText(`第 ${showIdx + 1} 笔 · ${lbl}`, 100, 188);
+        } else {
+          // Ghost base glyph
+          if (hasTrueFontGhost) {
+            ctx.fillStyle = ghostCol;
+            ctx.font = `400 176px ${HERO_FONT_FAM}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(ch, 100, 102);
+          } else {
+            ctx.fillStyle = ghostCol;
+            for (let i = 0; i < total; i++) {
+              ctx.save();
+              applySvgTransformToCtx(ctx, transforms[i]);
+              ctx.fill(pathObjs[i]);
+              ctx.restore();
+            }
+          }
+          // Completed strokes
+          ctx.fillStyle = inkCol;
+          for (let i = 0; i < doneCount && i < total; i++) {
+            ctx.save();
+            applySvgTransformToCtx(ctx, transforms[i]);
+            ctx.fill(pathObjs[i]);
+            ctx.restore();
+          }
+          // Active animated stroke
+          if (activeIdx >= 0 && activeIdx < total && activeProg > 0) {
+            ctx.save();
+            applySvgTransformToCtx(ctx, transforms[activeIdx]);
+            ctx.clip(pathObjs[activeIdx]);
+            const pts = medPtsList[activeIdx];
+            if (pts.length && traceMedianPolyline(ctx, pts, activeProg)) {
+              ctx.strokeStyle = accentCol;
+              ctx.lineWidth = 46;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = accentCol;
+              ctx.fill(pathObjs[activeIdx]);
+            }
+            ctx.restore();
+          }
+        }
+        ctx.restore(); // end stage clip
+
+        // Footer bar (Wubi codes / synth note)
+        if (footerTxt) {
+          ctx.fillStyle = mutedCol;
+          ctx.font = `600 11px ${monoFont}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(footerTxt, W / 2, stageY + stageSize + 17);
+        }
+        ctx.restore();
+
+        const imgData = ctx.getImageData(0, 0, W, H).data;
+        const px = new Uint8Array(W * H);
+        for (let i = 0, j = 0; i < px.length; i++, j += 4) {
+          px[i] = lut[((imgData[j] >> 3) << 10) | ((imgData[j + 1] >> 3) << 5) | (imgData[j + 2] >> 3)];
+        }
+        return px;
+      };
+
+      const speed = Math.max(0.4, Number(strokeAnimState.speed) || 1);
+      const stepsPerStroke = total > 45 ? 2 : (total > 24 ? 3 : (total > 12 ? 4 : 6));
+      const frames = [];
+
+      // Intro frame: clean ghost glyph
+      frames.push({ pixels: renderToPixels(0, -1, 0, `共 ${total} 笔`), delayMs: Math.round(420 / Math.min(1.5, speed)) });
+
+      for (let s = 0; s < total; s++) {
+        const pts = medPtsList[s];
+        let segTotal = 0;
+        for (let k = 1; k < pts.length; k++) segTotal += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
+        const len = Math.max(24, segTotal || 80);
+        const baseMs = total > 25 ? Math.max(150, Math.min(380, len * 2.2)) : Math.max(240, Math.min(660, len * 3.5));
+        const durMs = baseMs / speed;
+        const stepDelay = Math.max(30, Math.round(durMs / stepsPerStroke));
+        const pauseMs = Math.max(40, Math.round((total > 25 ? 60 : 120) / speed));
+        const stepLabel = `第 ${s + 1} / ${total} 笔`;
+
+        for (let f = 1; f <= stepsPerStroke; f++) {
+          const p = f / stepsPerStroke;
+          const eased = 1 - Math.pow(1 - p, 2.2);
+          frames.push({ pixels: renderToPixels(s, s, eased, stepLabel), delayMs: stepDelay });
+        }
+        // Completed stroke frame (skip extra pause frame on ultra-long >45-stroke chars except last)
+        if (s === total - 1) {
+          frames.push({ pixels: renderToPixels(total, -1, 0, `已完成（共 ${total} 笔）`), delayMs: 1450 });
+        } else if (total <= 45) {
+          frames.push({ pixels: renderToPixels(s + 1, -1, 0, stepLabel), delayMs: pauseMs });
+        }
+        if ((s & 7) === 7) await nextFrame();
+      }
+
+      const gifBytes = encodeGif89a(W, H, pal, frames);
+      const blob = new Blob([gifBytes], { type: 'image/gif' });
+      const filename = `五笔笔顺-${ch}.gif`;
+      triggerBlobDownload(blob, filename);
+      const kb = (gifBytes.length / 1024).toFixed(1);
+      showToast(`已导出 GIF：${filename}（${kb} KB · ${frames.length} 帧）`);
+    } catch (err) {
+      showToast('导出 GIF 失败：' + (err && err.message ? err.message : '请重试'));
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = prevTxt || '导出 GIF'; }
+    }
   }
 
   function renderPlaceholderRootDetail(pr) {
