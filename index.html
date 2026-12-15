@@ -1465,7 +1465,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.82</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.83</span></div>
         <div class="boot-sub">86 / 98 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1486,7 +1486,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.82</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.83</span></h1>
         <div class="sub">86 / 98 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1999,13 +1999,13 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.82';
-  const DATA_URL = './wubi-core.json?v=82';
+  const APP_VERSION = 'v1.83';
+  const DATA_URL = './wubi-core.json?v=83';
   const DATA_BYTES = 1121075;
-  const DICT_URL = './wubi-core-dict.json?v=82';
-  const MISSING_URL = './wubi-missing.json?v=82';
-  const ORDERDIFF_URL = './wubi-orderdiff.json?v=82';
-  const CODES_URL = './wubi-codes.json?v=82';
+  const DICT_URL = './wubi-core-dict.json?v=83';
+  const MISSING_URL = './wubi-missing.json?v=83';
+  const ORDERDIFF_URL = './wubi-orderdiff.json?v=83';
+  const CODES_URL = './wubi-codes.json?v=83';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -4473,39 +4473,63 @@
      STROKE ANIMATION GIF89a EXPORTER (100% OFFLINE, ZERO DEPS)
      ========================================================= */
   function buildStrokeGifPalette(isDark) {
-    const pal = new Uint8Array(64 * 3);
+    const pal = new Uint8Array(128 * 3);
     const bg = isDark ? [24, 26, 31] : [255, 255, 255];
     const stage = isDark ? [34, 37, 45] : [245, 246, 248];
     const ink = isDark ? [243, 244, 246] : [29, 29, 31];
     const accent = isDark ? [59, 130, 246] : [0, 113, 227];
     const grid = isDark ? [75, 82, 99] : [199, 204, 214];
     const muted = isDark ? [156, 163, 175] : [110, 110, 115];
+    const diffBg = isDark ? [59, 42, 20] : [255, 243, 224];
+    const diffFg = isDark ? [245, 158, 11] : [201, 109, 0];
+    const sameBg = isDark ? [20, 51, 34] : [232, 248, 238];
+    const sameFg = isDark ? [74, 222, 128] : [21, 128, 61];
+    const pyBg = isDark ? [28, 43, 68] : [232, 242, 255];
     const setC = (idx, r, g, b) => {
       pal[idx * 3] = Math.max(0, Math.min(255, Math.round(r)));
       pal[idx * 3 + 1] = Math.max(0, Math.min(255, Math.round(g)));
       pal[idx * 3 + 2] = Math.max(0, Math.min(255, Math.round(b)));
     };
     const lerpC = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-    // 0..31: smooth ramp bg -> ink (covers bg, stage, ghost, ink & anti-aliased edges)
+    // 0..31: smooth ramp bg -> ink (bg, stage, ghost, ink & gray text)
     for (let i = 0; i < 32; i++) {
       const c = lerpC(bg, ink, i / 31);
       setC(i, c[0], c[1], c[2]);
     }
-    // 32..51: smooth ramp stage -> accent (covers active stroke anti-aliasing on stage)
-    for (let i = 0; i < 20; i++) {
-      const c = lerpC(stage, accent, (i + 1) / 20);
+    // 32..59: smooth ramp stage -> accent (active stroke & blue accents)
+    for (let i = 0; i < 28; i++) {
+      const c = lerpC(stage, accent, (i + 1) / 28);
       setC(32 + i, c[0], c[1], c[2]);
     }
-    // 52..59: smooth ramp ink -> accent (covers overlapping active & done strokes)
-    for (let i = 0; i < 8; i++) {
-      const c = lerpC(ink, accent, (i + 1) / 9);
-      setC(52 + i, c[0], c[1], c[2]);
+    // 60..71: smooth ramp ink -> accent (overlapping active & done strokes)
+    for (let i = 0; i < 12; i++) {
+      const c = lerpC(ink, accent, (i + 1) / 13);
+      setC(60 + i, c[0], c[1], c[2]);
     }
-    // 60..63: explicit UI colors (stage, grid, muted text, pure accent)
-    setC(60, stage[0], stage[1], stage[2]);
-    setC(61, grid[0], grid[1], grid[2]);
-    setC(62, muted[0], muted[1], muted[2]);
-    setC(63, accent[0], accent[1], accent[2]);
+    // 72..89: smooth ramp diffBg -> diffFg (orange version-diff pill)
+    for (let i = 0; i < 18; i++) {
+      const c = lerpC(diffBg, diffFg, i / 17);
+      setC(72 + i, c[0], c[1], c[2]);
+    }
+    // 90..107: smooth ramp sameBg -> sameFg (green version-same pill)
+    for (let i = 0; i < 18; i++) {
+      const c = lerpC(sameBg, sameFg, i / 17);
+      setC(90 + i, c[0], c[1], c[2]);
+    }
+    // 108..119: smooth ramp pyBg -> accent (pinyin capsule & blue pill)
+    for (let i = 0; i < 12; i++) {
+      const c = lerpC(pyBg, accent, i / 11);
+      setC(108 + i, c[0], c[1], c[2]);
+    }
+    // 120..127: explicit UI anchor colors
+    setC(120, stage[0], stage[1], stage[2]);
+    setC(121, grid[0], grid[1], grid[2]);
+    setC(122, muted[0], muted[1], muted[2]);
+    setC(123, accent[0], accent[1], accent[2]);
+    setC(124, pyBg[0], pyBg[1], pyBg[2]);
+    setC(125, diffBg[0], diffBg[1], diffBg[2]);
+    setC(126, sameBg[0], sameBg[1], sameBg[2]);
+    setC(127, diffFg[0], diffFg[1], diffFg[2]);
 
     // Build 15-bit RGB555 LUT for O(1) nearest-color quantization
     const lut = new Uint8Array(32768);
@@ -4516,7 +4540,7 @@
         for (let b5 = 0; b5 < 32; b5++) {
           const b = (b5 << 3) | (b5 >> 2);
           let best = 0, bestD = 1e9;
-          for (let ci = 0; ci < 64; ci++) {
+          for (let ci = 0; ci < 128; ci++) {
             const dr = r - pal[ci * 3], dg = g - pal[ci * 3 + 1], db = b - pal[ci * 3 + 2];
             const d = dr * dr + dg * dg + db * db;
             if (d < bestD) { bestD = d; best = ci; if (d === 0) break; }
@@ -4528,29 +4552,29 @@
     return { pal, lut };
   }
 
-  function encodeGif89a(width, height, palette64, frames) {
+  function encodeGif89a(width, height, palette128, frames) {
     const out = [];
     const pushByte = (b) => out.push(b & 0xFF);
     const pushU16 = (v) => { out.push(v & 0xFF, (v >> 8) & 0xFF); };
     const pushStr = (s) => { for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); };
 
-    // Header + Logical Screen Descriptor (64-color Global Color Table, 6 bits)
+    // Header + Logical Screen Descriptor (128-color Global Color Table, 7 bits)
     pushStr('GIF89a');
     pushU16(width);
     pushU16(height);
-    pushByte(0x80 | (5 << 4) | 5); // GCT flag=1, color res=6b, sort=0, GCT size=2^(5+1)=64
+    pushByte(0x80 | (6 << 4) | 6); // GCT flag=1, color res=7b, sort=0, GCT size=2^(6+1)=128
     pushByte(0); // bg index
     pushByte(0); // pixel aspect
-    for (let i = 0; i < 64 * 3; i++) pushByte(palette64[i]);
+    for (let i = 0; i < 128 * 3; i++) pushByte(palette128[i]);
 
     // NETSCAPE2.0 Application Extension for infinite loop
     pushByte(0x21); pushByte(0xFF); pushByte(0x0B);
     pushStr('NETSCAPE2.0');
     pushByte(0x03); pushByte(0x01); pushU16(0); pushByte(0x00);
 
-    const minCodeSize = 6;
-    const clearCode = 1 << minCodeSize; // 64
-    const eoiCode = clearCode + 1;      // 65
+    const minCodeSize = 7;
+    const clearCode = 1 << minCodeSize; // 128
+    const eoiCode = clearCode + 1;      // 129
     const HT_SIZE = 8191;
     const htKeys = new Int32Array(HT_SIZE);
     const htVals = new Int16Array(HT_SIZE);
@@ -4558,18 +4582,22 @@
 
     for (const frame of frames) {
       const pixels = frame.pixels;
+      const fx = frame.left || 0;
+      const fy = frame.top || 0;
+      const fw = frame.width || width;
+      const fh = frame.height || height;
       const delayCs = Math.max(2, Math.round((frame.delayMs || 80) / 10));
 
       // Graphic Control Extension
       pushByte(0x21); pushByte(0xF9); pushByte(0x04);
-      pushByte(0x04); // disposal=1 (do not dispose)
+      pushByte(0x04); // disposal=1 (do not dispose, preserves static info panel)
       pushU16(delayCs);
       pushByte(0x00); // transparent index (unused)
       pushByte(0x00);
 
-      // Image Descriptor (full frame)
+      // Image Descriptor (full frame or incremental sub-rect)
       pushByte(0x2C);
-      pushU16(0); pushU16(0); pushU16(width); pushU16(height);
+      pushU16(fx); pushU16(fy); pushU16(fw); pushU16(fh);
       pushByte(0x00); // no local color table, non-interlaced
 
       // LZW Image Data
@@ -4593,8 +4621,8 @@
       };
 
       htKeys.fill(-1);
-      let nextCode = eoiCode + 1; // 66
-      let codeSize = minCodeSize + 1; // 7
+      let nextCode = eoiCode + 1; // 130
+      let codeSize = minCodeSize + 1; // 8
       emitCode(clearCode, codeSize);
 
       let prefix = pixels[0];
@@ -4707,6 +4735,106 @@
     return true;
   }
 
+  function drawRoundedRectPath(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function wrapCanvasTextLines(ctx, text, maxW, maxLines) {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean || maxLines <= 0) return [];
+    const chars = Array.from(clean);
+    const lines = [];
+    let cur = '';
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      const next = cur + ch;
+      if (cur && ctx.measureText(next).width > maxW) {
+        lines.push(cur);
+        if (lines.length >= maxLines) {
+          // Ellipsize last line cleanly
+          let last = lines[maxLines - 1];
+          while (last.length > 1 && ctx.measureText(last + '…').width > maxW) {
+            last = Array.from(last).slice(0, -1).join('');
+          }
+          lines[maxLines - 1] = last + '…';
+          return lines;
+        }
+        cur = ch === ' ' ? '' : ch;
+      } else {
+        cur = next;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function collectStrokeGifMeta(ch, strokeCount) {
+    const { c98, c86, c06, d98, d86, d06 } = getCodes(ch);
+    const cpHex = 'U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+    const py = PINYIN[ch] || '';
+    const strokeSeq = STROKES[ch] || '';
+    const countNum = strokeSeq ? strokeSeq.length : strokeCount;
+    const charCat = getCharCategory(ch);
+    const catLabel = charCat === 'keyname' ? '主键键名' : (charCat === 'root' ? '非主键字根' : '键外字');
+
+    const r98Key = getRecogKey98(d98);
+    const r86Key = getRecogKey86(ch, d86, c86, d98, d06);
+    const r06Key = getRecogKey06(d06);
+    const rInfo = RECOG_MAP[r98Key || r06Key || r86Key] || '';
+    const wubiFromRecog = rInfo ? (rInfo.split('·')[1] || '').trim() + '型' : '';
+    const tradKey = STRUCT_MAP[ch] || ((d86 && d86.struct) ? d86.struct : '') || 'sg';
+    const tradLabel = STRUCT_CN[tradKey] || '独体字';
+    const tradNorm = STRUCT_WUBI_NORM[tradKey] || '杂合型';
+    const wubiShape = wubiFromRecog || tradNorm;
+
+    const pills = [
+      { text: catLabel, kind: 'normal' },
+      { text: cpHex, kind: 'normal' },
+      { text: `${countNum} 画`, kind: 'normal' },
+      { text: `传统：${tradLabel}`, kind: 'normal' },
+      { text: `五笔：${wubiShape}`, kind: 'normal' }
+    ];
+
+    const orderDiff = getOrderDiffInfo(ch, d98, d86, d06);
+    if (orderDiff) {
+      const vers = [];
+      if (orderDiff.v86) vers.push('86');
+      if (orderDiff.v98) vers.push('98');
+      if (orderDiff.v06) vers.push('06');
+      if (vers.length) pills.push({ text: `${vers.join('/')} 拆字≠笔顺`, kind: 'diff' });
+    }
+
+    const nonEmptyCodes = [c86, c98, c06].filter(Boolean);
+    if (nonEmptyCodes.length >= 2) {
+      const uniq = new Set(nonEmptyCodes);
+      if (uniq.size === 1) {
+        pills.push({ text: nonEmptyCodes.length === 3 ? '三版编码一致' : '编码一致', kind: 'same' });
+      } else {
+        pills.push({ text: '版本编码有差异', kind: 'diff' });
+      }
+    }
+
+    const df = CHAR_DEF[ch] || '';
+    const metaDef = !df ? formatMetaDef(ch, CHAR_META[ch]) : '';
+    const defTitle = df ? '简明释义' : (metaDef ? '字源与构字' : '编码与区块');
+    const lastInfo = strokeSeq ? STROKE_MAP[strokeSeq[strokeSeq.length - 1]] : null;
+    const fallbackDef = `${unicodeBlockLabel(ch.codePointAt(0))}${lastInfo ? ` · 末笔：${lastInfo[1]}` : ''}`;
+    const defBody = df || metaDef || fallbackDef;
+
+    const codeParts = [];
+    if (c86) codeParts.push(`86:${c86}`);
+    if (c98) codeParts.push(`98:${c98}`);
+    if (c06) codeParts.push(`06:${c06}`);
+    return { py, cpHex, pills, defTitle, defBody, codeLine: codeParts.join('  ·  ') };
+  }
+
   async function exportStrokeAnimGif(btn) {
     const ch = strokeAnimState.ch;
     const strokes = strokeAnimState.strokes || [];
@@ -4723,8 +4851,9 @@
     try {
       await nextFrame();
       const isDark = theme === 'dark';
-      const W = 320, H = 320;
-      const stageX = 36, stageY = 40, stageSize = 248, scale = stageSize / 200;
+      const W = 600, H = 340;
+      const stageX = 18, stageY = 44, stageSize = 248, scale = stageSize / 200;
+      const dirtyRect = { left: 14, top: 8, width: 256, height: 288 };
       const bgCol = isDark ? '#181a1f' : '#ffffff';
       const stageCol = isDark ? '#22252d' : '#f5f6f8';
       const gridCol = isDark ? '#4b5263' : '#c7ccd6';
@@ -4732,6 +4861,11 @@
       const accentCol = isDark ? '#3b82f6' : '#0071e3';
       const mutedCol = isDark ? '#9ca3af' : '#6e6e73';
       const ghostCol = isDark ? '#353a47' : '#dce0e6';
+      const pyBgCol = isDark ? '#1c2b44' : '#e8f2ff';
+      const diffBgCol = isDark ? '#3b2a14' : '#fff3e0';
+      const diffFgCol = isDark ? '#f59e0b' : '#c96d00';
+      const sameBgCol = isDark ? '#143322' : '#e8f8ee';
+      const sameFgCol = isDark ? '#4ade80' : '#15803d';
 
       const { pal, lut } = buildStrokeGifPalette(isDark);
       const canvas = document.createElement('canvas');
@@ -4745,42 +4879,160 @@
       const medPtsList = medians.map(m => parseMedianPoints(m));
       const isAnySynth = Boolean(isComposed || isSynthesized || isFiveStrokeDemo);
       const hasTrueFontGhost = isAnySynth && !isFontGlyphMissing(ch, HERO_FONT_FAM);
-      const codes = getCodes(ch);
-      const codeParts = [];
-      if (codes.c86) codeParts.push(`86:${codes.c86}`);
-      if (codes.c98) codeParts.push(`98:${codes.c98}`);
-      if (codes.c06) codeParts.push(`06:${codes.c06}`);
-      const footerTxt = codeParts.join(' · ') + (isAnySynth ? (codeParts.length ? ' · 合成动画' : '合成动画') : '');
+      const meta = collectStrokeGifMeta(ch, total);
+      const synthTag = isSynthesized ? '程序合成动画' : (isComposed ? '部件合成动画' : (isFiveStrokeDemo ? '五笔画示教' : '标准笔顺动画'));
 
       const uiFont = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
       const monoFont = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
-      const renderToPixels = (doneCount, activeIdx, activeProg, headerRight) => {
+      // Draw full static backdrop & right-side character info card once on canvas
+      const drawStaticInfoPanel = () => {
         ctx.save();
         ctx.fillStyle = bgCol;
         ctx.fillRect(0, 0, W, H);
 
-        // Header bar
+        // Left bottom footer (brand / synthesis label)
+        ctx.fillStyle = mutedCol;
+        ctx.font = `600 11px ${uiFont}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`五笔拆解助手 · ${synthTag}`, stageX + stageSize / 2, stageY + stageSize + 24);
+
+        // Subtle vertical divider
+        ctx.strokeStyle = gridCol;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(278, 22);
+        ctx.lineTo(278, H - 22);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Right column: Character Info Card (x=292..582, w=290)
+        const rx = 292, rw = 290;
+        let cy = 18;
+
+        // Row 1: Character + Pinyin pill
         ctx.fillStyle = inkCol;
-        ctx.font = `700 18px ${HERO_FONT_FAM}`;
+        ctx.font = `700 24px ${HERO_FONT_FAM}`;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(ch, stageX, 21);
+        ctx.fillText(ch, rx, cy + 14);
+        const chW = Math.max(24, ctx.measureText(ch).width);
+        if (meta.py) {
+          ctx.font = `700 14.5px ${uiFont}`;
+          const pyW = Math.min(rw - chW - 14, Math.ceil(ctx.measureText(meta.py).width) + 22);
+          const px = rx + chW + 10;
+          drawRoundedRectPath(ctx, px, cy + 1, pyW, 26, 13);
+          ctx.fillStyle = pyBgCol;
+          ctx.fill();
+          ctx.fillStyle = accentCol;
+          ctx.textAlign = 'center';
+          ctx.fillText(meta.py, px + pyW / 2, cy + 14.5, pyW - 12);
+        }
+        cy += 38;
+
+        // Row 2+: Flowing pill badges (exact match to hero info card)
+        ctx.font = `600 11.5px ${uiFont}`;
+        ctx.textBaseline = 'middle';
+        const pillH = 22, gapX = 6, gapY = 6;
+        let px = rx;
+        for (const pill of meta.pills) {
+          const tw = Math.ceil(ctx.measureText(pill.text).width);
+          const pw = Math.min(rw, tw + 16);
+          if (px > rx && px + pw > rx + rw) {
+            px = rx;
+            cy += pillH + gapY;
+          }
+          drawRoundedRectPath(ctx, px, cy, pw, pillH, 11);
+          if (pill.kind === 'diff') {
+            ctx.fillStyle = diffBgCol;
+            ctx.fill();
+            ctx.fillStyle = diffFgCol;
+          } else if (pill.kind === 'same') {
+            ctx.fillStyle = sameBgCol;
+            ctx.fill();
+            ctx.fillStyle = sameFgCol;
+          } else {
+            ctx.fillStyle = stageCol;
+            ctx.fill();
+            ctx.strokeStyle = gridCol;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = inkCol;
+          }
+          ctx.textAlign = 'center';
+          ctx.fillText(pill.text, px + pw / 2, cy + pillH / 2 + 0.5, pw - 8);
+          px += pw + gapX;
+        }
+        cy += pillH + 10;
+
+        // Wubi 86 / 98 / 06 code strip
+        if (meta.codeLine) {
+          drawRoundedRectPath(ctx, rx, cy, rw, 26, 8);
+          ctx.fillStyle = stageCol;
+          ctx.fill();
+          ctx.strokeStyle = gridCol;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = inkCol;
+          ctx.font = `700 11.5px ${monoFont}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(meta.codeLine, rx + rw / 2, cy + 13.5, rw - 14);
+          cy += 34;
+        }
+
+        // Definition / Etymology card filling remaining height cleanly
+        const boxH = H - 16 - cy;
+        if (boxH >= 52) {
+          drawRoundedRectPath(ctx, rx, cy, rw, boxH, 11);
+          ctx.fillStyle = stageCol;
+          ctx.fill();
+          ctx.strokeStyle = gridCol;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          const padX = 11, padTop = 10;
+          ctx.fillStyle = mutedCol;
+          ctx.font = `700 11px ${uiFont}`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.fillText(meta.defTitle, rx + padX, cy + padTop);
+
+          const bodyY = cy + padTop + 17;
+          const lineH = 17.5;
+          const maxLines = Math.max(1, Math.floor((boxH - padTop - 24) / lineH));
+          ctx.fillStyle = inkCol;
+          ctx.font = `400 12px ${UI_FONT_FAM}`;
+          const lines = wrapCanvasTextLines(ctx, meta.defBody, rw - padX * 2, maxLines);
+          lines.forEach((ln, idx) => {
+            ctx.fillText(ln, rx + padX, bodyY + idx * lineH);
+          });
+        }
+        ctx.restore();
+      };
+
+      const drawLeftAnimRegion = (doneCount, activeIdx, activeProg, headerRight) => {
+        ctx.save();
+        // Clear only the left dynamic region
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(dirtyRect.left, dirtyRect.top, dirtyRect.width, dirtyRect.height);
+
+        // Header bar above stage
+        ctx.fillStyle = inkCol;
+        ctx.font = `700 16px ${uiFont}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('笔顺动画', stageX, 24);
 
         ctx.fillStyle = activeIdx >= 0 ? accentCol : mutedCol;
         ctx.font = `700 13px ${uiFont}`;
         ctx.textAlign = 'right';
-        ctx.fillText(headerRight, stageX + stageSize, 21);
+        ctx.fillText(headerRight, stageX + stageSize, 24);
 
         // Rounded stage box + rice-grid
-        const r = 16;
-        ctx.beginPath();
-        ctx.moveTo(stageX + r, stageY);
-        ctx.arcTo(stageX + stageSize, stageY, stageX + stageSize, stageY + stageSize, r);
-        ctx.arcTo(stageX + stageSize, stageY + stageSize, stageX, stageY + stageSize, r);
-        ctx.arcTo(stageX, stageY + stageSize, stageX, stageY, r);
-        ctx.arcTo(stageX, stageY, stageX + stageSize, stageY, r);
-        ctx.closePath();
+        drawRoundedRectPath(ctx, stageX, stageY, stageSize, stageSize, 16);
         ctx.fillStyle = stageCol;
         ctx.fill();
         ctx.strokeStyle = gridCol;
@@ -4839,7 +5091,6 @@
           ctx.textBaseline = 'alphabetic';
           ctx.fillText(`第 ${showIdx + 1} 笔 · ${lbl}`, 100, 188);
         } else {
-          // Ghost base glyph
           if (hasTrueFontGhost) {
             ctx.fillStyle = ghostCol;
             ctx.font = `400 176px ${HERO_FONT_FAM}`;
@@ -4855,7 +5106,6 @@
               ctx.restore();
             }
           }
-          // Completed strokes
           ctx.fillStyle = inkCol;
           for (let i = 0; i < doneCount && i < total; i++) {
             ctx.save();
@@ -4863,7 +5113,6 @@
             ctx.fill(pathObjs[i]);
             ctx.restore();
           }
-          // Active animated stroke
           if (activeIdx >= 0 && activeIdx < total && activeProg > 0) {
             ctx.save();
             applySvgTransformToCtx(ctx, transforms[activeIdx]);
@@ -4882,32 +5131,41 @@
             ctx.restore();
           }
         }
-        ctx.restore(); // end stage clip
-
-        // Footer bar (Wubi codes / synth note)
-        if (footerTxt) {
-          ctx.fillStyle = mutedCol;
-          ctx.font = `600 11px ${monoFont}`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(footerTxt, W / 2, stageY + stageSize + 17);
-        }
         ctx.restore();
+        ctx.restore();
+      };
 
-        const imgData = ctx.getImageData(0, 0, W, H).data;
-        const px = new Uint8Array(W * H);
+      const quantizeRect = (x, y, w, h) => {
+        const imgData = ctx.getImageData(x, y, w, h).data;
+        const px = new Uint8Array(w * h);
         for (let i = 0, j = 0; i < px.length; i++, j += 4) {
           px[i] = lut[((imgData[j] >> 3) << 10) | ((imgData[j + 1] >> 3) << 5) | (imgData[j + 2] >> 3)];
         }
         return px;
       };
 
+      drawStaticInfoPanel();
+
       const speed = Math.max(0.4, Number(strokeAnimState.speed) || 1);
       const stepsPerStroke = total > 45 ? 2 : (total > 24 ? 3 : (total > 12 ? 4 : 6));
       const frames = [];
 
-      // Intro frame: clean ghost glyph
-      frames.push({ pixels: renderToPixels(0, -1, 0, `共 ${total} 笔`), delayMs: Math.round(420 / Math.min(1.5, speed)) });
+      // Frame 0: Full 600x340 card (static right info panel + empty rice grid with ghost)
+      drawLeftAnimRegion(0, -1, 0, `共 ${total} 笔`);
+      frames.push({
+        pixels: quantizeRect(0, 0, W, H),
+        delayMs: Math.round(450 / Math.min(1.5, speed)),
+        left: 0, top: 0, width: W, height: H
+      });
+
+      const pushAnimSubFrame = (doneCount, activeIdx, activeProg, headerRight, delayMs) => {
+        drawLeftAnimRegion(doneCount, activeIdx, activeProg, headerRight);
+        frames.push({
+          pixels: quantizeRect(dirtyRect.left, dirtyRect.top, dirtyRect.width, dirtyRect.height),
+          delayMs,
+          left: dirtyRect.left, top: dirtyRect.top, width: dirtyRect.width, height: dirtyRect.height
+        });
+      };
 
       for (let s = 0; s < total; s++) {
         const pts = medPtsList[s];
@@ -4923,13 +5181,12 @@
         for (let f = 1; f <= stepsPerStroke; f++) {
           const p = f / stepsPerStroke;
           const eased = 1 - Math.pow(1 - p, 2.2);
-          frames.push({ pixels: renderToPixels(s, s, eased, stepLabel), delayMs: stepDelay });
+          pushAnimSubFrame(s, s, eased, stepLabel, stepDelay);
         }
-        // Completed stroke frame (skip extra pause frame on ultra-long >45-stroke chars except last)
         if (s === total - 1) {
-          frames.push({ pixels: renderToPixels(total, -1, 0, `已完成（共 ${total} 笔）`), delayMs: 1450 });
+          pushAnimSubFrame(total, -1, 0, `已完成（共 ${total} 笔）`, 1600);
         } else if (total <= 45) {
-          frames.push({ pixels: renderToPixels(s + 1, -1, 0, stepLabel), delayMs: pauseMs });
+          pushAnimSubFrame(s + 1, -1, 0, stepLabel, pauseMs);
         }
         if ((s & 7) === 7) await nextFrame();
       }
