@@ -1465,7 +1465,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.83</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.84</span></div>
         <div class="boot-sub">86 / 98 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1486,7 +1486,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.83</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.84</span></h1>
         <div class="sub">86 / 98 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1999,13 +1999,13 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.83';
-  const DATA_URL = './wubi-core.json?v=83';
+  const APP_VERSION = 'v1.84';
+  const DATA_URL = './wubi-core.json?v=84';
   const DATA_BYTES = 1121075;
-  const DICT_URL = './wubi-core-dict.json?v=83';
-  const MISSING_URL = './wubi-missing.json?v=83';
-  const ORDERDIFF_URL = './wubi-orderdiff.json?v=83';
-  const CODES_URL = './wubi-codes.json?v=83';
+  const DICT_URL = './wubi-core-dict.json?v=84';
+  const MISSING_URL = './wubi-missing.json?v=84';
+  const ORDERDIFF_URL = './wubi-orderdiff.json?v=84';
+  const CODES_URL = './wubi-codes.json?v=84';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -2593,7 +2593,7 @@
     const limit = 16;
     const verLabel = ver === '06' ? '新世纪' : `${ver} 版`;
     ensureDynExtFontsForChars(list.slice(0, limit), UI_FONT_FAM);
-    const chips = list.map((c, i) => `<button type="button" class="hc-chip${i >= limit ? ' hc-hidden' : ''}" data-pick-homocode="${esc(c)}" data-glyph-char="${esc(c)}" title="查看「${esc(c)}」拆解（${verLabel}重码 ${esc(codeUpper)}）">${esc(c)}</button>`).join('');
+    const chips = list.map((c, i) => `<button type="button" class="hc-chip${i >= limit ? ' hc-hidden' : ''}" data-pick-homocode="${esc(c)}" data-homocode-ver="${esc(verLabel)}" data-homocode-code="${esc(codeUpper)}" data-glyph-char="${esc(c)}" title="查看「${esc(c)}」拆解（${verLabel}重码 ${esc(codeUpper)}）">${esc(c)}</button>`).join('');
     const moreBtn = list.length > limit
       ? `<button type="button" class="hc-more" data-hc-expand="1">展开全部（共 ${list.length} 字）</button>`
       : '';
@@ -3097,7 +3097,7 @@
   }
   const state = {
     chars: [], selectedChar: '养', kbVersion: '86', inspectedKey: null, inspectedRid: null,
-    returnTarget: null,
+    returnTarget: null, returnStack: [],
     placeholderRoot: null,
     chartVersion: '86', activeTab: 'lookup',
     learnVersion: '86', learnChapter98: 0, learnChapter86: 0, learnChapter06: 0,
@@ -3758,7 +3758,7 @@
       return STROKE_ANIM_SHARD_CACHE[hex][ch] || null;
     }
     if (!STROKE_ANIM_SHARDS[hex]) {
-      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=77`, 3).then(obj => {
+      STROKE_ANIM_SHARDS[hex] = fetchJsonRetry(`${STROKE_SHARD_BASE}${hex}.json?v=84`, 3).then(obj => {
         if (!obj) { delete STROKE_ANIM_SHARDS[hex]; return null; }
         STROKE_ANIM_SHARD_CACHE[hex] = obj;
         return obj;
@@ -5666,9 +5666,35 @@
             renderRibbon();
             renderDetail(picked);
           } else {
-            document.getElementById('q').value = picked;
+            const qEl = document.getElementById('q');
+            const prevQuery = qEl ? qEl.value : '';
+            const prevSelected = state.selectedChar || ch;
+            const prevPlaceholderRoot = state.placeholderRoot ? { ...state.placeholderRoot } : null;
+            const prevCharCount = state.chars.length;
+            const verLabel = btn.dataset.homocodeVer || '';
+            const codeUpper = btn.dataset.homocodeCode || '';
+            const codeTag = verLabel && codeUpper ? ` ${esc(verLabel)}重码 <code>${esc(codeUpper)}</code>` : '重码';
+            const multiNote = prevCharCount > 1 ? `（原输入共 ${prevCharCount} 字）` : '';
+            setReturnTarget({
+              tab: 'lookup',
+              targetTab: 'lookup',
+              allowSameTab: true,
+              kind: 'homocode',
+              label: `「${prevSelected}」${multiNote}`,
+              btnLabel: `← 返回「${prevSelected}」${multiNote}`,
+              ch: picked,
+              metaHtml: `正在查看「<strong>${esc(prevSelected)}</strong>」的${codeTag}「<strong>${esc(picked)}</strong>」`,
+              restoreLookup: {
+                query: prevQuery,
+                selectedChar: prevSelected,
+                placeholderRoot: prevPlaceholderRoot
+              }
+            });
+            if (qEl) qEl.value = picked;
             state.selectedChar = picked;
             handleInput();
+            renderReturnBanner();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         };
       });
@@ -8427,25 +8453,54 @@
     }
   }
 
-  function setReturnTarget({ tab, targetTab, label, btnLabel, ch = '', metaHtml = '' }) {
-    if (!tab || !targetTab || tab === targetTab) return;
+  function syncReturnTargetTop() {
+    state.returnTarget = state.returnStack.length ? state.returnStack[state.returnStack.length - 1] : null;
+    return state.returnTarget;
+  }
+
+  function clearReturnStack() {
+    state.returnStack = [];
+    state.returnTarget = null;
+    renderReturnBanner();
+  }
+
+  function clearSameTabReturnTargets() {
+    if (!state.returnStack.length) return;
+    let changed = false;
+    while (state.returnStack.length && state.returnStack[state.returnStack.length - 1].kind === 'homocode') {
+      state.returnStack.pop();
+      changed = true;
+    }
+    if (changed) {
+      syncReturnTargetTop();
+      renderReturnBanner();
+    }
+  }
+
+  function setReturnTarget({ tab, targetTab, label, btnLabel, ch = '', metaHtml = '', allowSameTab = false, kind = 'tab', restoreLookup = null }) {
+    if (!tab || !targetTab || (!allowSameTab && tab === targetTab)) return;
     const stage = document.getElementById('poster-stage');
-    state.returnTarget = {
+    const entry = {
       tab,
       targetTab,
+      kind,
       label,
       btnLabel: btnLabel || `← 返回${label}`,
       ch,
       metaHtml,
+      restoreLookup,
       scrollY: window.scrollY || 0,
       posterScrollLeft: stage ? stage.scrollLeft : 0,
       posterScrollTop: stage ? stage.scrollTop : 0,
       pushedHistory: false
     };
+    state.returnStack.push(entry);
+    if (state.returnStack.length > 20) state.returnStack.shift();
+    syncReturnTargetTop();
     try {
       if (window.history && typeof window.history.pushState === 'function') {
-        window.history.pushState({ wubiReturnTab: tab, wubiTargetTab: targetTab }, '');
-        state.returnTarget.pushedHistory = true;
+        window.history.pushState({ wubiReturnTab: tab, wubiTargetTab: targetTab, wubiReturnDepth: state.returnStack.length }, '');
+        entry.pushedHistory = true;
       }
     } catch (_) {}
   }
@@ -8453,7 +8508,7 @@
   function renderReturnBanner() {
     const el = document.getElementById('return-banner');
     if (!el) return;
-    const ret = state.returnTarget;
+    const ret = syncReturnTargetTop();
     const expectedTab = ret ? (ret.targetTab || 'lookup') : '';
     if (!ret || state.activeTab !== expectedTab) {
       el.classList.add('hidden');
@@ -8462,7 +8517,14 @@
     }
     el.classList.remove('hidden');
     const btnTxt = ret.btnLabel || `← 返回${ret.label}`;
-    const metaHtml = ret.metaHtml || `正在查看从 <strong>${esc(ret.label)}</strong> 跳转的「<strong>${esc(ret.ch)}</strong>」（支持浏览器后退 / ⌘+[ 返回）`;
+    const depth = state.returnStack.length;
+    const depthSuffix = depth > 1 ? ` · 可逐级返回（共 ${depth} 级）` : '';
+    let metaHtml = ret.metaHtml || `正在查看从 <strong>${esc(ret.label)}</strong> 跳转的「<strong>${esc(ret.ch)}</strong>」`;
+    if (!metaHtml.includes('浏览器后退')) {
+      metaHtml += `（支持浏览器后退 / ⌘+[ 返回${depthSuffix}）`;
+    } else if (depth > 1 && !metaHtml.includes('逐级返回')) {
+      metaHtml = metaHtml.replace(/）$/, `${depthSuffix}）`);
+    }
     el.innerHTML = `
       <div class="return-banner-left">
         <button id="return-back-btn" class="return-back-btn" type="button">${esc(btnTxt)}</button>
@@ -8471,10 +8533,7 @@
       <button id="return-dismiss-btn" class="copy-mini" type="button">关闭</button>
     `;
     document.getElementById('return-back-btn').onclick = () => performReturnBack();
-    document.getElementById('return-dismiss-btn').onclick = () => {
-      state.returnTarget = null;
-      renderReturnBanner();
-    };
+    document.getElementById('return-dismiss-btn').onclick = () => clearReturnStack();
   }
 
   function jumpToPosterLocate({ ver = '98', ch = '', selectedRoot = null, desc = '' } = {}) {
@@ -8532,18 +8591,36 @@
   }
 
   function performReturnBack(opts = {}) {
-    const ret = state.returnTarget;
-    if (!ret) return;
-    state.returnTarget = null;
-    renderReturnBanner();
-    if (!opts.fromPopState && ret.pushedHistory) {
+    const ret = state.returnStack.pop();
+    syncReturnTargetTop();
+    if (!ret) {
+      renderReturnBanner();
+      return;
+    }
+    if (!opts.fromPopState && ret.pushedHistory && !state.returnStack.length) {
       try {
         if (window.history && window.history.state && window.history.state.wubiReturnTab) {
           window.history.replaceState(null, '');
         }
       } catch (_) {}
     }
-    switchTab(ret.tab);
+    if (ret.restoreLookup) {
+      if (state.activeTab !== 'lookup') {
+        switchTab('lookup', { keepReturnTarget: true });
+      }
+      const qEl = document.getElementById('q');
+      if (qEl) qEl.value = ret.restoreLookup.query;
+      state.placeholderRoot = ret.restoreLookup.placeholderRoot || null;
+      state.selectedChar = ret.restoreLookup.selectedChar || '';
+      handleInput();
+      renderReturnBanner();
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: ret.scrollY || 0, behavior: 'instant' });
+      });
+      return;
+    }
+    switchTab(ret.tab, { keepReturnTarget: true });
+    renderReturnBanner();
     requestAnimationFrame(() => {
       if (ret.tab === 'poster') {
         renderPosterDetailBar();
@@ -8558,7 +8635,8 @@
   }
 
   window.addEventListener('popstate', () => {
-    if (state.returnTarget && state.activeTab === (state.returnTarget.targetTab || 'lookup')) {
+    const top = syncReturnTargetTop();
+    if (top && state.activeTab === (top.targetTab || 'lookup')) {
       performReturnBack({ fromPopState: true });
     }
   });
@@ -8570,6 +8648,7 @@
       pauseGameIfRunning();
     }
     if (!opts.keepReturnTarget && (!state.returnTarget || tab !== (state.returnTarget.targetTab || 'lookup'))) {
+      state.returnStack = [];
       state.returnTarget = null;
     }
     state.activeTab = tab;
@@ -9399,11 +9478,13 @@
   });
   qInput.addEventListener('compositionend', () => {
     isComposing = false;
+    clearSameTabReturnTargets();
     handleInput();
     scheduleRecordHistory(qInput.value);
   });
   qInput.addEventListener('input', (e) => {
     if (histOpen) setHistOpen(false);
+    clearSameTabReturnTargets();
     handleInput();
     if (!isComposing && !(e && e.isComposing)) scheduleRecordHistory(qInput.value);
   });
@@ -9456,9 +9537,10 @@
     if (!e.target.closest('.search-row')) setHistOpen(false);
   });
 
-  document.getElementById('clear-btn').onclick = () => { qInput.value = ''; qInput.focus(); handleInput(); };
+  document.getElementById('clear-btn').onclick = () => { clearSameTabReturnTargets(); qInput.value = ''; qInput.focus(); handleInput(); };
   document.querySelectorAll('.chip[data-sample]').forEach(c => {
     c.onclick = () => {
+      clearSameTabReturnTargets();
       qInput.value = c.dataset.sample;
       state.selectedChar = '';
       recordHistory(c.dataset.sample);
