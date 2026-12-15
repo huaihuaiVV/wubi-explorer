@@ -1,12 +1,12 @@
-const CACHE_NAME = 'wubi-explorer-pwa-v79';
+const CACHE_NAME = 'wubi-explorer-pwa-v80';
 const FONT_CACHE_NAME = 'wubi-explorer-fonts-v2';
 const ASSETS = [
   './',
   './index.html',
-  './wubi-core.json?v=79',
-  './wubi-core-dict.json?v=79',
-  './wubi-codes.json?v=79',
-  './wubi-orderdiff.json?v=79',
+  './wubi-core.json?v=80',
+  './wubi-core-dict.json?v=80',
+  './wubi-codes.json?v=80',
+  './wubi-orderdiff.json?v=80',
   './manifest.json',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
@@ -59,7 +59,7 @@ self.addEventListener('fetch', (event) => {
       fetch(req).then((resp) => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const copy = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(url.search ? './index.html' : req, copy));
         }
         return resp;
       }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))

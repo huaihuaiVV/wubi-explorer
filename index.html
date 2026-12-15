@@ -160,6 +160,22 @@
   .font-file-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .font-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
   .font-msg { margin-top: 7px; font-size: 11.5px; color: var(--accent); line-height: 1.4; }
+  .share-pop-wrap { position: relative; display: inline-flex; }
+  .icon-btn.share-btn.copied { border-color: var(--same); color: var(--same); background: var(--same-bg); }
+  .share-pop {
+    position: absolute; top: calc(100% + 8px); right: 0; width: min(380px, calc(100vw - 28px)); z-index: 62;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px;
+    box-shadow: var(--shadow-md); padding: 14px; text-align: left;
+  }
+  .share-pop.hidden { display: none; }
+  .share-url-input {
+    width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 9px; padding: 7px 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px; margin-bottom: 9px; outline: none;
+  }
+  .share-url-input:focus { border-color: var(--accent); }
+  .share-status { font-size: 12px; color: var(--same); font-weight: 600; margin-bottom: 8px; line-height: 1.45; }
+  .share-note { font-size: 11.5px; color: var(--text-3); margin-top: 7px; line-height: 1.45; }
 
   .search-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
   .return-banner {
@@ -1448,7 +1464,7 @@
     <div class="boot-head">
       <div class="boot-logo">五</div>
       <div>
-        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.79</span></div>
+        <div class="boot-title">五笔拆解助手 <span id="boot-ver" class="app-ver">v1.80</span></div>
         <div class="boot-sub">86 / 98 / 新世纪（06）三版同屏 · 103,329 字与笔顺动画按需加载</div>
       </div>
     </div>
@@ -1469,7 +1485,7 @@
     <div class="brand">
       <div class="brand-logo">五</div>
       <div>
-        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.79</span></h1>
+        <h1>五笔拆解助手 <span id="app-ver" class="app-ver" title="当前软件版本号">v1.80</span></h1>
         <div class="sub">86 / 98 / 新世纪（06）三版同屏拆解对照 · 103,329 字离线全库（含扩展 A–J）</div>
       </div>
     </div>
@@ -1499,6 +1515,22 @@
           <input id="font-file-input" type="file" accept=".ttf,.otf,.woff2,.woff,.ttc" multiple hidden />
           <div id="font-file-list" class="font-file-list hidden"></div>
           <div id="font-msg" class="font-msg hidden"></div>
+        </div>
+      </div>
+      <div class="share-pop-wrap">
+        <button id="share-btn" class="icon-btn share-btn" type="button" title="生成并复制当前页面分享链接（朋友打开即可看到完全一致的页面与文字）"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span id="share-btn-txt">分享</span></button>
+        <div id="share-pop" class="share-pop hidden">
+          <div class="font-pop-title">
+            <span>分享当前页面</span>
+            <button id="share-pop-close" class="copy-mini" type="button">关闭</button>
+          </div>
+          <div id="share-status" class="share-status">✓ 已复制分享链接</div>
+          <input id="share-url-input" class="share-url-input" type="text" readonly spellcheck="false" />
+          <div class="font-actions">
+            <button id="share-copy-btn" class="font-btn-primary" type="button">复制链接</button>
+            <button id="share-native-btn" class="font-btn-ghost hidden" type="button">系统分享</button>
+          </div>
+          <div id="share-note" class="share-note">朋友打开链接后，将自动还原您当前输入的文字、选中汉字及页面视图。</div>
         </div>
       </div>
       <button id="theme-btn" class="icon-btn" type="button" title="切换深浅色主题">深色</button>
@@ -1966,13 +1998,13 @@
 <script id="wubi-fonts-inline" type="application/json"></script>
 <script>
 (async () => {
-  const APP_VERSION = 'v1.79';
-  const DATA_URL = './wubi-core.json?v=79';
+  const APP_VERSION = 'v1.80';
+  const DATA_URL = './wubi-core.json?v=80';
   const DATA_BYTES = 1121075;
-  const DICT_URL = './wubi-core-dict.json?v=79';
-  const MISSING_URL = './wubi-missing.json?v=79';
-  const ORDERDIFF_URL = './wubi-orderdiff.json?v=79';
-  const CODES_URL = './wubi-codes.json?v=79';
+  const DICT_URL = './wubi-core-dict.json?v=80';
+  const MISSING_URL = './wubi-missing.json?v=80';
+  const ORDERDIFF_URL = './wubi-orderdiff.json?v=80';
+  const CODES_URL = './wubi-codes.json?v=80';
   const EXT_SHARD_BASE = './ext/';
   const STROKE_SHARD_BASE = './strokes/';
   const DYN_FONT_BASE = './fonts/';
@@ -5625,6 +5657,12 @@
       if (state.chars.some(c => needed.has((c.codePointAt(0) & 63).toString(16).padStart(2, '0')))) {
         renderRibbon();
         if (state.selectedChar) renderDetail(state.selectedChar);
+      }
+      if (state.activeTab === 'poster' && state.posterSpotQuery) {
+        const pqCh = Array.from(state.posterSpotQuery.trim())[0];
+        if (pqCh && needed.has((pqCh.codePointAt(0) & 63).toString(16).padStart(2, '0'))) {
+          renderPoster();
+        }
       }
     });
     return true;
@@ -12071,6 +12109,8 @@
     const closePop = () => { fontPop.classList.add('hidden'); fontBtn.classList.remove('on'); };
     fontBtn.onclick = (e) => {
       e.stopPropagation();
+      const sp = document.getElementById('share-pop');
+      if (sp) sp.classList.add('hidden');
       const willOpen = fontPop.classList.contains('hidden');
       if (willOpen) {
         clearGlyphDetectionCache();
@@ -12152,8 +12192,358 @@
     }).catch(() => {});
   }
 
+  /* =========================================================
+     SHARE LINK SERIALIZATION & STATE RESTORATION
+     ========================================================= */
+  const PUBLIC_SHARE_BASE_URL = 'https://huaihuaivv.github.io/wubi-explorer/';
+  const VALID_SHARE_TABS = new Set(['lookup', 'poster', 'chart', 'learn', 'missing', 'orderdiff', 'game']);
+  const VALID_SHARE_VERS = new Set(['86', '98', '06']);
+
+  function getShareBaseUrl() {
+    if (location && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      return `${location.origin}${location.pathname}`;
+    }
+    return PUBLIC_SHARE_BASE_URL;
+  }
+
+  function buildShareParams() {
+    const p = new URLSearchParams();
+    const tab = VALID_SHARE_TABS.has(state.activeTab) ? state.activeTab : 'lookup';
+    if (tab !== 'lookup') p.set('t', tab);
+    if (theme === 'dark' || theme === 'light') p.set('th', theme);
+
+    if (tab === 'lookup') {
+      const qEl = document.getElementById('q');
+      const qVal = qEl ? qEl.value : '';
+      p.set('q', qVal);
+      if (state.selectedChar === ROOT_PH && state.placeholderRoot) {
+        const pr = state.placeholderRoot;
+        p.set('ph', `${pr.ver || '86'}:${pr.key || ''}:${pr.rid || ''}`);
+      } else if (state.selectedChar) {
+        p.set('c', state.selectedChar);
+      }
+      if (state.kbVersion && state.kbVersion !== '86') p.set('kv', state.kbVersion);
+      if (state.inspectedKey) {
+        p.set('kk', state.inspectedKey);
+        if (state.inspectedRid) p.set('kr', state.inspectedRid);
+      }
+    } else if (tab === 'poster') {
+      if (state.posterVersion && state.posterVersion !== '86') p.set('pv', state.posterVersion);
+      if ((state.posterSpotQuery || '').trim()) p.set('pq', state.posterSpotQuery.trim());
+      if (state.posterSelectedRoot && state.posterSelectedRoot.rid && state.posterSelectedRoot.key) {
+        const sr = state.posterSelectedRoot;
+        p.set('ps', `${sr.ver || state.posterVersion || '86'}:${sr.key}:${sr.rid}`);
+      }
+      if (!state.posterShowMnemonic) p.set('pm', '0');
+      if (state.posterSoftStyle) p.set('pf', '1');
+      if (state.posterHighlightDual) p.set('pd', '1');
+      if (state.posterZoom && Math.abs(state.posterZoom - 0.92) > 0.015) {
+        p.set('pz', String(Math.round(state.posterZoom * 100) / 100));
+      }
+    } else if (tab === 'chart') {
+      if (state.chartVersion && state.chartVersion !== '86') p.set('cv', state.chartVersion);
+    } else if (tab === 'learn') {
+      const lv = state.learnVersion || '86';
+      if (lv !== '86') p.set('lv', lv);
+      const chap = lv === '98' ? state.learnChapter98 : (lv === '06' ? state.learnChapter06 : state.learnChapter86);
+      if (chap) p.set('lc', String(chap));
+    } else if (tab === 'missing') {
+      if (state.missingVersion && state.missingVersion !== '86') p.set('mv', state.missingVersion);
+      if (state.missingLetter && state.missingLetter !== 'A') p.set('ml', state.missingLetter);
+      if (state.missingSubFilter) p.set('ms', state.missingSubFilter);
+      if ((state.missingQuery || '').trim()) p.set('mq', state.missingQuery.trim());
+    } else if (tab === 'orderdiff') {
+      if (state.orderDiffVersion && state.orderDiffVersion !== '86') p.set('ov', state.orderDiffVersion);
+      if (state.orderDiffLetter && state.orderDiffLetter !== 'A') p.set('ol', state.orderDiffLetter);
+      if (state.orderDiffCat) p.set('oc', state.orderDiffCat);
+      if (state.orderDiffSubFilter) p.set('os', state.orderDiffSubFilter);
+      if ((state.orderDiffQuery || '').trim()) p.set('oq', state.orderDiffQuery.trim());
+    } else if (tab === 'game') {
+      if (game.version && game.version !== '86') p.set('gv', game.version);
+      if (game.difficulty && game.difficulty !== 'easy') p.set('gd', game.difficulty);
+      if (game.selectedStageIdx) p.set('gl', String(game.selectedStageIdx));
+    }
+    return p;
+  }
+
+  function buildShareUrl() {
+    const params = buildShareParams();
+    const qs = params.toString();
+    const base = getShareBaseUrl();
+    return qs ? `${base}?${qs}` : base;
+  }
+
+  function parseShareSearchParams() {
+    let raw = (location && location.search) ? location.search.slice(1) : '';
+    if (!raw && location && location.hash) {
+      const h = location.hash.replace(/^#/, '');
+      if (h.startsWith('?')) raw = h.slice(1);
+      else if (/^(t|q|c|pv|pq|cv|lv|mv|ov|gv|th)=/.test(h)) raw = h;
+    }
+    if (!raw) return null;
+    const params = new URLSearchParams(raw);
+    const knownKeys = ['t','th','q','c','ph','kv','kk','kr','pv','pq','ps','pm','pf','pd','pz','cv','lv','lc','mv','ml','ms','mq','ov','ol','oc','os','oq','gv','gd','gl'];
+    if (!knownKeys.some(k => params.has(k))) return null;
+    return params;
+  }
+
+  function applyShareStateFromUrl() {
+    const p = parseShareSearchParams();
+    if (!p) return false;
+
+    const th = p.get('th');
+    if (th === 'dark' || th === 'light') {
+      theme = th;
+      applyTheme();
+    }
+
+    const rawTab = p.get('t') || 'lookup';
+    const tab = VALID_SHARE_TABS.has(rawTab) ? rawTab : 'lookup';
+
+    // Restore lookup query / selected char / placeholder root / keyboard inspection
+    if (p.has('q')) {
+      const qEl = document.getElementById('q');
+      if (qEl) qEl.value = p.get('q') || '';
+    }
+    const phRaw = p.get('ph') || '';
+    if (phRaw) {
+      const [phVer, phKey, phRid] = phRaw.split(':');
+      if (VALID_SHARE_VERS.has(phVer) && phKey && phRid) {
+        const ex = phVer === '98' ? (ROOT_EX_98[phRid] || '') : (phVer === '06' ? (ROOT_EX_06[phRid] || '') : (ROOT_EX_86_VEC[phRid] || ''));
+        state.placeholderRoot = { ver: phVer, key: phKey.toUpperCase(), rid: phRid, ex };
+        state.selectedChar = ROOT_PH;
+      }
+    } else if (p.get('c')) {
+      const firstSel = Array.from(p.get('c'))[0];
+      if (firstSel) state.selectedChar = firstSel;
+    }
+
+    const kv = p.get('kv');
+    if (VALID_SHARE_VERS.has(kv)) state.kbVersion = kv;
+
+    // Run lookup render first so lookup state is always ready if user switches back
+    handleInput();
+    if (state.selectedChar === ROOT_PH && state.placeholderRoot) {
+      renderPlaceholderRootDetail(state.placeholderRoot);
+    }
+
+    const kk = (p.get('kk') || '').toUpperCase();
+    if (/^[A-Y]$/.test(kk)) {
+      state.inspectedKey = kk;
+      state.inspectedRid = p.get('kr') || null;
+      updateKbToggleUI();
+      renderKeyboard();
+    } else if (VALID_SHARE_VERS.has(kv)) {
+      updateKbToggleUI();
+      renderKeyboard();
+    }
+
+    if (tab === 'poster') {
+      const pv = p.get('pv');
+      if (VALID_SHARE_VERS.has(pv)) state.posterVersion = pv;
+      const pq = (p.get('pq') || '').trim();
+      state.posterSpotQuery = pq;
+      const findEl = document.getElementById('poster-find');
+      if (findEl) findEl.value = pq;
+      if (p.get('pm') === '0') state.posterShowMnemonic = false;
+      if (p.get('pf') === '1') state.posterSoftStyle = true;
+      if (p.get('pd') === '1') state.posterHighlightDual = true;
+      const psRaw = p.get('ps') || '';
+      if (psRaw) {
+        const [psVer, psKey, psRid] = psRaw.split(':');
+        if (VALID_SHARE_VERS.has(psVer) && psKey && psRid) {
+          state.posterSelectedRoot = { ver: psVer, key: psKey.toUpperCase(), rid: psRid };
+        }
+      }
+      const pzNum = Number(p.get('pz'));
+      const hasSharedZoom = Number.isFinite(pzNum) && pzNum >= 0.5 && pzNum <= 2.6;
+      if (hasSharedZoom) {
+        state.posterZoom = pzNum;
+        posterInited = true;
+      }
+      switchTab('poster');
+      if (hasSharedZoom) requestAnimationFrame(() => applyPosterZoom(pzNum));
+      if (state.posterSelectedRoot) renderPosterDetailBar();
+      if (pq && !/^[a-yA-Y]+$/.test(pq)) {
+        const pqCh = Array.from(pq)[0];
+        if (pqCh) {
+          ensureExtCharsLoaded([pqCh]);
+          ensureDynExtFontsForChars([pqCh], UI_FONT_FAM);
+        }
+      }
+    } else if (tab === 'chart') {
+      const cv = p.get('cv');
+      if (VALID_SHARE_VERS.has(cv)) state.chartVersion = cv;
+      switchTab('chart');
+    } else if (tab === 'learn') {
+      const lv = p.get('lv');
+      if (VALID_SHARE_VERS.has(lv)) state.learnVersion = lv;
+      const lc = parseInt(p.get('lc') || '0', 10);
+      if (Number.isFinite(lc) && lc >= 0) {
+        if (state.learnVersion === '98') state.learnChapter98 = lc;
+        else if (state.learnVersion === '06') state.learnChapter06 = lc;
+        else state.learnChapter86 = lc;
+      }
+      switchTab('learn');
+    } else if (tab === 'missing') {
+      const mv = p.get('mv');
+      if (VALID_SHARE_VERS.has(mv)) state.missingVersion = mv;
+      const ml = (p.get('ml') || '').toUpperCase();
+      if (/^([A-Z]|#|ALL)$/.test(ml)) state.missingLetter = ml;
+      if (p.has('ms')) state.missingSubFilter = p.get('ms') || '';
+      const mq = (p.get('mq') || '').trim();
+      state.missingQuery = mq;
+      const msInp = document.getElementById('missing-search');
+      if (msInp) msInp.value = mq;
+      switchTab('missing');
+    } else if (tab === 'orderdiff') {
+      const ov = p.get('ov');
+      if (VALID_SHARE_VERS.has(ov)) state.orderDiffVersion = ov;
+      const ol = (p.get('ol') || '').toUpperCase();
+      if (/^([A-Z]|#|ALL)$/.test(ol)) state.orderDiffLetter = ol;
+      if (p.has('oc')) state.orderDiffCat = p.get('oc') || '';
+      if (p.has('os')) state.orderDiffSubFilter = p.get('os') || '';
+      const oq = (p.get('oq') || '').trim();
+      state.orderDiffQuery = oq;
+      const odInp = document.getElementById('od-search');
+      if (odInp) odInp.value = oq;
+      switchTab('orderdiff');
+    } else if (tab === 'game') {
+      switchTab('game');
+      const gv = p.get('gv');
+      if (VALID_SHARE_VERS.has(gv)) {
+        const gBtn = document.getElementById(gv === '86' ? 'game-v86' : (gv === '06' ? 'game-v06' : 'game-v98'));
+        if (gBtn) gBtn.click();
+      }
+      const gd = p.get('gd');
+      if (gd === 'easy' || gd === 'medium' || gd === 'hard') {
+        const dBtn = document.getElementById(`game-diff-${gd}`);
+        if (dBtn) dBtn.click();
+      }
+      const gl = parseInt(p.get('gl') || '', 10);
+      if (Number.isFinite(gl) && gl >= 0 && typeof selectGameStage === 'function') {
+        selectGameStage(gl, false);
+      }
+    }
+    return true;
+  }
+
+  function initShareUi() {
+    const shareBtn = document.getElementById('share-btn');
+    const shareBtnTxt = document.getElementById('share-btn-txt');
+    const sharePop = document.getElementById('share-pop');
+    const shareClose = document.getElementById('share-pop-close');
+    const shareInp = document.getElementById('share-url-input');
+    const shareCopyBtn = document.getElementById('share-copy-btn');
+    const shareNativeBtn = document.getElementById('share-native-btn');
+    const shareStatus = document.getElementById('share-status');
+    const shareNote = document.getElementById('share-note');
+    if (!shareBtn || !sharePop) return;
+
+    let copiedResetTimer = null;
+    const isOfflineMode = !(location && (location.protocol === 'https:' || location.protocol === 'http:'));
+    if (shareNativeBtn && navigator && typeof navigator.share === 'function') {
+      shareNativeBtn.classList.remove('hidden');
+    }
+
+    const markCopied = () => {
+      shareBtn.classList.add('copied');
+      if (shareBtnTxt) shareBtnTxt.textContent = '已复制';
+      if (shareStatus) shareStatus.textContent = '✓ 分享链接已复制到剪贴板';
+      clearTimeout(copiedResetTimer);
+      copiedResetTimer = setTimeout(() => {
+        shareBtn.classList.remove('copied');
+        if (shareBtnTxt) shareBtnTxt.textContent = '分享';
+      }, 2200);
+    };
+
+    const doCopyShareUrl = (url) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          markCopied();
+          showToast('已复制分享链接，可直接发给朋友');
+        }).catch(() => {
+          fallbackCopy(url, '分享链接');
+          markCopied();
+        });
+      } else {
+        fallbackCopy(url, '分享链接');
+        markCopied();
+      }
+    };
+
+    const openSharePopAndCopy = () => {
+      const fontPop = document.getElementById('font-pop');
+      if (fontPop) fontPop.classList.add('hidden');
+      const fontBtnEl = document.getElementById('font-btn');
+      if (fontBtnEl) fontBtnEl.classList.remove('on');
+      const params = buildShareParams();
+      const qs = params.toString();
+      const url = qs ? `${getShareBaseUrl()}?${qs}` : getShareBaseUrl();
+      if (!isOfflineMode && window.history && typeof window.history.replaceState === 'function') {
+        try {
+          window.history.replaceState(window.history.state, '', qs ? `?${qs}` : location.pathname);
+        } catch (_) {}
+      }
+      if (shareInp) shareInp.value = url;
+      if (shareNote) {
+        shareNote.textContent = isOfflineMode
+          ? '当前为离线应用，已自动生成在线公开分享链接；朋友点开即可看到与您一致的文字与页面。'
+          : '朋友点开此链接后，将直接还原您当前输入的文字、选中汉字及页面视图。';
+      }
+      if (shareBtn.getBoundingClientRect) {
+        const rect = shareBtn.getBoundingClientRect();
+        if (rect.right < 390) { sharePop.style.left = '0'; sharePop.style.right = 'auto'; }
+        else { sharePop.style.left = ''; sharePop.style.right = ''; }
+      }
+      sharePop.classList.remove('hidden');
+      doCopyShareUrl(url);
+      if (shareInp) {
+        shareInp.focus();
+        shareInp.select();
+      }
+    };
+
+    shareBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (!sharePop.classList.contains('hidden')) {
+        sharePop.classList.add('hidden');
+        return;
+      }
+      openSharePopAndCopy();
+    };
+    if (shareClose) shareClose.onclick = () => sharePop.classList.add('hidden');
+    if (shareInp) shareInp.onclick = () => shareInp.select();
+    if (shareCopyBtn) shareCopyBtn.onclick = () => {
+      const url = (shareInp && shareInp.value) || buildShareUrl();
+      doCopyShareUrl(url);
+    };
+    if (shareNativeBtn) shareNativeBtn.onclick = () => {
+      const url = (shareInp && shareInp.value) || buildShareUrl();
+      const ch = state.activeTab === 'lookup' && state.selectedChar && state.selectedChar !== ROOT_PH ? `「${state.selectedChar}」` : '';
+      navigator.share({
+        title: `五笔拆解助手${ch ? ' · ' + ch : ''}`,
+        text: ch ? `看看${ch}的 86 / 98 / 新世纪三版五笔拆解` : '五笔拆解助手 · 86 / 98 / 新世纪三版对照',
+        url
+      }).catch(() => {});
+    };
+    document.addEventListener('click', (e) => {
+      if (!sharePop.classList.contains('hidden') && !e.target.closest('.share-pop-wrap')) {
+        sharePop.classList.add('hidden');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !sharePop.classList.contains('hidden')) {
+        sharePop.classList.add('hidden');
+      }
+    });
+  }
+
   initExtFontManager();
-  handleInput();
+  initShareUi();
+  if (!applyShareStateFromUrl()) {
+    handleInput();
+  }
   setBootProgress(100, '字库加载完成', '已就绪 · 支持离线使用', '0 秒');
   if (bootEl) {
     bootEl.classList.add('done');
